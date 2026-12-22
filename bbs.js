@@ -5891,14 +5891,14 @@ function postHtml(t,i,p){
  if(p[1]==='#del')return '<div class="res" id="r'+n+'"><span class="no">'+n+'</span> <span class="del">この発言は削除されました。</span></div>';
  var body=esc(p[1]).replace(/&gt;&gt;(\d+(?:[-,]\d+)*)/g,function(m,g){return '<a href="#r'+g.split(/[-,]/)[0]+'" class="anc" data-r="'+g+'">&gt;&gt;'+g+'</a>'}).replace(/(https?:\/\/[A-Za-z0-9._~:\/?#@!$'()*+,;=%-]+)/g,'<a href="$1" target="_blank" rel="noopener" class="ext">$1</a>');
  var id=ctx.ids[i]||idOf(p[0],i,t.id),c=ctx.cnt[id]||1;
- var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>';
+ var own=(ctx.ids[0]||idOf(t.p[0][0],0,t.id))===id;var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>'+(own&&i>0?' <span class="ow">【主】</span>':'');
  var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';
  return '<div class="res" id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a> <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span>'+(p[0]==='ころころリス'&&watcher(t,i)?'<span class="wch">（'+esc(watcher(t,i))+'が見まもり中）</span>':'')+'<div class="bd">'+body+'</div>'+rp+'</div>'}
 function show(id,mode){
  var t=TH.filter(function(x){return x.id==id})[0];if(!t)return list();
  document.title=t.t+' - ぼんちゃんねる';
- mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#t'+t.id+'">全部</a> <a href="#t'+t.id+'/l10">最新10</a> <a href="#bottom">▼下へ</a> <a href="#" class="rnd">🎲 ランダム</a> '+partNav(t)+'</div><h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag)+'</span></h2>'+adHtml(t.id);
+ mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode==='l50')from=Math.max(0,t.p.length-50);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#t'+t.id+'">全部</a> <a href="#t'+t.id+'/l10">最新10</a> <a href="#t'+t.id+'/l50">最新50</a> <a href="#bottom">▼下へ</a> <a href="#" class="rnd">🎲 ランダム</a> '+partNav(t)+'</div><h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag)+'</span></h2>'+adHtml(t.id);
  for(var i=from;i<t.p.length;i++)h+=postHtml(t,i,t.p[i]);h+=adHtml(t.id+1);
  h+=(t.p.length>=900?'<p class="meta" style="margin:8px 0">このスレッドは900レスを超えました。1000で書きこめなくなるので、次スレの用意をおねがいします。</p>':'')+'<div id="bottom" class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#top">▲上へ</a> '+partNav(t)+'</div><p class="meta" style="margin:10px 0">※このスレッドは、みる専用です。書きこみはできません。</p>';
  root.innerHTML=h;window.scrollTo(0,0);if(jump){var el=document.getElementById('r'+jump);if(el){el.classList.add('flash');el.scrollIntoView({block:'center'})}}}
@@ -5921,7 +5921,7 @@ function users(name){
   if(hs.length>5)out+='<div class="hl meta">ほか'+(hs.length-5)+'件は、スレの中で読めるよ</div>';
   out+='</div>'});
  root.innerHTML=h+'<div class="box"><div class="bh"><span class="nm'+((name===ADMIN_NAME||name==='副館長さん')?' adm':'')+'">'+esc(name)+'</span> の書きこみ：'+(cnt[name]||0)+'件（'+ids.length+'スレ）</div>'+(out||'<p class="meta" style="padding:10px">書きこみが見つからなかったよ。</p>')+'</div>';window.scrollTo(0,0)}
-function route(){var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|p\d+))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(m=h.match(/^#u(?:\/(.+))?$/))users(m[1]?decodeURIComponent(m[1]):'');else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
+function route(){var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|l50|p\d+))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(m=h.match(/^#u(?:\/(.+))?$/))users(m[1]?decodeURIComponent(m[1]):'');else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
 document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.anc,a.rpl');if(!a){pop.style.display='none';return}
  var h='';nums(a.getAttribute('data-r')).slice(0,12).forEach(function(n){var el=document.getElementById('r'+n);if(el)h+='<div class="pi">'+el.innerHTML+'</div>'});if(!h)return;
  pop.innerHTML=h;var r=a.getBoundingClientRect();pop.style.display='block';pop.style.left=Math.max(4,Math.min(r.left,window.innerWidth-pop.offsetWidth-4))+'px';pop.style.top=(window.scrollY+r.bottom+4)+'px'});

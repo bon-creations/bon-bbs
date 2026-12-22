@@ -48,3 +48,4 @@ body.dark .hit{border-color:#4A3E30}
 
 .ad{display:block;position:relative;margin:0 auto 10px;max-width:640px;border:1px solid #D8C7A3;border-radius:8px;overflow:hidden;background:#FFF8EA;text-decoration:none;color:#7A2434}.ad img{display:block;width:100%;height:auto}.adl{position:absolute;top:4px;left:6px;padding:0 6px;font-size:.7em;background:rgba(255,255,255,.85);border-radius:4px;color:#75634D}.adc{display:block;padding:4px 10px;font-size:.9em;font-weight:bold;text-align:center;background:#FFF1D8}
 body.dark .ad{background:#2A241E;border-color:#4A3E30}body.dark .adc{background:#3A3024;color:#F0A3B0}
+.ow{color:#C0392B;font-size:.78em;font-weight:bold}body.dark .ow{color:#FF8F85}
