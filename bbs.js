@@ -628,7 +628,7 @@ var TH=[
 ['町の記者さん','速報です！ ボンペディアに、ぼんちゃんねるの記事が増えました！'],
 ['ハッピーアンテナ','>>1 見ました！ 板の説明も、ていねいで、うれしいです！'],
 ['赤いアタシ','アタシの書きこみも、載ってるかしら？'],
-['町の記者さん','>>3 ハンドルネームの例に、載っています！'],
+['町の記者さん','>>3 ハンドルネームの例に、載っています！ 記事はこちらです！ https://bon-creations.github.io/bonpedia/bp_g3-bonchannel.html'],
 ['赤いアタシ','>>4 あら、ほんとだわ。うれしいわね。'],
 ['かんづめボン','>>1 記事の内容を読みました。みなさんの書きこみが、大切に書かれています。']]},
 {id:52,t:'あの……ほやほや返りの話を、してもいいでしょうか……',tag:'ボンのからだ',p:[
@@ -694,7 +694,7 @@ function list(cat,q){
 function postHtml(t,i,p){
  var n=i+1;
  if(p[1]==='#del')return '<div class="res" id="r'+n+'"><span class="no">'+n+'</span> <span class="del">この発言は削除されました。</span></div>';
- var body=esc(p[1]).replace(/&gt;&gt;(\d+(?:[-,]\d+)*)/g,function(m,g){return '<a href="#r'+g.split(/[-,]/)[0]+'" class="anc" data-r="'+g+'">&gt;&gt;'+g+'</a>'});
+ var body=esc(p[1]).replace(/&gt;&gt;(\d+(?:[-,]\d+)*)/g,function(m,g){return '<a href="#r'+g.split(/[-,]/)[0]+'" class="anc" data-r="'+g+'">&gt;&gt;'+g+'</a>'}).replace(/(https?:\/\/[A-Za-z0-9._~:\/?#@!$'()*+,;=%-]+)/g,'<a href="$1" target="_blank" rel="noopener" class="ext">$1</a>');
  var id=ctx.ids[i]||idOf(p[0],i,t.id),c=ctx.cnt[id]||1;
  var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>';
  var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';

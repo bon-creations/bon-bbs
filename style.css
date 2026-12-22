@@ -18,3 +18,4 @@ header h1 a{display:inline-block;line-height:0;cursor:pointer}
 .idv{cursor:pointer}.idv.multi{color:#C0392B}.rp{padding-left:1.6em;font-size:.85em}.rp a{color:#C0392B;text-decoration:none}.res.hi{background:#FFF0B8}#bbs-pop .pi{padding:4px 0;border-bottom:1px dotted #D8C7A3}#bbs-pop .pi:last-child{border:0}
 
 #ver{text-align:center;font-size:.72em;color:#9A8460;margin:2px 0 4px;letter-spacing:.05em}
+.bd a.ext{word-break:break-all}
