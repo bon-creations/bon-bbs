@@ -107,3 +107,9 @@ body.honke:not(.dark) .catd>summary{background:#CCFFCC;border:1px solid #999;bor
 body.dark .catd>summary{background:#2A241E;border-color:#4A3E30}
 #navbtns{left:50%;transform:translateX(-50%);white-space:nowrap}#navbtns button{padding:5px 9px}
 header:has(#navbtns:not([hidden])){padding-top:50px}
+
+.gpage{position:relative;margin:12px 0;padding:12px 14px 12px 52px;border:2px dashed #E0C99A;border-radius:14px;background:#FFFDF6;line-height:1.9}
+.gpage .gn{position:absolute;left:10px;top:10px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#7B1E3A;color:#fff;font-weight:bold}
+.gpage .gt{font-weight:bold;color:#7B1E3A;margin-bottom:2px}.gpage p{margin:0}
+body.honke:not(.dark) .gpage{border:1px solid #999;border-radius:0;background:#fff}body.honke:not(.dark) .gpage .gn{border-radius:0;background:#CCFFCC;color:#000}
+body.dark .gpage{background:#2A241E;border-color:#4A3E30}body.dark .gpage .gt{color:#F0A3B0}
