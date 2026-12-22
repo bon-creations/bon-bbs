@@ -51,19 +51,19 @@ var TH=[
 ['ころころリス','庭の坂で、ボンは2回転がって止まった！ 記録更新したい！'],
 ['ハッピーアンテナ','わたしは3回転がったよ〜♪ 途中で歌いたくなっちゃった。'],
 ['赤いアタシ','アタシは、ふつうに転がるだけだわ。ふくらんでないんだから！'],
-['ななしボン','坂の下、渋滞してる。'],
+['ななしボン','坂の下、みんなでころころ並んでて、ほほえましい。'],
 ['ころころリス','>>4 ひょえ!? ボンたち、いつも順番を守ってるよ！'],
 ['ハッピーアンテナ','>>5 守ってないでしょ〜。先に転がっちゃう子もいるよ〜♪'],
 ['赤いアタシ','>>6 それ、ボンたちに言ってるの？ アタシは守ってるわよ！'],
 ['ななしボン','記録、誰が測ってるの？'],
 ['ころころリス','>>8 ボンが、ノートに書いてる。……ノート、どこだっけ。'],
 ['ハッピーアンテナ','>>9 またノート迷子〜♪'],
-['ななしボン','見つかるまで転がっとけ。'],
+['ななしボン','見つかるまで、のんびり転がってね。'],
 ['ころころリス','見つかった！ 坂の隅に落ちてた！ 記録、3回！'],
 ['ハッピーアンテナ','3回も転がれたんだ〜♪ すごいね！'],
 ['ころころリス','次は、4回に挑戦する！ ひょえ、きっと転がれる！'],
 ['心配性さん','坂では、くれぐれも、ケガのないように……。'],
-['ななしボン','ころころ記録、毎日更新して。']]},
+['ななしボン','ころころ記録、毎日更新できるといいね。']]},
 {id:5,t:'ほっぺが先に赤くなる問題について',tag:'ボンのからだ',p:[
 ['そでかくし','あの……ほっぺが先に赤くなってしまうのは、どうすればよいのでしょうか。'],
 ['ひなたぼっこ','……僕は、赤くならないときもあるよ。ねむいと、ぽかぽかするだけ。'],
@@ -165,12 +165,12 @@ var TH=[
 {id:12,t:'次の小説、どんなお話がいい？',tag:'小説の話',p:[
 ['町の記者さん','小説の新しいお話が出る、といううわさです！ 次はどんなお話がいいですか？'],
 ['おにぎりやさん','ごはんのお話がいいな〜。おにぎりが出てくるやつ〜。'],
-['ななしボン','>>2 いつも通り。'],
+['ななしボン','>>2 おにぎり、安定の人気だね。'],
 ['番台のあねご','銭湯が出てくる話も読みたいね。あたしの出番もあるかい？'],
 ['副館長さん','>>4 うむ、もちろん我輩の出番も必要である。'],
 ['見まわり係','自分は、見まわりの話が読みたいです！ 「異常なし」で始まって、「異常なし」で終わる話です！'],
-['ななしボン','>>6 それ、短い。'],
-['見まわり係','>>7 であります……短くても、きちんと整列しております！'],
+['ななしボン','>>6 短いけど、ほっとするお話になりそう。'],
+['見まわり係','>>7 ありがとうございます！ 短くても、きちんと整列しております！'],
 ['そでかくし','私は、ほっぺの色のお話が、そっと読めればいいです……。'],
 ['赤いアタシ','>>9 そでかくしさんは、赤くなるとこ読まれたくないんでしょ。でも、読みたい人は多いわよ。'],
 ['そでかくし','>>10 ……ありがとうございます。少しだけ、ありがたいです。'],
@@ -286,7 +286,7 @@ var TH=[
 ['ころころリス','ボンも、引きたい！ ひょえ、ころころ回るやつ！'],
 ['番台のあねご','>>4 あの回すやつかい。ころころリスが回しすぎて、玉が逃げないように気をつけなよ。'],
 ['焼きたて試食係','二等は、焼きたてパンの詰め合わせですよ！ 私も、朝から焼いてます！'],
-['ななしボン','三等が、いちばんおいしいのが毎年の罠。'],
+['ななしボン','三等のおいしいのが、毎年うれしいんだよね。'],
 ['心配性さん','>>7 罠ではなく、ちょうどよい量ですよ。当たりすぎると、食べきれませんから。'],
 ['赤いアタシ','アタシは、ティッシュでいいわ。ふくらんでるのを、つつかれたときに、使うから。'],
 ['ころころリス','>>9 ひょえ!? つつかない！ ……たぶん！'],
@@ -420,7 +420,7 @@ var TH=[
 ['ころころリス','検索、ひょえ!? 「ころころ」で探したら、ボンばっかり出てきた！'],
 ['副館長さん','板ごとに分かれておるのも、よい。我輩は「小説の話」の板をよく見るのだ。'],
 ['そでかくし','……あの、自分の名前を検索するのは、恥ずかしいので、やめておきます。'],
-['ななしボン','自分の名前で検索するやつ、絶対いる。'],
+['ななしボン','自分の名前、こっそり検索したくなるよね。'],
 ['ころころリス','>>11 ひょえ!? ボン、した！'],
 ['町の記者さん','補足です！ 板は「ごはん」「ボンのからだ」「町のうわさ」などに分かれていて、スレの数も、ひと目でわかります！'],
 ['見まわり係','>>13 自分、全部の板を見まわりました！ 異常なし！'],
@@ -487,8 +487,8 @@ var TH=[
 ['ハッピーアンテナ','次の小説も楽しみ〜♪ どんなお話がいいか、みんなで言ってたよね！'],
 ['赤いアタシ','>>9 アタシは、ごはんと、ちょっとだけ冒険のあるお話がいいわ。'],
 ['町の記者さん','取材メモです！ 好きな場面ランキング、そのうち発表したいです！'],
-['ななしボン','発表されたら、全員が自分の場面を主張する。'],
-['ころころリス','>>12 ひょえ!? ボンも主張する！']]},
+['ななしボン','発表されたら、みんな自分の場面を応援しそう。'],
+['ころころリス','>>12 ひょえ!? ボンも応援する！']]},
 {id:33,t:'今年の思い出、ひとつ言っていこう',tag:'暮らし',p:[
 ['町の記者さん','年末企画です！ 今年いちばんの思い出を、教えてください！'],
 ['おにぎりやさん','おにぎりを、いっぱい握ったことかな〜。毎日、おいしかったよ〜。'],
@@ -536,7 +536,7 @@ var TH=[
 ['ころころリス','>>8 ひょえ!? ぴよの記事、ボンも読みたい！'],
 ['切手あつめ','切手の記事も、おそれながら、お願いしたいです……。'],
 ['赤いアタシ','>>10 あなたの切手、たしかに見てみたいわね。'],
-['ななしボン','記事リクエスト、だいたい食べ物と体の話。'],
+['ななしボン','リクエスト、食べ物と体の話が多くて、ほっこりする。'],
 ['おにぎりやさん','>>12 大事なことだよ〜。'],
 ['かんづめボン','リクエスト、メモしました。ひとつずつ、考えます。'],
 ['町の記者さん','>>14 速報です！ 管理人さんが、リクエストを読んでいます！']]}
@@ -548,7 +548,10 @@ function idOf(n,i,tid){return IDS[n]||hid(n,'t'+tid+'p'+i)}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function pad(n){return n<10?'0'+n:''+n}
 function base(tid){return 6*60+(tid*53)%(15*60)}
-function tm(tid,i){var m=base(tid)+i*3;return '2026/12/22(火) '+pad(Math.floor(m/60))+':'+pad(m%60)}
+function tm(tid,i){var m=base(tid)+i*3,s=(tid*37+i*53)%60,c=(tid*91+i*17)%100;return '2026/12/22(火) '+pad(Math.floor(m/60))+':'+pad(m%60)+':'+pad(s)+'.'+pad(c)}
+var ctx={ids:[],cnt:{},ord:[],refs:{}};
+function nums(s){var o=[];String(s).split(',').forEach(function(p){var m=p.match(/^(\d+)-(\d+)$/);if(m){for(var k=+m[1];k<=Math.min(+m[2],+m[1]+60);k++)o.push(k)}else if(/^\d+$/.test(p))o.push(+p)});return o}
+function mkctx(t){ctx={ids:[],cnt:{},ord:[],refs:{}};t.p.forEach(function(p,i){if(p[1]==='#del')return;var id=idOf(p[0],i,t.id);ctx.ids[i]=id;ctx.cnt[id]=(ctx.cnt[id]||0)+1;ctx.ord[i]=ctx.cnt[id];var re=/>>(\d+(?:[-,]\d+)*)/g,m;while((m=re.exec(p[1]))){nums(m[1]).forEach(function(n){var a=ctx.refs[n]=ctx.refs[n]||[];if(a.indexOf(i+1)<0)a.push(i+1)})}})}
 function last(t){var m=base(t.id)+(t.p.length-1)*3;return pad(Math.floor(m/60))+':'+pad(m%60)}
 function ikioi(t){var span=Math.max(1,(t.p.length-1)*3)/60;return Math.round(t.p.length/span*10)/10}
 var root=document.getElementById('bbs-root');
@@ -586,20 +589,27 @@ function list(cat,q){
 function postHtml(t,i,p){
  var n=i+1;
  if(p[1]==='#del')return '<div class="res" id="r'+n+'"><span class="no">'+n+'</span> <span class="del">この発言は削除されました。</span></div>';
- var body=esc(p[1]).replace(/&gt;&gt;(\d+)/g,'<a href="#r$1" class="anc" data-n="$1">&gt;&gt;$1</a>');
- return '<div class="res" id="r'+n+'"><span class="no">'+n+'</span> 名前：<span class="nm">'+esc(p[0])+'</span> <span class="meta">'+tm(t.id,i)+' ID:'+idOf(p[0],i,t.id)+'</span><div class="bd">'+body+'</div></div>'}
+ var body=esc(p[1]).replace(/&gt;&gt;(\d+(?:[-,]\d+)*)/g,function(m,g){return '<a href="#r'+g.split(/[-,]/)[0]+'" class="anc" data-r="'+g+'">&gt;&gt;'+g+'</a>'});
+ var id=ctx.ids[i]||idOf(p[0],i,t.id),c=ctx.cnt[id]||1;
+ var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>';
+ var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';
+ return '<div class="res" id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<span class="nm">'+esc(p[0])+'</span> <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span><div class="bd">'+body+'</div>'+rp+'</div>'}
 function show(id,mode){
  var t=TH.filter(function(x){return x.id==id})[0];if(!t)return list();
  document.title=t.t+' - ぼんちゃんねる';
- var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);
+ mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#t'+t.id+'">全部</a> <a href="#t'+t.id+'/l10">最新10</a> <a href="#bottom">▼下へ</a></div><h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag)+'</span></h2>';
  for(var i=from;i<t.p.length;i++)h+=postHtml(t,i,t.p[i]);
  h+='<div id="bottom" class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#top">▲上へ</a></div><p class="meta" style="margin:10px 0">※このスレッドは、みる専用です。書きこみはできません。</p>';
  root.innerHTML=h;window.scrollTo(0,0);if(jump){var el=document.getElementById('r'+jump);if(el){el.classList.add('flash');el.scrollIntoView({block:'center'})}}}
 function route(){var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|p\d+))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
-document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.anc');if(!a){pop.style.display='none';return}
- var el=document.getElementById('r'+a.getAttribute('data-n'));if(!el)return;
- pop.innerHTML=el.innerHTML;var r=a.getBoundingClientRect();pop.style.display='block';pop.style.left=Math.max(4,Math.min(r.left,window.innerWidth-pop.offsetWidth-4))+'px';pop.style.top=(window.scrollY+r.bottom+4)+'px'});
+document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.anc,a.rpl');if(!a){pop.style.display='none';return}
+ var h='';nums(a.getAttribute('data-r')).slice(0,12).forEach(function(n){var el=document.getElementById('r'+n);if(el)h+='<div class="pi">'+el.innerHTML+'</div>'});if(!h)return;
+ pop.innerHTML=h;var r=a.getBoundingClientRect();pop.style.display='block';pop.style.left=Math.max(4,Math.min(r.left,window.innerWidth-pop.offsetWidth-4))+'px';pop.style.top=(window.scrollY+r.bottom+4)+'px'});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.rpl');if(t){e.preventDefault();return}
+ var v=e.target.closest&&e.target.closest('#bbs-root .idv');if(!v)return;var id=v.getAttribute('data-id'),on=v.getAttribute('data-on')!=='1';
+ [].forEach.call(document.querySelectorAll('#bbs-root .res'),function(r){r.classList.toggle('hi',on&&r.getAttribute('data-id')===id)});
+ [].forEach.call(document.querySelectorAll('#bbs-root .idv'),function(s){s.setAttribute('data-on','')});if(on)v.setAttribute('data-on','1')});
 window.addEventListener('hashchange',route);route();
 /* リンクをコピー(いまのページ・スレのアドレス) */
 (function(){var hd=document.querySelector('header');if(!hd)return;
