@@ -1,5 +1,5 @@
 *{box-sizing:border-box}body{margin:0;background:#EFE9DD;color:#2E241C;font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;line-height:1.7}
-header{background:#7A2434;color:#fff;padding:14px 16px;text-align:center}header h1{margin:0;font-size:1.6em;letter-spacing:.1em}header p{margin:2px 0 0;font-size:.85em;opacity:.9}
+header{background:#EFE9DD;color:#7A2434;padding:12px 16px 4px;text-align:center}header h1{margin:0;line-height:0}header h1 img{width:min(92%,560px);height:auto}header p{margin:4px 0 0;font-size:.85em;color:#75634D}
 main{max-width:860px;margin:0 auto;padding:12px}
 footer{max-width:860px;margin:0 auto;padding:16px;text-align:center;color:#75634D;font-size:.9em}footer a{color:#7A2434}
 a{color:#2E5BA8}.meta{color:#75634D;font-size:.82em}.nm{color:#2E7D32;font-weight:bold}.no{font-weight:bold;color:#7A2434}.del{color:#999}
