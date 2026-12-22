@@ -5460,8 +5460,8 @@ var TH=[
 ['ハッピーアンテナ','新しい板で、また新しいお友だちができるといいな〜♪'],
 ['おまけ多め','俺は、ごはんの板に、いつも通う'],
 ['ななしボン','>>22 安定のごはん板']]},
-{id:108,t:'【お知らせ】ころころリスの書きこみに「見まもり」の表示がつきました',tag:'お知らせ・新機能',p:[
-['かんづめボン','管理人です。ころころリスの書きこみには、おとなボンが見まもっている印として、「（○○が見まもり中）」の表示がつくようになりました。ころころリスは、おとなボンが見ているところで書いてください。'],
+{id:108,t:'【お知らせ】ころころリスの書きこみは、おとなボンが見まもっています',tag:'お知らせ・新機能',p:[
+['かんづめボン','管理人です。ころころリスの書きこみは、いつも、おとなボンが近くで見まもっています。ころころリスは、おとなボンが見ているところで書いてください。'],
 ['ななしボン','>>1 おつボン〜'],
 ['ころころリス','ボン、ひとりでは書かないよ。みんなに見てもらって書くね'],
 ['副館長さん','うむ。ころころリスが書くときは、我輩たちが、そばで見ておるのである。'],
@@ -8720,7 +8720,7 @@ var TH=[
 ['赤いアタシ','>>18 ……もう。やめてって言ってるでしょ'],
 ['ななしボン','みんなに好かれてる'],
 ['赤いアタシ','>>20 ……ありがと']]},
-{id:216,t:'【質問】ころころリスだけど質問ある？（見まもり付き）',tag:'質問ある？,ボンのからだ',p:[
+{id:216,t:'【質問】ころころリスだけど質問ある？',tag:'質問ある？,ボンのからだ',p:[
 ['ころころリス','ボンだよ。ころころリスだよ。質問があれば、答えるよ。見まもりの人も、いっしょにいるよ'],
 ['副館長さん','>>1 うむ。我輩が、そばについておるのである。無理な質問は、遠慮してほしいのである'],
 ['ななしボン','>>1 スペックは？'],
@@ -8861,7 +8861,7 @@ function postHtml(t,i,p){
  var own=(ctx.ids[0]||idOf(t.p[0][0],0,t.id))===id;var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>'+(own&&i>0?' <span class="ow">【主】</span>':'');
  var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';
  var bc=BCOL[p[0]]||(p[0]==='ななしボン'?'nn':'ot');var fc=BFACE[p[0]]?' <span class="fc">'+BFACE[p[0]]+'</span>':'';
- return '<div class="res bc-'+bc+'"'+(NCOL[p[0]]?' style="--nc:'+NCOL[p[0]]+'"':'')+' id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a>'+fc+' <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span>'+(p[0]==='ころころリス'&&watcher(t,i)?'<span class="wch">（'+esc(watcher(t,i))+'が見まもり中）</span>':'')+'<div class="bd">'+body+'</div>'+rp+'</div>'}
+ return '<div class="res bc-'+bc+'"'+(NCOL[p[0]]?' style="--nc:'+NCOL[p[0]]+'"':'')+' id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a>'+fc+' <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span>'+'<div class="bd">'+body+'</div>'+rp+'</div>'}
 function navHtml(t,mode,bot){
  var n=t.p.length,h='<div'+(bot?' id="bottom"':'')+' class="nav"><a href="#">■ 板にもどる</a> <a href="#t'+t.id+'">全部</a>';
  for(var a=1,k=0;a<=n&&k<8;a+=100,k++){h+=' <a href="#t'+t.id+'/r'+a+'-'+Math.min(n,a+99)+'">'+a+'-'+Math.min(n,a+99)+'</a>'}
