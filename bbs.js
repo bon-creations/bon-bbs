@@ -8457,9 +8457,9 @@ document.addEventListener('click',function(e){var rn=e.target.closest&&e.target.
 applyStyle();window.addEventListener('hashchange',function(){renderSide()});window.addEventListener('hashchange',route);route();renderSide();
 /* リンクをコピー(いまのページ・スレのアドレス) */
 (function(){var hd=document.querySelector('header');if(!hd)return;
-var b=document.createElement('button');b.type='button';b.id='copylink';b.textContent='🔗 リンクをコピー';b.setAttribute('aria-label','このページのリンクをコピー');
+var b=document.createElement('button');b.type='button';b.id='copylink';b.textContent='🔗';b.setAttribute('aria-label','このページのリンクをコピー');
 var base=b.textContent,tm2;
-function done(ok){b.textContent=ok?'✓ コピーしたよ！':'コピーできなかったよ';clearTimeout(tm2);tm2=setTimeout(function(){b.textContent=base},2000)}
+function done(ok){b.textContent=ok?'✅':'⚠️';clearTimeout(tm2);tm2=setTimeout(function(){b.textContent=base},2000)}
 function fb(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);done(ok)}
 b.addEventListener('click',function(){var u=location.href.split('#')[0]+(/^#t\d+/.test(location.hash)?location.hash.replace(/#(t\d+).*/,'#$1'):'');
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){done(true)},function(){fb(u)})}else fb(u)});
@@ -8469,7 +8469,7 @@ hd.appendChild(b)})();
 (function(){var hd=document.querySelector('header');if(!hd)return;var KEY='bbsDark',st=null;try{st=localStorage.getItem(KEY)}catch(e){}
 var on=st==='1'||(st===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
 var b=document.createElement('button');b.type='button';b.id='darkbtn';
-function apply(){document.body.classList.toggle('dark',on);b.textContent=on?'☀️ ライト':'🌙 ダーク';b.setAttribute('aria-label',on?'ライトモードにする':'ダークモードにする');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',on?'#1E1A16':'#EFE9DD')}
+function apply(){document.body.classList.toggle('dark',on);b.textContent=on?'☀️':'🌙';b.setAttribute('aria-label',on?'ライトモードにする':'ダークモードにする');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',on?'#1E1A16':'#EFE9DD')}
 b.addEventListener('click',function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply()});
 apply();hd.appendChild(b)})();
 

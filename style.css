@@ -119,3 +119,6 @@ body:not(.honke) .res.bc-er{--bc:#3AA6A0;--nc:#1E7F79;border-color:#BFE0DD;backg
 body:not(.honke) .res.bc-tw{--bc:#6CC4EE;--nc:#2A8FC4;border-color:#C5E5F6;background:#F5FBFE}
 
 .gusers{padding-left:14px}.gusers .gn{position:static;display:inline-block;margin-right:8px}.gusers .gt{display:inline}.gg{margin:10px 0}.ggt{font-weight:bold;margin-bottom:4px}.ge{font-size:1.1em}
+#copylink,#refreshbtn,#darkbtn,#navbtns button{min-width:38px;padding:6px 10px;line-height:1.2;text-align:center}
+#refreshbtn,#copylink{top:8px}#copylink{right:10px}#refreshbtn{right:56px}
+@media(max-width:430px){#copylink,#refreshbtn,#darkbtn{padding:5px 9px}#refreshbtn{top:8px}}
