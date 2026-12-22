@@ -8437,6 +8437,10 @@ function guide(){
  ];
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box guide"><div class="bh">📖 はじめての ぼんちゃんねる <span class="meta">（ボンのための つかいかた えほん）</span></div><div class="gbody">';
  P.forEach(function(p,i){h+='<div class="gpage"><div class="gn">'+(i+1)+'</div><div class="gt">'+p[0]+'</div><p>'+p[1]+'</p></div>'});
+ var GR=[['ボンの なかまたち',['赤いアタシ','ハッピーアンテナ','ころころリス','おひつのとなり','ひなたぼっこ','そでかくし','副館長さん','かんづめボン'],'ボン風の色：赤・黄・青・緑・紫・ピンク・にじ・ワインレッド'],['ナイツ家',['ジニーのおじいちゃん','赤ずきん','掘り当て待ち','ジニーのお母さん','ディガー見習い'],'ボンダイルから きた 一家。ぶどう色'],['エーデルリッター',['一人遊び','酒場の歌い手','鋼','めらめら','指図は受けない','野生の勘','置き物'],'ボンダイルから きた なかま。青緑'],['町の ボン',['早起き駅員','番台のあねご','見まわり係','焼きたて試食係','おまけ多め','切手あつめ','町の記者さん','やわらか先生','本のしおり','商店街のおれ','心配性さん','ハンコまっすぐ'],'まちで くらす ボンたち。スカイブルー']];
+ h+='<div class="gpage gusers"><div class="gn">★</div><div class="gt">ここに いる ボンたち</div><p>なまえを おすと、その ボンの ひとことを まとめて 読めるよ。<br>なまえの よこの え(絵文字)は、ボン風の ときの しるしだよ。</p>';
+ GR.forEach(function(g){h+='<div class="gg"><div class="ggt">'+g[0]+' <span class="meta">'+g[2]+'</span></div><div class="ulist">';g[1].forEach(function(n){h+='<a class="uchip" href="#u/'+encodeURIComponent(n)+'"><span class="ge">'+(BFACE[n]||'')+'</span> '+esc(n)+'</a>'});h+='</div></div>'});
+ h+='<div class="gg"><div class="ggt">ななしボン</div><p style="margin:2px 0">なまえが ない ボン。いろんな ボンが ごちゃまぜで 書いているよ。</p></div></div>';
  h+='<p class="meta" style="text-align:center;margin:14px 0 4px">おしまい。ボン！</p></div></div>';
  root.innerHTML=h;window.scrollTo(0,0)}
 

@@ -117,3 +117,5 @@ body.dark .gpage{background:#2A241E;border-color:#4A3E30}body.dark .gpage .gt{co
 body:not(.honke) .res.bc-kn{--bc:#9A4F94;--nc:#6D2A5E;border-color:#E3C9DE;background:#FBF5FA}
 body:not(.honke) .res.bc-er{--bc:#3AA6A0;--nc:#1E7F79;border-color:#BFE0DD;background:#F5FCFB}
 body:not(.honke) .res.bc-tw{--bc:#6CC4EE;--nc:#2A8FC4;border-color:#C5E5F6;background:#F5FBFE}
+
+.gusers{padding-left:14px}.gusers .gn{position:static;display:inline-block;margin-right:8px}.gusers .gt{display:inline}.gg{margin:10px 0}.ggt{font-weight:bold;margin-bottom:4px}.ge{font-size:1.1em}
