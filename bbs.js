@@ -5531,7 +5531,7 @@ var TH=[
 ['副館長さん','うむ。管理人殿は、いつも丁寧であるな'],
 ['かんづめボン','>>20 恐縮です。みなさんの声が、大きな励みになります。'],
 ['やわらか先生','質問や要望を書きやすい場所があるのは、安心ですね。']]},
-{id:142,t:'ボンダイルを読んだ感想',tag:'小説の話',p:[
+{id:142,t:'ボンダイルを読んだ感想',tag:'小説の話,ボンダイル',p:[
 ['一人遊び','『ボンダイル』を読んだよ。……わたし、ディガーのところが好きだった。 (｡´ω`｡)🌳'],
 ['ハッピーアンテナ','>>1 おつボン〜♪'],
 ['ハッピーアンテナ','>>1 わたしは、アニマの六属性のところが好き〜♪ どんな力か想像しちゃう'],
@@ -6835,7 +6835,7 @@ var TH=[
 ['指図は受けない','>>30 また赤くなってるぞ。……ふん、飲み終わったら、少し休め。倒れられても、困るんだ'],
 ['ななしボン','>>31 いい光景'],
 ['副館長さん','うむ。静かなやさしさが、行き交っておるのであるな']]},
-{id:181,t:'【うた】いっしょに歌う約束をした、みんなで聞きに来てね',tag:'うた・おんがく',p:[
+{id:181,t:'【うた】いっしょに歌う約束をした、みんなで聞きに来てね',tag:'うた・おんがく,ボンダイル',p:[
 ['酒場の歌い手','ハッピーアンテナと、いっしょに歌う約束をしたの。みんなも、聞きに来てね (´ー`)♪🎤'],
 ['ななしボン','>>1 おつボン、楽しみ'],
 ['ハッピーアンテナ','>>2 ほんと〜♪ 緊張するけど、うれしい！'],
@@ -6867,7 +6867,7 @@ var TH=[
 ['ななしボン','>>28 楽しみすぎる'],
 ['酒場の歌い手','ここでの歌い方、まだ慣れないけど……あなたが隣にいると、安心するわ'],
 ['ハッピーアンテナ','>>30 わたしも〜♪ いっしょだと、心強い']]},
-{id:182,t:'【見学】副館長さんが、ナイツ家の館の見学に付き合ってくれた',tag:'おでかけ・町あるき',p:[
+{id:182,t:'【見学】副館長さんが、ナイツ家の館の見学に付き合ってくれた',tag:'おでかけ・町あるき,ボンダイル',p:[
 ['ジニーのおじいちゃん','副館長さんに、館を案内してもらったぞ。うちの家族みんなで、見学に行ってきたんじゃ。'],
 ['ななしボン','>>1 おつボン、どうだった？'],
 ['ディガー見習い','>>2 すごかったよ！ 広くて、本がいっぱいで、わくわくした！'],
@@ -6900,7 +6900,7 @@ var TH=[
 ['副館長さん','>>29 我輩、楽しみにしておるぞ。道すがら、ぜひ昔の話も聞かせてほしいのである'],
 ['ジニーのおじいちゃん','>>30 うむ。長くなるが、よいか'],
 ['副館長さん','>>31 長いほど、ありがたいのである']]},
-{id:183,t:'【石】石あつめに行ってきたよ、置き物さんといっしょだったよ',tag:'おでかけ・町あるき',p:[
+{id:183,t:'【石】石あつめに行ってきたよ、置き物さんといっしょだったよ',tag:'おでかけ・町あるき,ボンダイル',p:[
 ['ころころリス','きのう、石あつめに行ったよ。置き物さんといっしょだったんだ'],
 ['ななしボン','>>1 おつボン、どうだった？'],
 ['置き物','>>2 ……石は、たくさん、あった'],
@@ -6934,7 +6934,7 @@ var TH=[
 ['ななしボン','>>30 小さな探検隊'],
 ['副館長さん','うむ。次も、我輩が同行するのであるぞ'],
 ['ころころリス','>>32 副館長さん、また来てくれるんだね。うれしいな']]},
-{id:184,t:'【勝負】薪割りのほかにも、勝負したい。ふむ、受けて立つ',tag:'あそび・クイズ',p:[
+{id:184,t:'【勝負】薪割りのほかにも、勝負したい。ふむ、受けて立つ',tag:'あそび・クイズ,ボンダイル',p:[
 ['赤いアタシ','ねえ、めらめら。薪割りのほかにも、勝負しない？ アタシ、負けないわよ'],
 ['ななしボン','>>1 おつボン、勝負だ'],
 ['めらめら','>>2 ふむ。受けて立とう。どんな勝負だ'],
@@ -6968,7 +6968,7 @@ var TH=[
 ['めらめら','>>30 ふっ。リーダー同士の勝負は、こうでなくてはな'],
 ['赤いアタシ','>>31 ……あんた、わりと楽しんでるでしょ'],
 ['めらめら','>>32 否定は、しない']]},
-{id:185,t:'【おにぎり】はじめて自分で握った日の話',tag:'ごはん',p:[
+{id:185,t:'【おにぎり】はじめて自分で握った日の話',tag:'ごはん,ボンダイル',p:[
 ['一人遊び','……はじめて、おにぎりを握った。おにぎりやさんに、教えてもらった'],
 ['ななしボン','>>1 おつボン、どうだった？'],
 ['おにぎりやさん','>>2 ちゃんと握れたよ〜。ほんとに、上手だったんだ〜'],
@@ -7034,7 +7034,7 @@ var TH=[
 ['掘り当て待ち','>>32 ああ。次は、もっと北まで行ってみるか'],
 ['町の記者さん','速報です！ 親子で石さがし、ほほえましい結果となりました！'],
 ['ジニーのお母さん','>>34 夕ごはん、できてるわよ。手を洗ってきなさい']]},
-{id:187,t:'【夫婦】ふたりが出会ったころの話、聞かせてほしい',tag:'暮らし',p:[
+{id:187,t:'【夫婦】ふたりが出会ったころの話、聞かせてほしい',tag:'暮らし,ボンダイル',p:[
 ['ななしボン','ジニーのおじいちゃんと赤ずきんさんが出会ったころの話、聞いてみたいな'],
 ['ジニーのおじいちゃん','>>1 おお、わしらの話か。長くなるが、よいか'],
 ['ハッピーアンテナ','>>2 聞きたい〜♪ ぜひぜひ'],
@@ -7069,7 +7069,7 @@ var TH=[
 ['ななしボン','>>31 家族の時間がいい'],
 ['赤ずきん','ふふ。今日も、あの人の隣で、お茶を飲むわね'],
 ['ジニーのおじいちゃん','>>33 ……うむ。わしも、いっしょに飲もう']]},
-{id:188,t:'【家族】ナイツ家の、ある休日の食卓をのぞいてみた',tag:'暮らし',p:[
+{id:188,t:'【家族】ナイツ家の、ある休日の食卓をのぞいてみた',tag:'暮らし,ボンダイル',p:[
 ['町の記者さん','速報です！ ナイツ家の休日の食卓を、取材させていただきました！'],
 ['ななしボン','>>1 おつボン、どんな感じ？'],
 ['ジニーのおじいちゃん','>>2 取材とは、おおげさじゃのう。ただの、家族の食事じゃよ'],
@@ -7126,29 +7126,29 @@ function ikioi(t){var span=Math.max(1,(t.p.length-1)*stp(t.id))/60;return Math.r
 var root=document.getElementById('bbs-root');
 var pop=document.createElement('div');pop.id='bbs-pop';document.body.appendChild(pop);
 function norm(s){return String(s).toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
-var ORD={};(function(){var rest=TH.slice().sort(function(a,b){return b.id-a.id}),prev='',k=0;while(rest.length){var j=0;for(var i=0;i<rest.length&&i<40;i++){if(rest[i].tag!==prev){j=i;break}}var t=rest.splice(j,1)[0];ORD[t.id]=k++;prev=t.tag}})();
+var ORD={};(function(){var rest=TH.slice().sort(function(a,b){return b.id-a.id}),prev='',k=0;while(rest.length){var j=0;for(var i=0;i<rest.length&&i<40;i++){if(rest[i].tag.split(',')[0]!==prev){j=i;break}}var t=rest.splice(j,1)[0];ORD[t.id]=k++;prev=t.tag.split(',')[0]}})();
 var SORT='new',CURC='',CURQ='';try{SORT=(function(v){return v==='cnt'||v==='age'?v:'new'})(localStorage.getItem('bbsSort'))}catch(e){}
 function resultsHtml(cat,q){
  var h='',qq=norm(q.trim());
- var ths=TH.filter(function(t){return !cat||t.tag===cat});
+ var ths=TH.filter(function(t){return !cat||t.tag.split(',').indexOf(cat)>=0});
  if(qq){
   var total=0,out='';
   ths.slice().sort(function(a,b){return a.id-b.id}).forEach(function(t){
    var hits=[];if(norm(t.t).indexOf(qq)>=0)hits.push(-1);
    t.p.forEach(function(p,i){if(p[1]==='#del')return;if(norm(p[0]).indexOf(qq)>=0||norm(p[1]).indexOf(qq)>=0)hits.push(i)});
    if(!hits.length)return;total+=hits.length;
-   out+='<div class="hit"><a href="#t'+t.id+'"><b>'+esc(t.t)+'</b></a> <span class="meta">#'+esc(t.tag)+' ／ '+hits.length+'件</span>';
+   out+='<div class="hit"><a href="#t'+t.id+'"><b>'+esc(t.t)+'</b></a> <span class="meta">#'+esc(t.tag.split(',').join(' / '))+' ／ '+hits.length+'件</span>';
    hits.filter(function(i){return i>=0}).slice(0,6).forEach(function(i){var p=t.p[i];var s=p[1].length>60?p[1].slice(0,60)+'…':p[1];
     out+='<div class="hl"><a href="#t'+t.id+'/p'+(i+1)+'">&gt;&gt;'+(i+1)+'</a> <span class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'">'+esc(p[0])+'</span>：'+esc(s)+'</div>'});
    out+='</div>'});
   return '<div class="box"><div class="bh">「'+esc(q.trim())+'」の検索結果'+(cat?'（'+esc(cat)+'）':'')+'：'+total+'件</div>'+(out||'<p class="meta" style="padding:10px">見つからなかったよ。ほかの言葉で探してみてね。</p>')+'</div>'}
  h+='<div class="box"><div class="bh">スレッド一覧'+(cat?'：'+esc(cat):'')+' <span class="meta">('+ths.length+')</span> <span class="sortb"><a href="#" class="sb'+(SORT==='new'?' on':'')+'" data-s="new">新着順</a><a href="#" class="sb'+(SORT==='cnt'?' on':'')+'" data-s="cnt">レス数順</a><a href="#" class="sb'+(SORT==='age'?' on':'')+'" data-s="age">更新順(age)</a></span></div><div class="tll">';
  ths.slice().sort(function(a,b){return SORT==='age'?(lastm(b)-lastm(a)||b.id-a.id):SORT==='cnt'?(b.p.length-a.p.length||b.id-a.id):(cat||CURQ?b.id-a.id:ORD[a.id]-ORD[b.id])}).forEach(function(t,k){
-  h+='<div class="tr"><a href="#t'+t.id+'"><span class="tn">'+t.id+':</span> '+(t.tag==='お知らせ・新機能'?'★ ':'')+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">'+esc(t.tag)+' ／ 勢い '+ikioi(t)+' ／ 最終 '+last(t)+'</div></div>'});
+  h+='<div class="tr"><a href="#t'+t.id+'"><span class="tn">'+t.id+':</span> '+(t.tag.split(',').indexOf('お知らせ・新機能')>=0?'★ ':'')+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">'+esc(t.tag.split(',').join(' / '))+' ／ 勢い '+ikioi(t)+' ／ 最終 '+last(t)+'</div></div>'});
  return h+'</div></div>'}
 function list(cat,q){
  document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';CURC=cat;CURQ=q;
- var order=[],cnt={};TH.forEach(function(t){if(!cnt[t.tag]){cnt[t.tag]=0;order.push(t.tag)}cnt[t.tag]++});
+ var order=[],cnt={};TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
  var h='<div class="notice"><b>【お知らせ】</b> 管理人：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。<div class="rules"><b>【ぼんちゃんねるの、お約束】</b><ol><li>やさしい言葉で、書いてください。</li><li>本名ではなく、ハンドルネームで呼びあいましょう。</li><li>書きこみの終わりに、顔文字をそえてもいいです。</li><li>スレを立てたボンには、「おつボン」を。</li></ol></div></div>';
  h+=adHtml(0);h+='<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a></div>';
  h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
@@ -7196,7 +7196,7 @@ function users(name){
  document.title=name+'の書きこみ - ぼんちゃんねる';
  var ids=Object.keys(byName).map(Number).sort(function(a,b){return b-a}),out='';
  ids.forEach(function(id){var e=byName[id],t=e.t,hs=e.h;
-  out+='<div class="hit"><a href="#t'+t.id+'"><b>'+esc(t.t)+'</b></a> <span class="meta">#'+esc(t.tag)+' ／ '+hs.length+'件</span>';
+  out+='<div class="hit"><a href="#t'+t.id+'"><b>'+esc(t.t)+'</b></a> <span class="meta">#'+esc(t.tag.split(',').join(' / '))+' ／ '+hs.length+'件</span>';
   hs.slice(0,5).forEach(function(i){var s2=t.p[i][1];s2=s2.length>70?s2.slice(0,70)+'…':s2;out+='<div class="hl"><a href="#t'+t.id+'/p'+(i+1)+'">&gt;&gt;'+(i+1)+'</a> '+esc(s2)+'</div>'});
   if(hs.length>5)out+='<div class="hl meta">ほか'+(hs.length-5)+'件は、スレの中で読めるよ</div>';
   out+='</div>'});
