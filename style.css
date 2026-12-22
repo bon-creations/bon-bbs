@@ -21,3 +21,4 @@ header h1 a{display:inline-block;line-height:0;cursor:pointer}
 .bd a.ext{word-break:break-all}
 .nm.adm{color:#7B1E3A}
 .tll .tr{padding:7px 10px;border-bottom:1px dotted #D8C7A3}.tll .tr>a{color:#2E5BA8;text-decoration:none;font-size:1.02em}.tll .tn{color:#7A2434;font-weight:bold}.tll .tc{color:#C0392B}.tll .tr .meta{font-size:.74em;margin-top:2px}
+.bd{white-space:pre-line}
