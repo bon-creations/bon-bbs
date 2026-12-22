@@ -113,3 +113,7 @@ header:has(#navbtns:not([hidden])){padding-top:50px}
 .gpage .gt{font-weight:bold;color:#7B1E3A;margin-bottom:2px}.gpage p{margin:0}
 body.honke:not(.dark) .gpage{border:1px solid #999;border-radius:0;background:#fff}body.honke:not(.dark) .gpage .gn{border-radius:0;background:#CCFFCC;color:#000}
 body.dark .gpage{background:#2A241E;border-color:#4A3E30}body.dark .gpage .gt{color:#F0A3B0}
+
+body:not(.honke) .res.bc-kn{--bc:#B07A42;--nc:#8A5418;border-color:#E3CDB0;background:#FFFAF2}
+body:not(.honke) .res.bc-er{--bc:#3AA6A0;--nc:#1E7F79;border-color:#BFE0DD;background:#F5FCFB}
+body:not(.honke) .res.bc-tw{--bc:#EE8A4A;--nc:#C9601F;border-color:#F6D2B8;background:#FFF9F4}
