@@ -7787,6 +7787,8 @@ var LASTAD=null;function adHtml(k){var a,n=0;do{a=ADS[Math.floor(Math.random()*A
 var PART={55:43,56:52,57:45};var NEXTP={};for(var pk in PART)NEXTP[PART[pk]]=+pk;
 function partNav(t){var h='';if(PART[t.id])h+='<a href="#t'+PART[t.id]+'">◀ 前スレ</a> ';if(NEXTP[t.id])h+='<a href="#t'+NEXTP[t.id]+'">次スレ ▶</a>';return h}
 function watcher(t,i){var o=[-1,1,-2,2];for(var k=0;k<o.length;k++){var q=t.p[i+o[k]];if(q&&q[0]!=='ころころリス'&&q[0]!=='ななしボン'&&q[1]!=='#del')return q[0]}return ''}
+var BCOL={'赤いアタシ':'r','ころころリス':'b','ハッピーアンテナ':'y','おひつのとなり':'g','ひなたぼっこ':'p','そでかくし':'k','副館長さん':'n','かんづめボン':'a'};
+var BFACE={'赤いアタシ':'(｀・ω・´)','ころころリス':'(○△○)','ハッピーアンテナ':'(*´▽`*)','おひつのとなり':'(っ´ω`c)','ひなたぼっこ':'(-ω-)zzZ','そでかくし':'(〃´ω`〃)','副館長さん':'( ･`ω･´)','かんづめボン':'(･ω･)つ◎','鋼':'(｀-´)⚔','一人遊び':'(｡´ω`｡)🌳','酒場の歌い手':'(´ー`)♪'};
 function postHtml(t,i,p){
  var n=i+1;
  if(p[1]==='#del')return '<div class="res" id="r'+n+'"><span class="no">'+n+'</span> <span class="del">この発言は削除されました。</span></div>';
@@ -7794,7 +7796,8 @@ function postHtml(t,i,p){
  var id=ctx.ids[i]||idOf(p[0],i,t.id),c=ctx.cnt[id]||1;
  var own=(ctx.ids[0]||idOf(t.p[0][0],0,t.id))===id;var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>'+(own&&i>0?' <span class="ow">【主】</span>':'');
  var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';
- return '<div class="res" id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a> <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span>'+(p[0]==='ころころリス'&&watcher(t,i)?'<span class="wch">（'+esc(watcher(t,i))+'が見まもり中）</span>':'')+'<div class="bd">'+body+'</div>'+rp+'</div>'}
+ var bc=BCOL[p[0]]||(p[0]==='ななしボン'?'nn':'ot');var fc=BFACE[p[0]]?' <span class="fc">'+BFACE[p[0]]+'</span>':'';
+ return '<div class="res bc-'+bc+'" id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a>'+fc+' <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span>'+(p[0]==='ころころリス'&&watcher(t,i)?'<span class="wch">（'+esc(watcher(t,i))+'が見まもり中）</span>':'')+'<div class="bd">'+body+'</div>'+rp+'</div>'}
 function navHtml(t,mode,bot){
  var n=t.p.length,h='<div'+(bot?' id="bottom"':'')+' class="nav"><a href="#">■ 板にもどる</a> <a href="#t'+t.id+'">全部</a>';
  for(var a=1,k=0;a<=n&&k<8;a+=100,k++){h+=' <a href="#t'+t.id+'/r'+a+'-'+Math.min(n,a+99)+'">'+a+'-'+Math.min(n,a+99)+'</a>'}

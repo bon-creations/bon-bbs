@@ -81,3 +81,22 @@ body.honke .res .meta{color:#444;font-size:.92em}body.honke .bd{padding-left:1.5
 body.honke:not(.dark) .ttl{color:#FF0000;font-size:1.3em;font-weight:bold}
 body.honke .nav a{color:#0000EE}
 body.honke:not(.dark) .idv.multi{color:#FF0000}
+
+/* ボン風(ボン7色) */
+body:not(.honke){background-color:#FBF3E6;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><g fill='none' stroke='%23C9A9A6' stroke-width='2' opacity='.35'><rect x='20' y='24' width='26' height='30' rx='5'/><ellipse cx='33' cy='24' rx='13' ry='4'/><rect x='84' y='84' width='22' height='26' rx='5'/><ellipse cx='95' cy='84' rx='11' ry='3.5'/><circle cx='100' cy='30' r='9'/><circle cx='30' cy='100' r='9'/></g><g fill='%23C9A9A6' opacity='.35'><circle cx='97' cy='28' r='1.5'/><circle cx='103' cy='28' r='1.5'/><circle cx='27' cy='98' r='1.5'/><circle cx='33' cy='98' r='1.5'/></g></svg>")}
+body.dark:not(.honke){background-color:#1E1A16;background-image:none}
+body:not(.honke) .box,body:not(.honke) .notice,body:not(.honke) .ad,body:not(.honke) #side{border-radius:22px}
+body:not(.honke) .bh{border-radius:0}
+body:not(.honke) .res{--bc:#E0B77A;--nc:#8a6d4b;position:relative;overflow:hidden;margin:10px 0;padding:10px 14px 8px 20px;border:2px solid var(--bc);border-radius:22px;background:#FFFDF6;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+body:not(.honke) .res::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--bc)}
+body:not(.honke) .res.bc-r{--bc:#E8505B;--nc:#C93844}body:not(.honke) .res.bc-b{--bc:#4A9DE0;--nc:#2B75B8}body:not(.honke) .res.bc-y{--bc:#F5C02E;--nc:#B8860B}body:not(.honke) .res.bc-g{--bc:#5DBB63;--nc:#2E8B3A}body:not(.honke) .res.bc-p{--bc:#9B6FD1;--nc:#7545B0}body:not(.honke) .res.bc-k{--bc:#F08BB4;--nc:#D0467F}
+body:not(.honke) .res.bc-n{--bc:linear-gradient(#F66,#FC3,#6C6,#6AF,#A7E);--nc:#7B1E3A}body:not(.honke) .res.bc-n{border-color:#D8B8E8}
+body:not(.honke) .res.bc-a{--bc:#9AA0A6;--nc:#7B1E3A;border-color:#C9CDD1}body:not(.honke) .res.bc-nn{--bc:#C8C0B2;--nc:#75634D}
+body:not(.honke) .res .nm{color:var(--nc)}
+body:not(.honke) .res .fc{font-size:.85em;color:var(--nc);margin-left:2px}
+body:not(.honke) .res .no{background:var(--bc);color:#fff;border-radius:999px;padding:0 8px;font-size:.85em}
+body:not(.honke) .res.bc-n .no{background:#B085D8}
+body:not(.honke) .tll .tr>a:before{content:"🥫 ";font-size:.9em}
+body:not(.honke) .chip,body:not(.honke) .tools a,body:not(.honke) .sortb .sb,body:not(.honke) .stylebtn{border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+body.dark:not(.honke) .res{background:#2A241E}
+@media(min-width:900px){body:not(.honke) #side{margin-top:12px}}
