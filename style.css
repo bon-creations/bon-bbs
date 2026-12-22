@@ -26,3 +26,22 @@ header h1 a{display:inline-block;line-height:0;cursor:pointer}
 
 .sortb{float:right;font-size:.8em}.sortb .sb{margin-left:6px;padding:2px 9px;border:1px solid #7A2434;border-radius:999px;color:#7A2434;text-decoration:none;background:#FFF8EA}.sortb .sb.on{background:#7A2434;color:#FFF8EA}
 .wch{color:#8a6d4b;font-size:.78em;margin-left:6px}
+
+.nm{text-decoration:none}a.nm:hover{text-decoration:underline}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.tools a{padding:6px 14px;border:1px solid #7A2434;border-radius:999px;background:#FFF8EA;color:#7A2434;text-decoration:none;font-size:.9em}
+.ulist{display:flex;flex-wrap:wrap;gap:6px;padding:10px}.uchip{padding:3px 11px;border:1px solid #2E7D32;border-radius:999px;color:#2E7D32;background:#FFFDF6;text-decoration:none;font-size:.92em}.uchip.adm{border-color:#7B1E3A;color:#7B1E3A}.uchip span{color:#75634D;font-size:.85em}
+.rnd{color:#7A2434}
+#darkbtn{position:absolute;top:8px;left:10px;padding:6px 12px;border:1px solid #7A2434;border-radius:999px;background:#FFF8EA;color:#7A2434;font:inherit;font-size:.85em;cursor:pointer}
+@media(max-width:430px){#darkbtn{font-size:.78em;padding:5px 9px}}
+body.dark{background:#1E1A16;color:#EADFCB}body.dark header{background:#1E1A16;color:#E8B9C0}
+body.dark .notice{background:#33201F;border-color:#B5586B}body.dark .box{background:#2A241E;border-color:#4A3E30}body.dark .bh{background:#3A3024;color:#EADFCB}
+body.dark .res{background:#2A241E;border-bottom-color:#4A3E30}body.dark .res.hi{background:#4A4020}body.dark .res.flash{background:#4A4020}
+body.dark a{color:#8FB4F0}body.dark .anc{color:#8FB4F0}body.dark .no,body.dark .tll .tn,body.dark .ttl{color:#F0A3B0}
+body.dark .nm{color:#7FD08A}body.dark .nm.adm,body.dark .uchip.adm{color:#F0A3B0;border-color:#F0A3B0}
+body.dark .meta,body.dark footer,body.dark #ver,body.dark .wch{color:#B5A58A}body.dark footer a{color:#F0A3B0}
+body.dark .tll .tr{border-bottom-color:#4A3E30}body.dark .tll .tr>a{color:#8FB4F0}body.dark .tll .tc{color:#FF8F85}
+body.dark .srch input,body.dark .chip,body.dark .sortb .sb,body.dark #copylink,body.dark #refreshbtn,body.dark #darkbtn,body.dark .tools a,body.dark .uchip{background:#2A241E;color:#F0A3B0;border-color:#B5586B}
+body.dark .uchip{color:#7FD08A;border-color:#7FD08A}body.dark .chip.on,body.dark .sortb .sb.on{background:#B5586B;color:#fff}
+body.dark .chip span{color:#B5A58A}body.dark .idv.multi{color:#FF8F85}body.dark .rp a{color:#FF8F85}
+body.dark #bbs-pop{background:#2A241E;border-color:#B5586B;color:#EADFCB}body.dark .rules{border-top-color:#6A4A48}
+body.dark .hit{border-color:#4A3E30}
