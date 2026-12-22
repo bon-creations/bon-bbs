@@ -123,3 +123,14 @@ body:not(.honke) .res.bc-tw{--bc:#6CC4EE;--nc:#2A8FC4;border-color:#C5E5F6;backg
 #refreshbtn,#copylink{top:8px}#copylink{right:10px}#refreshbtn{right:56px}
 @media(max-width:430px){#copylink,#refreshbtn,#darkbtn{padding:5px 9px}#refreshbtn{top:8px}}
 .bi{display:block}#copylink,#refreshbtn,#darkbtn,#navbtns button{display:inline-flex;align-items:center;justify-content:center}
+
+/* 追加機能 */
+.newm{display:inline-block;padding:0 6px;margin-right:2px;border-radius:999px;background:#C0392B;color:#fff;font-size:.72em;font-weight:bold;vertical-align:1px;letter-spacing:.04em}
+.newnote{margin:0 0 8px;padding:6px 12px;border:1px dashed #C0392B;border-radius:8px;background:#FFF1F0;font-size:.9em;color:#7A2434}
+.resbox{margin:0 0 10px}.resbox .tr{padding:7px 10px;border-bottom:1px dotted #D8C7A3}.resbox .tr:last-child{border-bottom:0}
+.resume{margin:0 0 8px;padding:7px 12px;border:1px solid #2E7D32;border-radius:8px;background:#F0F8EC;font-size:.92em}
+.favbtn.on{color:#C98A00;font-weight:bold}.favbtn.favx{margin-left:8px;font-size:.8em}
+.sharebtn{white-space:nowrap}
+.fsbtn{color:#7A2434}
+body.fs-s{font-size:14px}body.fs-l{font-size:19px}
+body.dark .newnote,body.dark .resume{background:#2A241E;border-color:#B5586B;color:#EADFCB}body.dark .resbox .tr{border-bottom-color:#4A3E30}body.dark .favbtn.on{color:#F5C14B}
