@@ -7771,7 +7771,7 @@ function list(cat,q){
  document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';CURC=cat;CURQ=q;
  var order=[],cnt={};TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
  var h='<div class="notice"><b>【お知らせ】</b> 管理人：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。<div class="rules"><b>【ぼんちゃんねるの、お約束】</b><ol><li>やさしい言葉で、書いてください。</li><li>本名ではなく、ハンドルネームで呼びあいましょう。</li><li>書きこみの終わりに、顔文字をそえてもいいです。</li><li>スレを立てたボンには、「おつボン」を。</li></ol></div></div>';
- h+=adHtml(0);h+='<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a></div>';
+ h+=adHtml(0);h+='<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'本家風にする')+'</a></div>';
  h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
  h+='<div class="cats"><a class="chip'+(cat?'':' on')+'" href="#">すべて <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="chip'+(c===cat?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
@@ -7795,13 +7795,28 @@ function postHtml(t,i,p){
  var own=(ctx.ids[0]||idOf(t.p[0][0],0,t.id))===id;var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>'+(own&&i>0?' <span class="ow">【主】</span>':'');
  var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';
  return '<div class="res" id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a> <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span>'+(p[0]==='ころころリス'&&watcher(t,i)?'<span class="wch">（'+esc(watcher(t,i))+'が見まもり中）</span>':'')+'<div class="bd">'+body+'</div>'+rp+'</div>'}
+function navHtml(t,mode,bot){
+ var n=t.p.length,h='<div'+(bot?' id="bottom"':'')+' class="nav"><a href="#">■ 板にもどる</a> <a href="#t'+t.id+'">全部</a>';
+ for(var a=1,k=0;a<=n&&k<8;a+=100,k++){h+=' <a href="#t'+t.id+'/r'+a+'-'+Math.min(n,a+99)+'">'+a+'-'+Math.min(n,a+99)+'</a>'}
+ if(n>800)h+=' …';
+ h+=' <a href="#t'+t.id+'/l50">最新50</a> <a href="#t'+t.id+'/l10">最新10</a> '+(bot?'<a href="#top">▲上へ</a>':'<a href="#bottom">▼下へ</a>')+' <a href="#" class="rnd">🎲 ランダム</a> <a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'本家風にする')+'</a> '+partNav(t)+'</div>';
+ return h}
+var STYLEH=true;try{STYLEH=localStorage.getItem('bbsStyle')!=='bon'}catch(e){}
+function applyStyle(){document.body.classList.toggle('honke',STYLEH)}
+function renderSide(){var sd=document.getElementById('side');if(!sd)return;var cnt={},order=[];TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
+ var cur=(location.hash.match(/^#c\/(.+)$/)||[])[1];cur=cur?decodeURIComponent(cur):'';
+ var h='<div class="sdh">板一覧</div><a href="#" class="sdi'+(!cur&&!/^#t/.test(location.hash)?' on':'')+'">全スレ <span>'+TH.length+'</span></a>';
+ order.forEach(function(c){h+='<a class="sdi'+(c===cur?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
+ h+='<div class="sdh">メニュー</div><a class="sdi" href="#u">ボン別に読む</a><a class="sdi rnd" href="#">ランダム</a>';
+ sd.innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.stylebtn');if(!b)return;e.preventDefault();STYLEH=!STYLEH;try{localStorage.setItem('bbsStyle',STYLEH?'honke':'bon')}catch(x){}applyStyle();route()});
 function show(id,mode){
  var t=TH.filter(function(x){return x.id==id})[0];if(!t)return list();
  document.title=t.t+' - ぼんちゃんねる';
- mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode==='l50')from=Math.max(0,t.p.length-50);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#t'+t.id+'">全部</a> <a href="#t'+t.id+'/l10">最新10</a> <a href="#t'+t.id+'/l50">最新50</a> <a href="#bottom">▼下へ</a> <a href="#" class="rnd">🎲 ランダム</a> '+partNav(t)+'</div><h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag)+'</span></h2>'+adHtml(t.id);
- for(var i=from;i<t.p.length;i++)h+=postHtml(t,i,t.p[i]);h+=adHtml(t.id+1);
- h+=(t.p.length>=900?'<p class="meta" style="margin:8px 0">このスレッドは900レスを超えました。1000で書きこめなくなるので、次スレの用意をおねがいします。</p>':'')+'<div id="bottom" class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#top">▲上へ</a> '+partNav(t)+'</div><p class="meta" style="margin:10px 0">※このスレッドは、みる専用です。書きこみはできません。</p>';
+ mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode==='l50')from=Math.max(0,t.p.length-50);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);var to=t.p.length;if(mode&&mode.charAt(0)==='r'){var rg=mode.slice(1).split('-');from=Math.max(0,(+rg[0]||1)-1);if(rg[1])to=Math.min(t.p.length,+rg[1])}
+ var h=navHtml(t,mode)+'<h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag.split(',').join(' / '))+'</span></h2>'+adHtml(t.id);
+ for(var i=from;i<to;i++)h+=postHtml(t,i,t.p[i]);h+=adHtml(t.id+1);
+ h+=(t.p.length>=900?'<p class="meta" style="margin:8px 0">このスレッドは900レスを超えました。1000で書きこめなくなるので、次スレの用意をおねがいします。</p>':'')+navHtml(t,mode,1)+'<p class="meta" style="margin:10px 0">※このスレッドは、みる専用です。書きこみはできません。</p>';
  root.innerHTML=h;window.scrollTo(0,0);if(jump){var el=document.getElementById('r'+jump);if(el){el.classList.add('flash');el.scrollIntoView({block:'center'})}}}
 
 function users(name){
@@ -7822,7 +7837,7 @@ function users(name){
   if(hs.length>5)out+='<div class="hl meta">ほか'+(hs.length-5)+'件は、スレの中で読めるよ</div>';
   out+='</div>'});
  root.innerHTML=h+'<div class="box"><div class="bh"><span class="nm'+((name===ADMIN_NAME||name==='副館長さん')?' adm':'')+'">'+esc(name)+'</span> の書きこみ：'+(cnt[name]||0)+'件（'+ids.length+'スレ）</div>'+(out||'<p class="meta" style="padding:10px">書きこみが見つからなかったよ。</p>')+'</div>';window.scrollTo(0,0)}
-function route(){var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|l50|p\d+))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(m=h.match(/^#u(?:\/(.+))?$/))users(m[1]?decodeURIComponent(m[1]):'');else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
+function route(){var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|l50|p\d+|r\d+-\d*))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(m=h.match(/^#u(?:\/(.+))?$/))users(m[1]?decodeURIComponent(m[1]):'');else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
 document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.anc,a.rpl');if(!a){pop.style.display='none';return}
  var h='';nums(a.getAttribute('data-r')).slice(0,12).forEach(function(n){var el=document.getElementById('r'+n);if(el)h+='<div class="pi">'+el.innerHTML+'</div>'});if(!h)return;
  pop.innerHTML=h;var r=a.getBoundingClientRect();pop.style.display='block';pop.style.left=Math.max(4,Math.min(r.left,window.innerWidth-pop.offsetWidth-4))+'px';pop.style.top=(window.scrollY+r.bottom+4)+'px'});
@@ -7832,7 +7847,7 @@ document.addEventListener('click',function(e){var rn=e.target.closest&&e.target.
  var v=e.target.closest&&e.target.closest('#bbs-root .idv');if(!v)return;var id=v.getAttribute('data-id'),on=v.getAttribute('data-on')!=='1';
  [].forEach.call(document.querySelectorAll('#bbs-root .res'),function(r){r.classList.toggle('hi',on&&r.getAttribute('data-id')===id)});
  [].forEach.call(document.querySelectorAll('#bbs-root .idv'),function(s){s.setAttribute('data-on','')});if(on)v.setAttribute('data-on','1')});
-window.addEventListener('hashchange',route);route();
+applyStyle();window.addEventListener('hashchange',function(){renderSide()});window.addEventListener('hashchange',route);route();renderSide();
 /* リンクをコピー(いまのページ・スレのアドレス) */
 (function(){var hd=document.querySelector('header');if(!hd)return;
 var b=document.createElement('button');b.type='button';b.id='copylink';b.textContent='🔗 リンクをコピー';b.setAttribute('aria-label','このページのリンクをコピー');
