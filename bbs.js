@@ -8265,8 +8265,9 @@ function list(cat,q){
  inp.addEventListener('input',function(){res.innerHTML=resultsHtml(cat,inp.value);try{history.replaceState(null,'',inp.value.trim()?'#q/'+encodeURIComponent(inp.value.trim()):(cat?'#c/'+encodeURIComponent(cat):'#'))}catch(e){}})}
 var AD={hoka:{img:'img/ads/hokahoka.jpg',nm:'ほかほか屋',cp:'揚げたてコロッケ、おまけ多め！',to:'#t61'},moko:{img:'img/ads/mokomoko.jpg',nm:'もこもこベーカリー',cp:'焼きたてパン、できてます！',to:'#t166'},niji:{img:'img/ads/nijinoyu.jpg',nm:'銭湯にじのゆ',cp:'牛乳、よく冷えてます！',to:'#t60'},
 onigiri:{img:'img/ads/onigiri.jpg',nm:'おにぎり屋さん',cp:'にぎりたて、あるよ〜',to:'#t2'},bp:{img:'img/ads/bonpedia.jpg',nm:'ボンペディア',cp:'ボン界の百科事典、読んでみてね',to:'https://bon-creations.github.io/bonpedia/'},kan:{img:'img/ads/kanzume.jpg',nm:'缶詰屋さん',cp:'缶詰、いろいろそろってます！（管理人おすすめ）',to:'#t15'},mus:{img:'img/ads/museum.jpg',nm:'ボンちゃんの小さな博物館',cp:'ひらいてます。ゆっくり見ていってね',to:'https://bon-creations.github.io/museum/'},
+sakaba:{img:'img/ads/sakaba.jpg',nm:'ボンダイルの酒場',cp:'今夜も、歌と焼き串で、お待ちしてます',to:'#t72'},iseki:{img:'img/ads/iseki.jpg',nm:'ナイツ家の遺跡ツアー',cp:'今日はどこを掘る？ ご案内します',to:'#t121'},makiwari:{img:'img/ads/makiwari.jpg',nm:'薪割り道場',cp:'勝負、受けて立つ',to:'#t184'},
 iro:{img:'img/ads/irodori.jpg',nm:'いろどり幼稚園',cp:'園長みきボン「おれが門で待ってるよ。フリーにあそびにおいで！」',to:'https://bon-creations.github.io/bonpedia/bp_g20-sensei.html'}};
-var ADS=[AD.kan,AD.hoka,AD.kan,AD.moko,AD.onigiri,AD.kan,AD.niji,AD.bp,AD.kan,AD.mus,AD.iro];
+var ADS=[AD.kan,AD.hoka,AD.kan,AD.moko,AD.onigiri,AD.kan,AD.niji,AD.bp,AD.kan,AD.mus,AD.iro,AD.sakaba,AD.iseki,AD.makiwari];
 var LASTAD=null;function adHtml(k){var a,n=0;do{a=ADS[Math.floor(Math.random()*ADS.length)];n++}while(a===LASTAD&&n<20);LASTAD=a;return '<a class="ad" href="'+a.to+'"'+(/^http/.test(a.to)?' target="_blank" rel="noopener"':'')+'><span class="adl">広告</span><img src="'+a.img+'" alt="'+a.nm+'" loading="lazy"><span class="adc">'+esc(a.nm)+'　'+esc(a.cp)+'</span></a>'}
 var PART={55:43,56:52,57:45};var NEXTP={};for(var pk in PART)NEXTP[PART[pk]]=+pk;
 function partNav(t){var h='';if(PART[t.id])h+='<a href="#t'+PART[t.id]+'">◀ 前スレ</a> ';if(NEXTP[t.id])h+='<a href="#t'+NEXTP[t.id]+'">次スレ ▶</a>';return h}
