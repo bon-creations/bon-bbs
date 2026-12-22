@@ -25,3 +25,4 @@ header h1 a{display:inline-block;line-height:0;cursor:pointer}
 .rules{margin-top:8px;padding-top:6px;border-top:1px dashed #C9A9A6;font-size:.95em}.rules ol{margin:4px 0 0;padding-left:1.5em}.rules li{margin:2px 0}
 
 .sortb{float:right;font-size:.8em}.sortb .sb{margin-left:6px;padding:2px 9px;border:1px solid #7A2434;border-radius:999px;color:#7A2434;text-decoration:none;background:#FFF8EA}.sortb .sb.on{background:#7A2434;color:#FFF8EA}
+.wch{color:#8a6d4b;font-size:.78em;margin-left:6px}
