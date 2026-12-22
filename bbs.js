@@ -5847,7 +5847,7 @@ function list(cat,q){
  document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';CURC=cat;CURQ=q;
  var order=[],cnt={};TH.forEach(function(t){if(!cnt[t.tag]){cnt[t.tag]=0;order.push(t.tag)}cnt[t.tag]++});
  var h='<div class="notice"><b>【お知らせ】</b> 管理人：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。<div class="rules"><b>【ぼんちゃんねるの、お約束】</b><ol><li>やさしい言葉で、書いてください。</li><li>本名ではなく、ハンドルネームで呼びあいましょう。</li><li>書きこみの終わりに、顔文字をそえてもいいです。</li><li>スレを立てたボンには、「おつボン」を。</li></ol></div></div>';
- h+='<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a></div>';
+ h+=adHtml(0);h+='<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a></div>';
  h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
  h+='<div class="cats"><a class="chip'+(cat?'':' on')+'" href="#">すべて <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="chip'+(c===cat?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
@@ -5855,6 +5855,8 @@ function list(cat,q){
  root.innerHTML=h;
  var inp=document.getElementById('q'),res=document.getElementById('results');
  inp.addEventListener('input',function(){res.innerHTML=resultsHtml(cat,inp.value);try{history.replaceState(null,'',inp.value.trim()?'#q/'+encodeURIComponent(inp.value.trim()):(cat?'#c/'+encodeURIComponent(cat):'#'))}catch(e){}})}
+var ADS=[{img:'img/ads/hokahoka.jpg',nm:'ほかほか屋',cp:'揚げたてコロッケ、おまけ多め！',to:'#t61'},{img:'img/ads/mokomoko.jpg',nm:'もこもこベーカリー',cp:'焼きたてパン、できてます！',to:'#t166'}];
+function adHtml(k){var a=ADS[Math.abs(k)%ADS.length];return '<a class="ad" href="'+a.to+'"><span class="adl">広告</span><img src="'+a.img+'" alt="'+a.nm+'" loading="lazy"><span class="adc">'+esc(a.nm)+'　'+esc(a.cp)+'</span></a>'}
 function watcher(t,i){var o=[-1,1,-2,2];for(var k=0;k<o.length;k++){var q=t.p[i+o[k]];if(q&&q[0]!=='ころころリス'&&q[0]!=='ななしボン'&&q[1]!=='#del')return q[0]}return ''}
 function postHtml(t,i,p){
  var n=i+1;
@@ -5868,8 +5870,8 @@ function show(id,mode){
  var t=TH.filter(function(x){return x.id==id})[0];if(!t)return list();
  document.title=t.t+' - ぼんちゃんねる';
  mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#t'+t.id+'">全部</a> <a href="#t'+t.id+'/l10">最新10</a> <a href="#bottom">▼下へ</a> <a href="#" class="rnd">🎲 ランダム</a></div><h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag)+'</span></h2>';
- for(var i=from;i<t.p.length;i++)h+=postHtml(t,i,t.p[i]);
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#t'+t.id+'">全部</a> <a href="#t'+t.id+'/l10">最新10</a> <a href="#bottom">▼下へ</a> <a href="#" class="rnd">🎲 ランダム</a></div><h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag)+'</span></h2>'+adHtml(t.id);
+ for(var i=from;i<t.p.length;i++)h+=postHtml(t,i,t.p[i]);h+=adHtml(t.id+1);
  h+='<div id="bottom" class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#top">▲上へ</a></div><p class="meta" style="margin:10px 0">※このスレッドは、みる専用です。書きこみはできません。</p>';
  root.innerHTML=h;window.scrollTo(0,0);if(jump){var el=document.getElementById('r'+jump);if(el){el.classList.add('flash');el.scrollIntoView({block:'center'})}}}
 
