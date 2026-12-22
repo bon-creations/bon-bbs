@@ -909,8 +909,8 @@ function resultsHtml(cat,q){
    out+='</div>'});
   return '<div class="box"><div class="bh">「'+esc(q.trim())+'」の検索結果'+(cat?'（'+esc(cat)+'）':'')+'：'+total+'件</div>'+(out||'<p class="meta" style="padding:10px">見つからなかったよ。ほかの言葉で探してみてね。</p>')+'</div>'}
  h+='<div class="box"><div class="bh">スレッド一覧'+(cat?'：'+esc(cat):'')+' <span class="meta">('+ths.length+')</span></div><div class="tll">';
- ths.slice().sort(function(a,b){return (base(b.id)+(b.p.length-1)*3)-(base(a.id)+(a.p.length-1)*3)}).forEach(function(t,k){
-  h+='<div class="tr"><a href="#t'+t.id+'"><span class="tn">'+(k+1)+':</span> '+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">'+esc(t.tag)+' ／ 勢い '+ikioi(t)+' ／ 最終 '+last(t)+'</div></div>'});
+ ths.slice().sort(function(a,b){return b.id-a.id}).forEach(function(t,k){
+  h+='<div class="tr"><a href="#t'+t.id+'"><span class="tn">'+t.id+':</span> '+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">'+esc(t.tag)+' ／ 勢い '+ikioi(t)+' ／ 最終 '+last(t)+'</div></div>'});
  return h+'</div></div>'}
 function list(cat,q){
  document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';
