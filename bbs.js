@@ -8228,10 +8228,10 @@ function list(cat,q){
  var h='<div class="notice"><b>【お知らせ】</b> 管理人：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。<div class="rules"><b>【ぼんちゃんねるの、お約束】</b><ol><li>やさしい言葉で、書いてください。</li><li>本名ではなく、ハンドルネームで呼びあいましょう。</li><li>書きこみの終わりに、顔文字をそえてもいいです。</li><li>スレを立てたボンには、「おつボン」を。</li></ol></div></div>';
  h+=adHtml(0);h+='<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'本家風にする')+'</a></div>';
  h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
- h+='<div class="cats"><a class="chip'+(cat?'':' on')+'" href="#">すべて <span>'+TH.length+'</span></a>';
+ var _co=true;try{var _v=localStorage.getItem('bbsCats');_co=_v===null?window.innerWidth>=900:_v==='1'}catch(e){}h+='<details class="catd" id="catd"'+(_co?' open':'')+'><summary>📂 板（カテゴリ）'+(cat?'：'+esc(cat):'')+'</summary><div class="cats"><a class="chip'+(cat?'':' on')+'" href="#">すべて <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="chip'+(c===cat?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
- h+='</div><div id="results">'+resultsHtml(cat,q)+'</div>';
- root.innerHTML=h;
+ h+='</div></details><div id="results">'+resultsHtml(cat,q)+'</div>';
+ root.innerHTML=h;var cd=document.getElementById('catd');if(cd)cd.addEventListener('toggle',function(){try{localStorage.setItem('bbsCats',cd.open?'1':'0')}catch(e){}});
  var inp=document.getElementById('q'),res=document.getElementById('results');
  inp.addEventListener('input',function(){res.innerHTML=resultsHtml(cat,inp.value);try{history.replaceState(null,'',inp.value.trim()?'#q/'+encodeURIComponent(inp.value.trim()):(cat?'#c/'+encodeURIComponent(cat):'#'))}catch(e){}})}
 var AD={hoka:{img:'img/ads/hokahoka.jpg',nm:'ほかほか屋',cp:'揚げたてコロッケ、おまけ多め！',to:'#t61'},moko:{img:'img/ads/mokomoko.jpg',nm:'もこもこベーカリー',cp:'焼きたてパン、できてます！',to:'#t166'},niji:{img:'img/ads/nijinoyu.jpg',nm:'銭湯にじのゆ',cp:'牛乳、よく冷えてます！',to:'#t60'},
@@ -8263,10 +8263,11 @@ var STYLEH=true;try{STYLEH=localStorage.getItem('bbsStyle')!=='bon'}catch(e){}
 function applyStyle(){document.body.classList.toggle('honke',STYLEH)}
 function renderSide(){var sd=document.getElementById('side');if(!sd)return;var cnt={},order=[];TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
  var cur=(location.hash.match(/^#c\/(.+)$/)||[])[1];cur=cur?decodeURIComponent(cur):'';
- var h='<div class="sdh">板一覧</div><a href="#" class="sdi'+(!cur&&!/^#t/.test(location.hash)?' on':'')+'">全スレ <span>'+TH.length+'</span></a>';
+ var h='<div class="sdh" data-sec="b">板一覧 <i></i></div><div class="sdb" data-sec="b"><a href="#" class="sdi'+(!cur&&!/^#t/.test(location.hash)?' on':'')+'">全スレ <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="sdi'+(c===cur?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
- h+='<div class="sdh">メニュー</div><a class="sdi" href="#u">ボン別に読む</a><a class="sdi rnd" href="#">ランダム</a>';
- sd.innerHTML=h}
+ h+='</div><div class="sdh" data-sec="m">メニュー <i></i></div><div class="sdb" data-sec="m"><a class="sdi" href="#u">ボン別に読む</a><a class="sdi rnd" href="#">ランダム</a></div>';
+ sd.innerHTML=h;['b','m'].forEach(function(k){var c=false;try{c=localStorage.getItem('bbsSd'+k)==='1'}catch(e){}sd.querySelectorAll('[data-sec="'+k+'"]').forEach(function(e){e.classList.toggle('shut',c)})})}
+document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.sdh');if(!h)return;var k=h.getAttribute('data-sec'),c=!h.classList.contains('shut');document.querySelectorAll('#side [data-sec="'+k+'"]').forEach(function(x){x.classList.toggle('shut',c)});try{localStorage.setItem('bbsSd'+k,c?'1':'0')}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.stylebtn');if(!b)return;e.preventDefault();STYLEH=!STYLEH;try{localStorage.setItem('bbsStyle',STYLEH?'honke':'bon')}catch(x){}applyStyle();route()});
 function show(id,mode){
  var t=TH.filter(function(x){return x.id==id})[0];if(!t)return list();
