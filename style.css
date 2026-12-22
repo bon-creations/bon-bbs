@@ -122,3 +122,4 @@ body:not(.honke) .res.bc-tw{--bc:#6CC4EE;--nc:#2A8FC4;border-color:#C5E5F6;backg
 #copylink,#refreshbtn,#darkbtn,#navbtns button{min-width:38px;padding:6px 10px;line-height:1.2;text-align:center}
 #refreshbtn,#copylink{top:8px}#copylink{right:10px}#refreshbtn{right:56px}
 @media(max-width:430px){#copylink,#refreshbtn,#darkbtn{padding:5px 9px}#refreshbtn{top:8px}}
+.bi{display:block}#copylink,#refreshbtn,#darkbtn,#navbtns button{display:inline-flex;align-items:center;justify-content:center}
