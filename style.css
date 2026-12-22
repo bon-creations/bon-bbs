@@ -137,3 +137,7 @@ body.dark .newnote,body.dark .resume{background:#2A241E;border-color:#B5586B;col
 
 .clrbtn{margin-left:6px;padding:1px 8px;border:1px solid #8a7a66;border-radius:10px;background:#fff;color:#6b5a48;font-size:.8em;cursor:pointer}
 body.dark .clrbtn{background:#2A241E;color:#EADFCB;border-color:#6b5a48}
+
+.laterbtn.on{font-weight:bold;color:#2E7D32}
+.dict{padding:4px 8px}.dent{border-bottom:1px dashed #cdbfa8;padding:8px 2px}.dw{font-weight:bold;font-size:1.1em;color:#8B2252}.dm{margin:2px 0}.de{color:#6b5a48;font-size:.92em}.dj{font-size:.9em;margin-top:3px}
+body.dark .dent{border-bottom-color:#4A3E30}body.dark .dw{color:#E8A0B4}body.dark .de{color:#CDBFA8}body.dark .laterbtn.on{color:#8BC48A}
