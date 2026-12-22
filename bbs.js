@@ -8807,13 +8807,16 @@ function toggleFav(id){var f=favList(),k=f.indexOf(+id);if(k>=0)f.splice(k,1);el
 function posAll(){return lsGet('bbsPos',{})}
 function savePos(tid,n){var p=posAll(),o=p[tid];if(o&&o[0]>=n)return;p[tid]=[n,Date.now()];var ks=Object.keys(p);if(ks.length>60){ks.sort(function(a,b){return p[a][1]-p[b][1]});delete p[ks[0]]}lsSet('bbsPos',p)}
 var MAXID=0;TH.forEach(function(t){if(t.id>MAXID)MAXID=t.id});
-var NEWBASE=MAXID;try{var _nb=sessionStorage.getItem('bbsNB');if(_nb===null){var _mx=localStorage.getItem('bbsMax');_nb=_mx===null?MAXID:+_mx;sessionStorage.setItem('bbsNB',_nb);localStorage.setItem('bbsMax',MAXID)}NEWBASE=+_nb}catch(e){}
-function isNew(t){return t.id>NEWBASE}
+var NEWBASE=MAXID;try{var _nt=+localStorage.getItem('bbsT')||0;if(Date.now()-_nt>1800000)sessionStorage.removeItem('bbsNB');localStorage.setItem('bbsT',Date.now());var _nb=sessionStorage.getItem('bbsNB');if(_nb===null){var _mx=localStorage.getItem('bbsMax');_nb=_mx===null?MAXID:+_mx;sessionStorage.setItem('bbsNB',_nb);localStorage.setItem('bbsMax',MAXID)}NEWBASE=+_nb}catch(e){}
+function seenAll(){return lsGet('bbsSeen',[])}
+function markSeen(id){var a=seenAll();if(a.indexOf(+id)<0){a.push(+id);if(a.length>400)a.shift();lsSet('bbsSeen',a)}}
+function isNew(t){return t.id>NEWBASE&&seenAll().indexOf(t.id)<0}
 var FS=lsGet('bbsFs','m');var FSN={s:'小',m:'ふつう',l:'大'};
 function applyFs(){document.body.classList.toggle('fs-s',FS==='s');document.body.classList.toggle('fs-l',FS==='l')}
 function thMini(t,extra){return '<div class="tr"><a href="#t'+t.id+'"><span class="tn">'+t.id+':</span> '+(isNew(t)?'<span class="newm">NEW</span> ':'')+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a>'+(extra||'')+'<div class="meta">'+esc(t.tag.split(',').join(' / '))+'</div></div>'}
 function resumeHtml(){var p=posAll(),a=Object.keys(p).filter(function(k){var t=TH.filter(function(x){return x.id==k})[0];return t&&p[k][0]>=2&&p[k][0]<t.p.length}).sort(function(x,y){return p[y][1]-p[x][1]}).slice(0,3);if(!a.length)return '';
- var h='<div class="box resbox"><div class="bh">📖 続きから読む</div>';a.forEach(function(k){var t=TH.filter(function(x){return x.id==k})[0],n=p[k][0];h+='<div class="tr"><a href="#t'+t.id+'/p'+n+'">'+esc(t.t)+'</a> <span class="meta">&gt;&gt;'+n+' まで読んだよ（全'+t.p.length+'）</span></div>'});return h+'</div>'}
+ var h='<div class="box resbox"><div class="bh">📖 続きから読む <button type="button" class="clrbtn" onclick="clrPos(0)">ぜんぶ けす</button></div>';a.forEach(function(k){var t=TH.filter(function(x){return x.id==k})[0],n=p[k][0];h+='<div class="tr"><a href="#t'+t.id+'/p'+n+'">'+esc(t.t)+'</a> <span class="meta">&gt;&gt;'+n+' まで読んだよ（全'+t.p.length+'）</span> <button type="button" class="clrbtn" onclick="clrPos('+t.id+')">✕</button></div>'});return h+'</div>'}
+function clrPos(id){var p=posAll();if(!id){p={}}else{delete p[id]}lsSet('bbsPos',p);if(typeof route==='function')route();else location.reload()}
 function favPage(){document.title='お気に入りスレ - ぼんちゃんねる';var f=favList().map(function(id){return TH.filter(function(t){return t.id==id})[0]}).filter(Boolean);
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">⭐ お気に入りスレ <span class="meta">('+f.length+')</span></div>';
  if(!f.length)h+='<p class="meta" style="padding:10px">まだ ないよ。スレの上の「☆ お気に入り」を おすと、ここに ならぶよ。</p>';
@@ -8910,6 +8913,7 @@ document.addEventListener('click',function(e){var h=e.target.closest&&e.target.c
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.stylebtn');if(!b)return;e.preventDefault();STYLEH=!STYLEH;try{localStorage.setItem('bbsStyle',STYLEH?'honke':'bon')}catch(x){}applyStyle();route()});
 function show(id,mode){
  var t=TH.filter(function(x){return x.id==id})[0];if(!t)return list();
+ setTimeout(function(){markSeen(id)},1200);
  document.title=t.t+' - ぼんちゃんねる';
  mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode==='l50')from=Math.max(0,t.p.length-50);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);var to=t.p.length;if(mode&&mode.charAt(0)==='r'){var rg=mode.slice(1).split('-');from=Math.max(0,(+rg[0]||1)-1);if(rg[1])to=Math.min(t.p.length,+rg[1])}
  CURT=t.id;var _rp=posAll()[t.id],_bn='';if(!mode&&_rp&&_rp[0]>=2&&_rp[0]<t.p.length)_bn='<div class="resume">📖 前は &gt;&gt;'+_rp[0]+' まで読んだよ。 <a href="#t'+t.id+'/p'+_rp[0]+'">つづきから読む</a></div>';

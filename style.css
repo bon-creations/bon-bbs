@@ -134,3 +134,6 @@ body:not(.honke) .res.bc-tw{--bc:#6CC4EE;--nc:#2A8FC4;border-color:#C5E5F6;backg
 .fsbtn{color:#7A2434}
 body.fs-s{font-size:14px}body.fs-l{font-size:19px}
 body.dark .newnote,body.dark .resume{background:#2A241E;border-color:#B5586B;color:#EADFCB}body.dark .resbox .tr{border-bottom-color:#4A3E30}body.dark .favbtn.on{color:#F5C14B}
+
+.clrbtn{margin-left:6px;padding:1px 8px;border:1px solid #8a7a66;border-radius:10px;background:#fff;color:#6b5a48;font-size:.8em;cursor:pointer}
+body.dark .clrbtn{background:#2A241E;color:#EADFCB;border-color:#6b5a48}
