@@ -6313,7 +6313,8 @@ var ctx={ids:[],cnt:{},ord:[],refs:{}};
 function nums(s){var o=[];String(s).split(',').forEach(function(p){var m=p.match(/^(\d+)-(\d+)$/);if(m){for(var k=+m[1];k<=Math.min(+m[2],+m[1]+60);k++)o.push(k)}else if(/^\d+$/.test(p))o.push(+p)});return o}
 function mkctx(t){ctx={ids:[],cnt:{},ord:[],refs:{}};t.p.forEach(function(p,i){if(p[1]==='#del')return;var id=idOf(p[0],i,t.id);ctx.ids[i]=id;ctx.cnt[id]=(ctx.cnt[id]||0)+1;ctx.ord[i]=ctx.cnt[id];var re=/>>(\d+(?:[-,]\d+)*)/g,m;while((m=re.exec(p[1]))){nums(m[1]).forEach(function(n){var a=ctx.refs[n]=ctx.refs[n]||[];if(a.indexOf(i+1)<0)a.push(i+1)})}})}
 function last(t){var m=Math.floor(base(t.id)+(t.p.length-1)*stp(t.id));return pad(Math.floor(m/60))+':'+pad(m%60)}
-function lastm(t){return base(t.id)+stp(t.id)*(t.p.length-1)}
+var BUMP=[179,178,177,176,175,174,173,29,23,15,2,101,93,26,17,21,33,31];
+function lastm(t){var k=BUMP.indexOf(t.id);return k>=0?100000-k:base(t.id)+stp(t.id)*(t.p.length-1)}
 function ikioi(t){var span=Math.max(1,(t.p.length-1)*stp(t.id))/60;return Math.round(t.p.length/span*10)/10}
 var root=document.getElementById('bbs-root');
 var pop=document.createElement('div');pop.id='bbs-pop';document.body.appendChild(pop);
