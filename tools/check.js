@@ -1,0 +1,12 @@
+// 全体チェック: node tools/check.js
+// ・>>N のアンカーが自分より後ろ/0以下を指していないか
+// ・本名(おこボン等)が書きこみに入っていないか
+// 既知の例外: スレ41/131/146の「name」、スレ77/169の「anchor」(安価スレなので意図的)
+const {TH}=require('./lib');
+const names=/(おこ|にこ|ひょえ|もぐ|ねむ|てれ|にじ|ふみ|ゆげ|ミカ|イシス|サルゴン|モイ|トーワ|ボルス|ギュス|ウィル|ジニー|ディアナ|コーデリア)ボン/;
+let bad=0;
+TH.forEach(t=>t.p.forEach((p,i)=>{
+  [...p[1].matchAll(/>>(\d+)/g)].forEach(x=>{const n=+x[1];if(n>=i+1||n<1){bad++;console.log('anchor',t.id,i+1,p[1].slice(0,30))}});
+  if(names.test(p[1]))console.log('name',t.id,i+1,p[1].slice(0,40));
+}));
+console.log(TH.length,'threads',TH.reduce((s,t)=>s+t.p.length,0),'posts',bad,'bad(基準は4)');
