@@ -3653,6 +3653,7 @@ function ikioi(t){var span=Math.max(1,(t.p.length-1)*stp(t.id))/60;return Math.r
 var root=document.getElementById('bbs-root');
 var pop=document.createElement('div');pop.id='bbs-pop';document.body.appendChild(pop);
 function norm(s){return String(s).toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
+var SORT='new',CURC='',CURQ='';try{SORT=localStorage.getItem('bbsSort')==='cnt'?'cnt':'new'}catch(e){}
 function resultsHtml(cat,q){
  var h='',qq=norm(q.trim());
  var ths=TH.filter(function(t){return !cat||t.tag===cat});
@@ -3667,12 +3668,12 @@ function resultsHtml(cat,q){
     out+='<div class="hl"><a href="#t'+t.id+'/p'+(i+1)+'">&gt;&gt;'+(i+1)+'</a> <span class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'">'+esc(p[0])+'</span>：'+esc(s)+'</div>'});
    out+='</div>'});
   return '<div class="box"><div class="bh">「'+esc(q.trim())+'」の検索結果'+(cat?'（'+esc(cat)+'）':'')+'：'+total+'件</div>'+(out||'<p class="meta" style="padding:10px">見つからなかったよ。ほかの言葉で探してみてね。</p>')+'</div>'}
- h+='<div class="box"><div class="bh">スレッド一覧'+(cat?'：'+esc(cat):'')+' <span class="meta">('+ths.length+')</span></div><div class="tll">';
- ths.slice().sort(function(a,b){return b.id-a.id}).forEach(function(t,k){
+ h+='<div class="box"><div class="bh">スレッド一覧'+(cat?'：'+esc(cat):'')+' <span class="meta">('+ths.length+')</span> <span class="sortb"><a href="#" class="sb'+(SORT==='new'?' on':'')+'" data-s="new">新着順</a><a href="#" class="sb'+(SORT==='cnt'?' on':'')+'" data-s="cnt">レス数順</a></span></div><div class="tll">';
+ ths.slice().sort(function(a,b){return SORT==='cnt'?(b.p.length-a.p.length||b.id-a.id):b.id-a.id}).forEach(function(t,k){
   h+='<div class="tr"><a href="#t'+t.id+'"><span class="tn">'+t.id+':</span> '+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">'+esc(t.tag)+' ／ 勢い '+ikioi(t)+' ／ 最終 '+last(t)+'</div></div>'});
  return h+'</div></div>'}
 function list(cat,q){
- document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';
+ document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';CURC=cat;CURQ=q;
  var order=[],cnt={};TH.forEach(function(t){if(!cnt[t.tag]){cnt[t.tag]=0;order.push(t.tag)}cnt[t.tag]++});
  var h='<div class="notice"><b>【お知らせ】</b> 管理人：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。<div class="rules"><b>【ぼんちゃんねるの、お約束】</b><ol><li>やさしい言葉で、書いてください。</li><li>本名ではなく、ハンドルネームで呼びあいましょう。</li><li>書きこみの終わりに、顔文字をそえてもいいです。</li><li>スレを立てたボンには、「おつボン」を。</li></ol></div></div>';
  h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
@@ -3702,7 +3703,8 @@ function route(){var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|p\d+))?$/);if(
 document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.anc,a.rpl');if(!a){pop.style.display='none';return}
  var h='';nums(a.getAttribute('data-r')).slice(0,12).forEach(function(n){var el=document.getElementById('r'+n);if(el)h+='<div class="pi">'+el.innerHTML+'</div>'});if(!h)return;
  pop.innerHTML=h;var r=a.getBoundingClientRect();pop.style.display='block';pop.style.left=Math.max(4,Math.min(r.left,window.innerWidth-pop.offsetWidth-4))+'px';pop.style.top=(window.scrollY+r.bottom+4)+'px'});
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.rpl');if(t){e.preventDefault();return}
+document.addEventListener('click',function(e){var sb=e.target.closest&&e.target.closest('.sb');if(sb){e.preventDefault();SORT=sb.getAttribute('data-s');try{localStorage.setItem('bbsSort',SORT)}catch(x){}var rs=document.getElementById('results'),qi=document.getElementById('q');if(rs)rs.innerHTML=resultsHtml(CURC,qi?qi.value:CURQ);return}
+ var t=e.target.closest&&e.target.closest('.rpl');if(t){e.preventDefault();return}
  var v=e.target.closest&&e.target.closest('#bbs-root .idv');if(!v)return;var id=v.getAttribute('data-id'),on=v.getAttribute('data-on')!=='1';
  [].forEach.call(document.querySelectorAll('#bbs-root .res'),function(r){r.classList.toggle('hi',on&&r.getAttribute('data-id')===id)});
  [].forEach.call(document.querySelectorAll('#bbs-root .idv'),function(s){s.setAttribute('data-on','')});if(on)v.setAttribute('data-on','1')});
