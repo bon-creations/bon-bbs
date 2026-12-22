@@ -5855,8 +5855,11 @@ function list(cat,q){
  root.innerHTML=h;
  var inp=document.getElementById('q'),res=document.getElementById('results');
  inp.addEventListener('input',function(){res.innerHTML=resultsHtml(cat,inp.value);try{history.replaceState(null,'',inp.value.trim()?'#q/'+encodeURIComponent(inp.value.trim()):(cat?'#c/'+encodeURIComponent(cat):'#'))}catch(e){}})}
-var ADS=[{img:'img/ads/hokahoka.jpg',nm:'ほかほか屋',cp:'揚げたてコロッケ、おまけ多め！',to:'#t61'},{img:'img/ads/mokomoko.jpg',nm:'もこもこベーカリー',cp:'焼きたてパン、できてます！',to:'#t166'},{img:'img/ads/nijinoyu.jpg',nm:'銭湯にじのゆ',cp:'牛乳、よく冷えてます！',to:'#t60'}];
-function adHtml(k){var a=ADS[Math.abs(k)%ADS.length];return '<a class="ad" href="'+a.to+'"><span class="adl">広告</span><img src="'+a.img+'" alt="'+a.nm+'" loading="lazy"><span class="adc">'+esc(a.nm)+'　'+esc(a.cp)+'</span></a>'}
+var AD={hoka:{img:'img/ads/hokahoka.jpg',nm:'ほかほか屋',cp:'揚げたてコロッケ、おまけ多め！',to:'#t61'},moko:{img:'img/ads/mokomoko.jpg',nm:'もこもこベーカリー',cp:'焼きたてパン、できてます！',to:'#t166'},niji:{img:'img/ads/nijinoyu.jpg',nm:'銭湯にじのゆ',cp:'牛乳、よく冷えてます！',to:'#t60'},
+onigiri:{img:'img/ads/onigiri.jpg',nm:'おにぎり屋さん',cp:'にぎりたて、あるよ〜',to:'#t2'},bp:{img:'img/ads/bonpedia.jpg',nm:'ボンペディア',cp:'ボン界の百科事典、読んでみてね',to:'https://bon-creations.github.io/bonpedia/'},kan:{img:'img/ads/kanzume.jpg',nm:'缶詰屋さん',cp:'あけたて缶詰、今日も入荷！（管理人おすすめ）',to:'#t15'},mus:{img:'img/ads/museum.jpg',nm:'ボンちゃんの小さな博物館',cp:'ひらいてます。ゆっくり見ていってね',to:'https://bon-creations.github.io/museum/'},
+iro:{img:'img/ads/irodori.jpg',nm:'いろどり幼稚園',cp:'園長みきボン「おれが門で待ってるよ。フリーにあそびにおいで！」',to:'https://bon-creations.github.io/bonpedia/bp_g20-sensei.html'}};
+var ADS=[AD.kan,AD.hoka,AD.kan,AD.moko,AD.onigiri,AD.kan,AD.niji,AD.bp,AD.kan,AD.mus,AD.iro];
+function adHtml(k){var a=ADS[Math.abs(k)%ADS.length];return '<a class="ad" href="'+a.to+'"'+(/^http/.test(a.to)?' target="_blank" rel="noopener"':'')+'><span class="adl">広告</span><img src="'+a.img+'" alt="'+a.nm+'" loading="lazy"><span class="adc">'+esc(a.nm)+'　'+esc(a.cp)+'</span></a>'}
 function watcher(t,i){var o=[-1,1,-2,2];for(var k=0;k<o.length;k++){var q=t.p[i+o[k]];if(q&&q[0]!=='ころころリス'&&q[0]!=='ななしボン'&&q[1]!=='#del')return q[0]}return ''}
 function postHtml(t,i,p){
  var n=i+1;
