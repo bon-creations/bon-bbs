@@ -105,3 +105,5 @@ body.dark:not(.honke) .res{background:#2A241E}
 .catd{margin:6px 0}.catd>summary{cursor:pointer;font-weight:bold;padding:6px 8px;list-style:none;border:1px solid #D8C7A3;background:#FFF8EA;border-radius:8px}.catd>summary::-webkit-details-marker{display:none}.catd>summary:after{content:' ▼';font-size:.8em}.catd[open]>summary:after{content:' ▲'}.catd .cats{margin-top:6px}
 body.honke:not(.dark) .catd>summary{background:#CCFFCC;border:1px solid #999;border-radius:0}
 body.dark .catd>summary{background:#2A241E;border-color:#4A3E30}
+#navbtns{left:50%;transform:translateX(-50%);white-space:nowrap}#navbtns button{padding:5px 9px}
+header:has(#navbtns:not([hidden])){padding-top:50px}
