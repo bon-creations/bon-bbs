@@ -59,3 +59,25 @@ body.dark #side{background:#2A241E;border-color:#4A3E30}body.dark .sdh{backgroun
 body.honke .res{background:transparent;border-bottom:0;padding:6px 6px 2px;margin:0}body.honke .res .no{color:#2E5BA8;font-weight:normal}body.honke .res .no:after{content:" :"}body.honke .nm{color:#1B7A2B}body.honke .res .meta{color:#555;font-size:.85em}body.honke .bd{padding-left:2em;margin:2px 0 10px}body.honke .box,body.honke .tll{border-radius:0;border-color:#C9B58A}body.honke .tll .tr{padding:2px 8px;border-bottom:0}body.honke .tll .tr .meta{display:none}body.honke .tll .tr>a{font-size:.97em}body.honke .tll .tn{color:#555;font-weight:normal}body.honke .ttl{font-size:1.4em;color:#C0392B}body.honke .bh{border-radius:0}
 body.dark.honke .res .no{color:#8FB4F0}body.dark.honke .nm{color:#7FD08A}body.dark.honke .res .meta{color:#B5A58A}body.dark.honke .ttl{color:#FF8F85}
 .bh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.sortb{float:none;margin-left:auto;display:flex;flex-wrap:wrap;gap:4px}.sortb .sb{margin-left:0}
+/* 本家風(はっきり2ch) */
+body.honke:not(.dark){background:#EFEFEF;color:#000}
+body.honke{font-family:"MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;font-size:15px;line-height:1.45}
+body.honke:not(.dark) header{background:#EFEFEF}body.honke header h1 img{width:min(70%,380px)}
+body.honke:not(.dark) .notice{background:#fff;border:1px solid #999;border-radius:0}
+body.honke:not(.dark) .box,body.honke:not(.dark) .tll{background:#fff;border:1px solid #999}
+body.honke:not(.dark) .bh{background:#CCFFCC;color:#000;border-bottom:1px solid #999;border-radius:0}
+body.honke:not(.dark) .res,body.honke:not(.dark) .hit{background:transparent}
+body.honke .tll .tr{padding:1px 8px;line-height:1.5}body.honke .tll .tr>a{font-size:1em}body.honke:not(.dark) .tll .tn{color:#000}
+body.honke .chip,body.honke .tools a,body.honke .sortb .sb,body.honke .stylebtn{border:0;background:none;border-radius:0;padding:0 5px;color:#0000EE;text-decoration:underline;font-size:.95em}
+body.honke .chip.on,body.honke .sortb .sb.on{background:none;color:#FF0000;font-weight:bold;text-decoration:none}
+body.honke .chip span{color:#666}
+body.honke .cats{gap:2px 6px;margin:0 0 8px}body.honke .tools{gap:2px 8px}
+body.honke .srch input{border-radius:0;border:1px solid #999;background:#fff;font-size:.95em;padding:5px 8px}
+body.honke .ad{border-radius:0;border-color:#999}
+body.honke:not(.dark) #side{background:#fff;border:1px solid #999;border-radius:0}body.honke:not(.dark) .sdh{background:#CCFFCC;color:#000}body.honke .sdi{border-bottom:0;padding:2px 8px}body.honke:not(.dark) .sdi.on{background:none;color:#f00}
+body.honke .res{padding:4px 6px 0}body.honke .res .no{font-weight:bold;color:#0000EE}body.honke .res .no:after{content:""}
+body.honke:not(.dark) .nm{color:#117743}body.honke .nm{font-weight:bold}
+body.honke .res .meta{color:#444;font-size:.92em}body.honke .bd{padding-left:1.5em;margin:3px 0 8px}
+body.honke:not(.dark) .ttl{color:#FF0000;font-size:1.3em;font-weight:bold}
+body.honke .nav a{color:#0000EE}
+body.honke:not(.dark) .idv.multi{color:#FF0000}
