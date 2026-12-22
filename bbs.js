@@ -705,7 +705,7 @@ function resultsHtml(cat,q){
    if(!hits.length)return;total+=hits.length;
    out+='<div class="hit"><a href="#t'+t.id+'"><b>'+esc(t.t)+'</b></a> <span class="meta">#'+esc(t.tag)+' ／ '+hits.length+'件</span>';
    hits.filter(function(i){return i>=0}).slice(0,6).forEach(function(i){var p=t.p[i];var s=p[1].length>60?p[1].slice(0,60)+'…':p[1];
-    out+='<div class="hl"><a href="#t'+t.id+'/p'+(i+1)+'">&gt;&gt;'+(i+1)+'</a> <span class="nm">'+esc(p[0])+'</span>：'+esc(s)+'</div>'});
+    out+='<div class="hl"><a href="#t'+t.id+'/p'+(i+1)+'">&gt;&gt;'+(i+1)+'</a> <span class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'">'+esc(p[0])+'</span>：'+esc(s)+'</div>'});
    out+='</div>'});
   return '<div class="box"><div class="bh">「'+esc(q.trim())+'」の検索結果'+(cat?'（'+esc(cat)+'）':'')+'：'+total+'件</div>'+(out||'<p class="meta" style="padding:10px">見つからなかったよ。ほかの言葉で探してみてね。</p>')+'</div>'}
  h+='<div class="box"><div class="bh">スレッド一覧'+(cat?'：'+esc(cat):'')+' <span class="meta">('+ths.length+')</span></div><table class="tl"><thead><tr><th>No.</th><th>タイトル</th><th>板</th><th>勢い</th><th>最終</th></tr></thead><tbody>';
@@ -715,7 +715,7 @@ function resultsHtml(cat,q){
 function list(cat,q){
  document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';
  var order=[],cnt={};TH.forEach(function(t){if(!cnt[t.tag]){cnt[t.tag]=0;order.push(t.tag)}cnt[t.tag]++});
- var h='<div class="notice"><b>【お知らせ】</b> 管理人：<span class="nm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。</div>';
+ var h='<div class="notice"><b>【お知らせ】</b> 管理人：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。</div>';
  h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
  h+='<div class="cats"><a class="chip'+(cat?'':' on')+'" href="#">すべて <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="chip'+(c===cat?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
@@ -730,7 +730,7 @@ function postHtml(t,i,p){
  var id=ctx.ids[i]||idOf(p[0],i,t.id),c=ctx.cnt[id]||1;
  var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>';
  var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';
- return '<div class="res" id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<span class="nm">'+esc(p[0])+'</span> <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span><div class="bd">'+body+'</div>'+rp+'</div>'}
+ return '<div class="res" id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<span class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'">'+esc(p[0])+'</span> <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span><div class="bd">'+body+'</div>'+rp+'</div>'}
 function show(id,mode){
  var t=TH.filter(function(x){return x.id==id})[0];if(!t)return list();
  document.title=t.t+' - ぼんちゃんねる';
