@@ -154,3 +154,4 @@ body.dark .tsrch input,body.dark .tsrch a{background:#2A241E;color:#F0A3B0;borde
 body.dark .otsu{border-color:#4A3E30;color:#B5A58A}body.dark .otsu.on{background:#4A2A2A;color:#FF8F85;border-color:#FF8F85}body.dark .rdm{color:#7FD08A}body.dark .rbar{background:#3A3024}
 body.honke .rx{padding-left:1.5em;font-size:.85em}body.honke .otsu{border:0;padding:0 4px;color:#0000EE;background:transparent}body.honke .otsu.on{color:#FF0000;background:transparent}
 body.honke:not(.dark) .tsrch input,body.honke:not(.dark) .tsrch a{background:#fff;border-color:#999;color:#000;border-radius:0}body.honke:not(.dark) mark.tqm{background:#FFFF66}
+body.honke .res .fc{display:none}
