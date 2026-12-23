@@ -10622,6 +10622,7 @@ function seenAll(){return lsGet('bbsSeen',[])}
 function markSeen(id){var a=seenAll();if(a.indexOf(+id)<0){a.push(+id);if(a.length>400)a.shift();lsSet('bbsSeen',a)}}
 function isNew(t){return t.id>NEWBASE&&seenAll().indexOf(t.id)<0}
 var FS=lsGet('bbsFs','m');var FSN={s:'小',m:'ふつう',l:'大'};
+function applyLh(){var l=lsGet('bbsLh','m');document.body.classList.toggle('lh-s',l==='s');document.body.classList.toggle('lh-l',l==='l')}
 function applyFs(){document.body.classList.toggle('fs-s',FS==='s');document.body.classList.toggle('fs-l',FS==='l')}
 function thMini(t,extra){return '<div class="tr"><a href="#t'+t.id+'">'+(isNew(t)?'<span class="newm">NEW</span> ':'')+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a>'+(extra||'')+'<div class="meta">'+esc(t.tag.split(',').join(' / '))+' ／ 立て主 '+esc(t.p[0][0])+'</div></div>'}
 function resumeHtml(){var p=posAll(),a=Object.keys(p).filter(function(k){var t=TH.filter(function(x){return x.id==k})[0];return t&&p[k][0]>=2&&p[k][0]<t.p.length}).sort(function(x,y){return p[y][1]-p[x][1]}).slice(0,3);if(!a.length)return '';
@@ -10653,6 +10654,12 @@ function trackPos(){if(!CURT)return;var rs=document.querySelectorAll('#bbs-root 
 window.addEventListener('scroll',function(){if(!CURT||_st)return;_st=setTimeout(function(){_st=0;trackPos()},400)},{passive:true});
 document.addEventListener('click',function(e){var lb=e.target.closest&&e.target.closest('.laterbtn');if(lb){e.preventDefault();var lid=lb.getAttribute('data-t'),lon=toggleLater(lid);if(lb.classList.contains('laterx')){laterPage();return}lb.textContent=lon?'✔ あとで読む中':'🕑 あとで読む';lb.classList.toggle('on',lon);return}var b=e.target.closest&&e.target.closest('.favbtn');if(b){e.preventDefault();var id=b.getAttribute('data-t'),on=toggleFav(id);if(b.classList.contains('favx')){favPage();return}b.textContent=on?'★ お気に入り中':'☆ お気に入り';b.classList.toggle('on',on);return}
  b=e.target.closest&&e.target.closest('.sharebtn');if(b){e.preventDefault();sharePage(b.getAttribute('data-t'));return}
+ b=e.target.closest&&e.target.closest('.morebtn');if(b){e.preventDefault();window.NOLIM=true;route();return}
+ b=e.target.closest&&e.target.closest('.segb');if(b){e.preventDefault();var K=b.getAttribute('data-k'),V=b.getAttribute('data-v');
+  if(K==='Fs'){FS=V;lsSet('bbsFs',FS);applyFs()}else if(K==='Lh'){lsSet('bbsLh',V);applyLh()}else if(K==='N'){lsSet('bbsN',+V)}
+  else if(K==='Dk'){try{if(V==='a')localStorage.removeItem('bbsDark');else localStorage.setItem('bbsDark',V)}catch(er){}if(window.bbsDark)window.bbsDark()}
+  else if(K.indexOf('Fm_')===0){try{if(V==='x')localStorage.removeItem('bbs'+K);else localStorage.setItem('bbs'+K,V)}catch(er){}}
+  setPage();return}
  b=e.target.closest&&e.target.closest('.fsbtn');if(b){e.preventDefault();FS=FS==='m'?'l':FS==='l'?'s':'m';lsSet('bbsFs',FS);applyFs();document.querySelectorAll('.fsbtn').forEach(function(x){x.textContent='🔠 文字：'+FSN[FS]});return}});
 function resultsHtml(cat,q){
  var h='',qq=norm(q.trim());
@@ -10669,17 +10676,28 @@ function resultsHtml(cat,q){
    out+='</div>'});
   return '<div class="box"><div class="bh">「'+esc(q.trim())+'」の検索結果'+(cat?'（'+esc(cat)+'）':'')+'：'+total+'件</div>'+(out||'<p class="meta" style="padding:10px">見つからなかったよ。ほかの言葉で探してみてね。</p>')+'</div>'}
  h+='<div class="box"><div class="bh">スレッド一覧'+(cat?'：'+esc(cat):'')+' <span class="meta">('+ths.length+')</span> <span class="sortb"><a href="#" class="sb'+(SORT==='new'?' on':'')+'" data-s="new">新着順</a><a href="#" class="sb'+(SORT==='cnt'?' on':'')+'" data-s="cnt">レス数順</a><a href="#" class="sb'+(SORT==='age'?' on':'')+'" data-s="age">更新順(age)</a></span></div><div class="tll">';
- ths.slice().sort(function(a,b){return SORT==='age'?(lastm(b)-lastm(a)||b.id-a.id):SORT==='cnt'?(b.p.length-a.p.length||b.id-a.id):(cat||CURQ?b.id-a.id:ORD[a.id]-ORD[b.id])}).forEach(function(t,k){
+ var _lim=+lsGet('bbsN',0)||0;var _all=ths.slice().sort(function(a,b){return SORT==='age'?(lastm(b)-lastm(a)||b.id-a.id):SORT==='cnt'?(b.p.length-a.p.length||b.id-a.id):(cat||CURQ?b.id-a.id:ORD[a.id]-ORD[b.id])});var _cut=(_lim&&!window.NOLIM&&_all.length>_lim)?_all.length-_lim:0;if(_cut)_all=_all.slice(0,_lim);_all.forEach(function(t,k){
   h+='<div class="tr"><a href="#t'+t.id+'">'+(t.tag.split(',').indexOf('お知らせ・新機能')>=0?'★ ':'')+(isNew(t)?'<span class="newm">NEW</span> ':'')+(isFav(t.id)?'⭐ ':'')+(isRead(t.id)?'<span class="rdm">✔</span> ':'')+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">'+esc(t.tag.split(',').join(' / '))+' ／ 立て主 '+esc(t.p[0][0])+' ／ 勢い '+ikioi(t)+' ／ 最終 '+last(t)+'</div></div>'});
- return h+'</div></div>'}
+ if(_cut)h+='<div class="tr"><button type="button" class="clrbtn morebtn">のこり '+_cut+'本も 見る</button> <a href="#set">⚙ 表示数を かえる</a></div>';return h+'</div></div>'}
+function setPage(){document.title='せってい - ぼんちゃんねる';var G=function(k,d){return lsGet(k,d)};
+ function seg(key,cur,opts){return opts.map(function(o){return '<button type="button" class="segb'+(String(cur)===String(o[0])?' on':'')+'" data-k="'+key+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')}
+ var dm=null;try{dm=localStorage.getItem('bbsDark')}catch(e){}var dv=dm==='1'?'1':dm==='0'?'0':'a';
+ function fm(k,t){var v='';try{v=localStorage.getItem('bbsFm_'+k)||''}catch(e){}return '<div class="srow"><span>'+t+'</span><span>'+seg('Fm_'+k,v||'x',[['x','前回のまま'],['o','いつも開く'],['c','いつも閉じる']])+'</span></div>'}
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">⚙ せってい <span class="meta">（この端末だけに ほぞんされるよ）</span></div><div class="setbody">'+
+ '<div class="srow"><span>文字の大きさ</span><span>'+seg('Fs',FS,[['s','小'],['m','ふつう'],['l','大']])+'</span></div>'+
+ '<div class="srow"><span>レスの行間</span><span>'+seg('Lh',G('bbsLh','m'),[['s','せまい'],['m','ふつう'],['l','ひろい']])+'</span></div>'+
+ '<div class="srow"><span>ダークモード</span><span>'+seg('Dk',dv,[['a','端末に合わせる'],['0','ライト'],['1','ダーク']])+'</span></div>'+
+ '<div class="srow"><span>スレ一覧の表示数</span><span>'+seg('N',G('bbsN',0),[['0','ぜんぶ'],['30','30本'],['50','50本'],['100','100本']])+'</span></div>'+
+ '<p class="meta" style="margin:10px 0 2px"><b>トップページの たたみ方</b></p>'+fm('notice','お知らせ')+fm('resume','続きから読む')+fm('hot','話題')+fm('tools','べんりメニュー')+
+ '</div></div>';root.innerHTML=h;window.scrollTo(0,0)}
 function hotHtml(){try{var ids=BUMP.slice(0,16),best=[],used={};ids.map(function(i){return TH.filter(function(t){return t.id===i})[0]}).filter(Boolean).sort(function(a,b){return b.p.length-a.p.length}).forEach(function(t){var op=t.p[0][0];if(best.length<3&&!used[op]){used[op]=1;best.push(t)}});if(!best.length)return '';var h='<details class="box hotbox fold" data-k="hot"'+(foldO('hot',true)?' open':'')+'><summary class="bh">🔥 いま話題のスレ <span class="meta">（さいきん更新されたスレの中から）</span></summary>';best.forEach(function(t){h+='<div class="tr"><a href="#t'+t.id+'">'+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">立て主 '+esc(t.p[0][0])+'</div></div>'});return h+'</details>'}catch(e){return ''}}
-function foldO(k,d){try{var v=localStorage.getItem('bbsF_'+k);return v===null?d:v==='1'}catch(e){return d}}
+function foldO(k,d){try{var _m=localStorage.getItem('bbsFm_'+k);if(_m==='o')return true;if(_m==='c')return false;var v=localStorage.getItem('bbsF_'+k);return v===null?d:v==='1'}catch(e){return d}}
 function fold(k,title,inner,d){return '<details class="fold" data-k="'+k+'"'+(foldO(k,d)?' open':'')+'><summary>'+title+'</summary>'+inner+'</details>'}
 function list(cat,q){
  document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';CURC=cat;CURQ=q;CURT=0;
  var order=[],cnt={};TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
  var h=fold('notice','📢 お知らせ','<div class="notice">管理人：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。書きこむボンは、管理人（かんづめボン）に、ハンドルネームを登録してもらいます。新機能や小説の話題も、これから増えていきます。</div>',false);
- h+=adHtml(0);if(!cat&&!q)h+=resumeHtml();if(!cat&&!q)h+=hotHtml();var _nn=TH.filter(isNew).length;if(_nn&&!cat&&!q)h+='<p class="newnote">🆕 前に来たときより、あたらしい スレが '+_nn+'本 あるよ（NEWの めじるし）</p>';h+=fold('tools','🧰 べんりメニュー','<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a><a href="#rec">🎯 ボンのおすすめスレ</a><a href="#fav">⭐ お気に入り ('+favList().length+')</a><a href="#later">🕑 あとで読む ('+laterList().length+')</a><a href="#read">📗 読んだ記録 ('+readCount()+'/'+TH.length+')</a><a href="#otsu">💛 おつボンしたレス ('+otsuCount()+')</a><a href="#dict">📚 ぼんちゃんねる語じてん</a><a href="#guide">📖 ちびボンでもわかる</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'むかし風にする')+'</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></div>',false);
+ h+=adHtml(0);if(!cat&&!q)h+=resumeHtml();if(!cat&&!q)h+=hotHtml();var _nn=TH.filter(isNew).length;if(_nn&&!cat&&!q)h+='<p class="newnote">🆕 前に来たときより、あたらしい スレが '+_nn+'本 あるよ（NEWの めじるし）</p>';h+=fold('tools','🧰 べんりメニュー','<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a><a href="#rec">🎯 ボンのおすすめスレ</a><a href="#fav">⭐ お気に入り ('+favList().length+')</a><a href="#later">🕑 あとで読む ('+laterList().length+')</a><a href="#read">📗 読んだ記録 ('+readCount()+'/'+TH.length+')</a><a href="#otsu">💛 おつボンしたレス ('+otsuCount()+')</a><a href="#dict">📚 ぼんちゃんねる語じてん</a><a href="#guide">📖 ちびボンでもわかる</a><a href="#set">⚙ せってい</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'むかし風にする')+'</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></div>',false);
  h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
  var _co=true;try{var _v=localStorage.getItem('bbsCats');_co=_v===null?window.innerWidth>=900:_v==='1'}catch(e){}h+='<details class="catd" id="catd"'+(_co?' open':'')+'><summary>📂 板（カテゴリ）'+(cat?'：'+esc(cat):'')+'</summary><div class="cats"><a class="chip'+(cat?'':' on')+'" href="#">すべて <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="chip'+(c===cat?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
@@ -10833,7 +10851,7 @@ function guide(){
  h+='<p class="meta" style="text-align:center;margin:14px 0 4px">おしまい。ボン！</p></div></div>';
  root.innerHTML=h;window.scrollTo(0,0)}
 
-function route(){var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|l50|p\d+|r\d+-\d*))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(m=h.match(/^#u(?:\/(.+))?$/))users(m[1]?decodeURIComponent(m[1]):'');else if(h==='#guide')guide();else if(h==='#fav'){CURT=0;favPage()}else if(h==='#later')laterPage();else if(h==='#read')readPage();else if(h==='#otsu')otsuPage();else if(m=h.match(/^#dict(?:\/(.+))?$/)){dictPage(m[1]?decodeURIComponent(m[1]):'')}else if(m=h.match(/^#rec(?:\/(.+))?$/)){CURT=0;recPage(m[1]?decodeURIComponent(m[1]):'')}else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
+function route(){var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|l50|p\d+|r\d+-\d*))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(m=h.match(/^#u(?:\/(.+))?$/))users(m[1]?decodeURIComponent(m[1]):'');else if(h==='#guide')guide();else if(h==='#set')setPage();else if(h==='#fav'){CURT=0;favPage()}else if(h==='#later')laterPage();else if(h==='#read')readPage();else if(h==='#otsu')otsuPage();else if(m=h.match(/^#dict(?:\/(.+))?$/)){dictPage(m[1]?decodeURIComponent(m[1]):'')}else if(m=h.match(/^#rec(?:\/(.+))?$/)){CURT=0;recPage(m[1]?decodeURIComponent(m[1]):'')}else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
 document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.anc,a.rpl');if(!a){pop.style.display='none';return}
  var h='';nums(a.getAttribute('data-r')).slice(0,12).forEach(function(n){var el=document.getElementById('r'+n);if(el)h+='<div class="pi">'+el.innerHTML+'</div>'});if(!h)return;
  pop.innerHTML=h;var r=a.getBoundingClientRect();pop.style.display='block';pop.style.left=Math.max(4,Math.min(r.left,window.innerWidth-pop.offsetWidth-4))+'px';pop.style.top=(window.scrollY+r.bottom+4)+'px'});
@@ -10843,7 +10861,7 @@ document.addEventListener('click',function(e){var rn=e.target.closest&&e.target.
  var v=e.target.closest&&e.target.closest('#bbs-root .idv');if(!v)return;var id=v.getAttribute('data-id'),on=v.getAttribute('data-on')!=='1';
  [].forEach.call(document.querySelectorAll('#bbs-root .res'),function(r){r.classList.toggle('hi',on&&r.getAttribute('data-id')===id)});
  [].forEach.call(document.querySelectorAll('#bbs-root .idv'),function(s){s.setAttribute('data-on','')});if(on)v.setAttribute('data-on','1')});
-applyStyle();applyFs();window.addEventListener('hashchange',function(){renderSide()});window.addEventListener('hashchange',route);route();renderSide();
+applyStyle();applyFs();applyLh();window.addEventListener('hashchange',function(){renderSide()});window.addEventListener('hashchange',route);route();renderSide();
 /* リンクをコピー(いまのページ・スレのアドレス) */
 (function(){var hd=document.querySelector('header');if(!hd)return;
 var b=document.createElement('button');b.type='button';b.id='copylink';b.innerHTML=BI('link');b.setAttribute('aria-label','このページのリンクをコピー');
@@ -10859,6 +10877,7 @@ hd.appendChild(b)})();
 var on=st==='1'||(st===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
 var b=document.createElement('button');b.type='button';b.id='darkbtn';
 function apply(){document.body.classList.toggle('dark',on);b.innerHTML=BI(on?'sun':'moon');b.setAttribute('aria-label',on?'ライトモードにする':'ダークモードにする');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',on?'#1E1A16':'#EFE9DD')}
+window.bbsDark=function(){var s2=null;try{s2=localStorage.getItem(KEY)}catch(e){}on=s2==='1'||(s2===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);apply()};
 b.addEventListener('click',function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply()});
 apply();hd.appendChild(b)})();
 
