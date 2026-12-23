@@ -8,9 +8,17 @@ const D={赤いアタシ:Y,ハッピーアンテナ:C,副館長さん:Y,ころ�
 ハンコまっすぐ:M,一人遊び:Y,ディガー見習い:C,指図は受けない:Y,酒場の歌い手:C,鋼:Y,商店街のおれ:Y,ジニーのおじいちゃん:C,赤ずきん:C,置き物:Y,
 野生の勘:Y,めらめら:Y,掘り当て待ち:C,ジニーのお母さん:C,めぐみの雨:S,自由な園長:S,にやにやてぃーちゃー:C,知恵袋:C,くじらツイン:S,古着あつめ:S,おにぎり届け係:S,畑しごと:S};
 const KIDS=['くじらツイン','古着あつめ','おにぎり届け係'],TEACH=['めぐみの雨','自由な園長','にやにやてぃーちゃー','やわらか先生'].slice(0,3);
-function want(w,n){if(n==='ころころほっぺ'){if(TEACH.includes(w)||w==='ハッピーアンテナ'||KIDS.includes(w))return C;return S}
- if(w==='かんづめボン'&&n==='副館長さん')return null; if(w==='ころころほっぺ'&&(n==='ハッピーアンテナ'||KIDS.includes(n)))return C;
- if(KIDS.includes(n)&&(TEACH.includes(w)||w==='めぐみの雨'))return C; if(KIDS.includes(w)&&KIDS.includes(n))return C; return D[w]}
+const KIDSALL=['ころころほっぺ',...KIDS];
+const KIDCALL=['そでかくし','かんづめボン','早起き駅員','やわらか先生','町の記者さん','おまけ多め','心配性さん','本のしおり','ハンコまっすぐ'];
+const SEVEN=['赤いアタシ','ハッピーアンテナ','おひつのとなり','ひなたぼっこ','そでかくし','副館長さん','ころころほっぺ'];
+function want(w,n){
+ if(w==='かんづめボン'&&n==='副館長さん')return null;
+ if(TEACH.includes(w)&&(KIDSALL.includes(n)||SEVEN.includes(n)))return C;
+ if(KIDS.includes(w)&&KIDSALL.includes(n))return C;
+ if(w==='ころころほっぺ'&&(n==='ハッピーアンテナ'||KIDS.includes(n)))return C;
+ if(n==='ころころほっぺ'){if(w==='ハッピーアンテナ'||KIDCALL.includes(w))return C;return D[w]===Y||D[w]===T?D[w]:S}
+ if(KIDS.includes(n)&&KIDCALL.includes(w))return C;
+ return D[w]}
 const names=Object.keys(D).filter(n=>n!=='副館長さん'||true);
 const only=process.argv[2]?+process.argv[2]:0;let n=0;const by={};
 TH.forEach(t=>{if(only&&t.id!==only)return;t.p.forEach((p,k)=>{const w=p[0];if(!(w in D))return;const txt=String(p[1]).replace(/^>>\d+(-\d+)?\s*/,'');
@@ -19,4 +27,4 @@ TH.forEach(t=>{if(only&&t.id!==only)return;t.p.forEach((p,k)=>{const w=p[0];if(!
   const isAnchor=txt.slice(Math.max(0,r-1),r)==='>';
   if(wt!==null&&suf!==wt&&!(suf===Y&&isAnchor&&false)){n++;const key=w+'→'+o;by[key]=by[key]||[];by[key].push(t.id+'/'+(k+1)+'('+(suf||'なし')+'→'+(wt||'なし')+')')}
   r+=o.length}})})});
-Object.entries(by).sort((a,b)=>b[1].length-a[1].length).slice(0,40).forEach(([k,v])=>console.log(k,v.length,v.slice(0,3).join(' ')));console.log('違反の候補',n,'件');
+Object.entries(by).sort((a,b)=>b[1].length-a[1].length).slice(0,400).forEach(([k,v])=>console.log(k,v.length,v.slice(0,3).join(' ')));console.log('違反の候補',n,'件');
