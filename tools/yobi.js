@@ -3,27 +3,27 @@
 const fs=require('fs');const src=fs.readFileSync(__dirname+'/../bbs.js','utf8');
 const i=src.indexOf('var TH=[');const j=src.indexOf('\n];',i);const TH=eval(src.slice(i+7,j+3));
 const S='さん',C='ちゃん',Y='',T='っち',M='さま',SE='先生';
-const D={赤いアタシ:Y,にこ:C,副館長さん:Y,ひょえ:S,おひつのとなり:T,ねむ:Y,そでかくし:S,かんづめボン:S,
+const D={赤いアタシ:Y,'にこにこ(ˊᗜˋ )':C,副館長さん:Y,ひょえ:S,おひつのとなり:T,ねむ:Y,そでかくし:S,かんづめボン:S,
 早起き駅員:S,しろ先生:S,番台のあねご:C,見まわり係:S,切手あつめ:C,'もこ@パン屋':C,町の記者さん:S,おまけ多め:Y,心配性さん:S,本のしおり:S,
 'まどか@役場':M,一人遊び:Y,'ジニー@見習いディガー':C,ボルス様:Y,酒場の歌い手:C,ギュスターヴ13世:Y,商店街のおれ:Y,ジニーのおじいちゃん:C,赤ずきん:C,モイ:Y,
 'トーワ@野生の勘':Y,サルゴン:Y,'リッチ@ジニーの親父':C,ジニーのお母さん:C,'ぐみ先生':S,自由な園長:S,'えだ先生':C,知恵袋:C,いろは:S,古着あつめ:S,りり:S,'たがや@農家':S,ひだまりのよもぎ:S};
 const KIDS=['いろは','古着あつめ','りり'],TEACH=['ぐみ先生','自由な園長','えだ先生','しろ先生'].slice(0,3);
 const KIDSALL=['ひょえ',...KIDS];
 const KIDCALL=['そでかくし','かんづめボン','早起き駅員','しろ先生','町の記者さん','おまけ多め','心配性さん','本のしおり','まどか@役場'];
-const SEVEN=['赤いアタシ','にこ','おひつのとなり','ねむ','そでかくし','副館長さん','ひょえ'];
+const SEVEN=['赤いアタシ','にこにこ(ˊᗜˋ )','おひつのとなり','ねむ','そでかくし','副館長さん','ひょえ'];
 function want(w,n){
  if(w==='かんづめボン'&&n==='副館長さん')return null;
  if(n==='ひだまりのよもぎ')return SE;
  if(TEACH.includes(w)&&(KIDSALL.includes(n)||SEVEN.includes(n)))return C;
  if(KIDS.includes(w)&&KIDSALL.includes(n))return C;
- if(w==='ひょえ'&&(n==='にこ'||KIDS.includes(n)))return C;
- if(n==='ひょえ'){if(w==='にこ'||KIDCALL.includes(w))return C;return D[w]===Y||D[w]===T?D[w]:S}
+ if(w==='ひょえ'&&(n==='にこにこ(ˊᗜˋ )'||KIDS.includes(n)))return C;
+ if(n==='ひょえ'){if(w==='にこにこ(ˊᗜˋ )'||KIDCALL.includes(w))return C;return D[w]===Y||D[w]===T?D[w]:S}
  if(KIDS.includes(n)&&KIDCALL.includes(w))return C;
  return D[w]}
 const names=Object.keys(D).filter(n=>n!=='副館長さん'||true);
 const only=process.argv[2]?+process.argv[2]:0;let n=0;const by={};
 TH.forEach(t=>{if(only&&t.id!==only)return;t.p.forEach((p,k)=>{const w=p[0];if(!(w in D))return;const txt=String(p[1]).replace(/^>>\d+(-\d+)?\s*/,'');
- names.forEach(o=>{if(o===w||o==='副館長さん')return;let r=0;while((r=txt.indexOf(o,r))>=0){if(o==='ジニー@見習いディガー'&&txt[r+o.length]==='の'){r+=o.length;continue}if((o==='にこ'&&/^[にっこ]/.test(txt.slice(r+o.length,r+o.length+1)))||(o==='ねむ'&&/^[いくけりそれ]/.test(txt.slice(r+o.length,r+o.length+1)))||(r>0&&/[ぁ-んァ-ヶー]/.test(txt[r-1])&&o.length<=3)){r+=o.length;continue}const rest=txt.slice(r+o.length,r+o.length+3);
+ names.forEach(o=>{if(o===w||o==='副館長さん')return;let r=0;while((r=txt.indexOf(o,r))>=0){if(o==='ジニー@見習いディガー'&&txt[r+o.length]==='の'){r+=o.length;continue}if((o==='にこにこ(ˊᗜˋ )'&&/^[にっこ]/.test(txt.slice(r+o.length,r+o.length+1)))||(o==='ねむ'&&/^[いくけりそれ]/.test(txt.slice(r+o.length,r+o.length+1)))||(r>0&&/[ぁ-んァ-ヶー]/.test(txt[r-1])&&o.length<=3)){r+=o.length;continue}const rest=txt.slice(r+o.length,r+o.length+3);
   const suf=rest.startsWith('さん')?S:rest.startsWith('ちゃん')?C:rest.startsWith('っち')?T:rest.startsWith('さま')?M:rest.startsWith('先生')?SE:Y;const wt=want(w,o);
   const isAnchor=txt.slice(Math.max(0,r-1),r)==='>';
   if(wt!==null&&suf!==wt&&!(suf===Y&&isAnchor&&false)){n++;const key=w+'→'+o;by[key]=by[key]||[];by[key].push(t.id+'/'+(k+1)+'('+(suf||'なし')+'→'+(wt||'なし')+')')}
