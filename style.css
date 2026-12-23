@@ -166,3 +166,4 @@ body.dark:not(.honke){background-color:#1E1A16;background-image:linear-gradient(
 body:not(.honke) header,body.dark:not(.honke) header{background:transparent}
 details.fold>summary{cursor:pointer;font-weight:bold;padding:6px 10px;list-style:none;border:1px solid #D8C7A3;background:#FFF8EA;border-radius:8px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"▶ ";font-size:.8em}details.fold[open]>summary::before{content:"▼ "}details.fold{margin:0 0 10px}details.fold:not(.box)[open]>summary{margin-bottom:6px}details.hotbox>summary.bh{border:0;border-radius:0;background:none}
 body.dark details.fold>summary{background:#2A241E;border-color:#4A3E30;color:#EADFCB}
+.emo{vertical-align:-.2em;display:inline-block}
