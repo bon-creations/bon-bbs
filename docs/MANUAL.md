@@ -75,7 +75,7 @@
 
 ```
 node tools/check.js        # アンカーのずれ・本名の混入。基準は「4 bad」(下の「既知の例外」)
-node tools/kscan.js        # ころころほっぺのルール違反(0が正しい)
+node tools/kscan.js        # ひょえのルール違反(0が正しい)
 node tools/bscan.js        # ボンダイル勢が、ボンの声を自分の声にしていないか
 node --check bbs.js        # JavaScriptとして壊れていないか
 ```
