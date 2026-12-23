@@ -40,3 +40,5 @@ s=open(f,encoding='utf-8').read()
 A="\n];\nvar IDS=";assert s.count(A)==1
 s=s.replace(A,",\n"+",\n".join(blks)+A).replace("var BUMP=[","var BUMP=["+",".join(str(i) for i in reversed(ids))+",",1)
 open(f,'w',encoding='utf-8').write(s)
+
+import subprocess;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'spread.py')])
