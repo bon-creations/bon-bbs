@@ -161,3 +161,5 @@ body.honke .res .fc{display:none}
 .hotbox{margin:0 0 10px}.hotbox .tr{padding:7px 10px;border-bottom:1px dotted #D8C7A3}.hotbox .tr:last-child{border-bottom:0}.hotbox .tr>a{color:#2E5BA8;text-decoration:none}.hotbox .tn{color:#7A2434;font-weight:bold}.hotbox .tc{color:#C0392B}.hotbox .meta{font-size:.74em;margin-top:2px}body.dark .hotbox .tr{border-bottom-color:#4A3E30}body.dark .hotbox .tr>a{color:#8FB4F0}
 
 .gimg{margin:8px 0 2px;text-align:center}.gimg img{max-width:100%;width:340px;height:auto;border-radius:14px}
+body:not(.honke):not(.dark){background:#FCF4E3 url(img/bg-kan.webp) repeat;background-size:420px 420px}
+body.dark:not(.honke){background-color:#1E1A16;background-image:linear-gradient(rgba(30,26,22,.92),rgba(30,26,22,.92)),url(img/bg-kan.webp);background-size:auto,420px 420px}
