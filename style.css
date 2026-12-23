@@ -148,13 +148,13 @@ body.dark .dent{border-bottom-color:#4A3E30}body.dark .dw{color:#E8A0B4}body.dar
 .tsrch a{padding:5px 12px;border:1px solid #7A2434;border-radius:999px;background:#FFF8EA;color:#7A2434;text-decoration:none;font-size:.9em}
 mark.tqm{background:#FFE066;color:inherit;border-radius:3px;padding:0 1px}.res.tqc{outline:3px solid #E8505B;outline-offset:-3px}
 .rx{padding-left:1.6em;font-size:.85em;margin-top:3px}.otsu{display:inline-block;padding:1px 10px;border:1px solid #D8C7A3;border-radius:999px;color:#9A7B4F;text-decoration:none;background:transparent;cursor:pointer}
-.otsu.on{color:#C0392B;border-color:#E8505B;background:#FFECEC;animation:otsupop .35s}
+.otsu.on{color:#8E2440;border-color:#8E2440;background:#F8E6EA;animation:otsupop .35s}
 @keyframes otsupop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 .rdm{color:#2E8B3A;font-weight:bold}.readbtn.on{font-weight:bold}
 .rdbox{padding:10px 12px}.rdt{font-size:1.05em;margin-bottom:6px}.rbar{height:12px;border-radius:999px;background:#EADFCB;overflow:hidden}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#5DBB63,#F5C02E);border-radius:999px}
 body.dark .tsrch input,body.dark .tsrch a{background:#2A241E;color:#F0A3B0;border-color:#B5586B}body.dark mark.tqm{background:#8A6F00;color:#fff}body.dark .res.tqc{outline-color:#FF8F85}
-body.dark .otsu{border-color:#4A3E30;color:#B5A58A}body.dark .otsu.on{background:#4A2A2A;color:#FF8F85;border-color:#FF8F85}body.dark .rdm{color:#7FD08A}body.dark .rbar{background:#3A3024}
-body.honke .rx{padding-left:1.5em;font-size:.85em}body.honke .otsu{border:0;padding:0 4px;color:#0000EE;background:transparent}body.honke .otsu.on{color:#FF0000;background:transparent}
+body.dark .otsu{border-color:#4A3E30;color:#B5A58A}body.dark .otsu.on{background:#4A2530;color:#E58AA0;border-color:#E58AA0}body.dark .rdm{color:#7FD08A}body.dark .rbar{background:#3A3024}
+body.honke .rx{padding-left:1.5em;font-size:.85em}body.honke .otsu{border:0;padding:0 4px;color:#0000EE;background:transparent}body.honke .otsu.on{color:#8E2440;background:transparent}
 body.honke:not(.dark) .tsrch input,body.honke:not(.dark) .tsrch a{background:#fff;border-color:#999;color:#000;border-radius:0}body.honke:not(.dark) mark.tqm{background:#FFFF66}
 body.honke .res .fc{display:none}
 
