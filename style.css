@@ -205,3 +205,19 @@ body:not(.honke) .bd{padding-left:0;margin-top:6px;font-size:1.08em;line-height:
 body:not(.honke) .rp{padding-left:0}
 body:not(.honke) .ttl{border-left:8px solid #E8505B;border-bottom:3px double #E0B77A;padding:6px 8px;font-size:1.25em;line-height:1.45;margin:10px 0 14px;background:#FFF6E4}
 body:not(.honke) .tc{background:#E8505B;color:#fff;border-radius:4px;padding:0 6px;font-size:.8em;margin-left:4px}
+
+/* ---- v345: ボン風のスレ一覧を、まとめサイトの記事一覧風に ---- */
+body:not(.honke) .tll{padding:0;overflow:hidden}
+body:not(.honke) .tll:before{content:"新着記事";display:block;padding:5px 12px;background:#E8505B;color:#fff;font-weight:bold;letter-spacing:.1em}
+body:not(.honke) .tll .tr{padding:10px 10px 9px 12px;border-bottom:1px solid #EADBBE;border-left:6px solid #E8505B;background:#FFFDF6}
+body:not(.honke) .tll .tr:nth-child(7n+2){border-left-color:#4A9DE0}
+body:not(.honke) .tll .tr:nth-child(7n+3){border-left-color:#F5C02E}
+body:not(.honke) .tll .tr:nth-child(7n+4){border-left-color:#5DBB63}
+body:not(.honke) .tll .tr:nth-child(7n+5){border-left-color:#9B6FD1}
+body:not(.honke) .tll .tr:nth-child(7n+6){border-left-color:#F29AB7}
+body:not(.honke) .tll .tr:nth-child(7n+7){border-left-color:#B9B2A6}
+body:not(.honke) .tll .tr:nth-child(even){background:#FFF6E4}
+body:not(.honke) .tll .tr>a{font-weight:bold;font-size:1.06em;line-height:1.5}
+body:not(.honke) .tll .tr>a:before{content:none}
+body:not(.honke) .tll .tr .meta{margin-top:3px;font-size:.78em;color:#8A7A66}
+body.dark:not(.honke) .tll .tr{background:#2A241E;border-bottom-color:#4A3E30}body.dark:not(.honke) .tll .tr:nth-child(even){background:#322A22}
