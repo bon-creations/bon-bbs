@@ -113,6 +113,7 @@ function thMini(t,extra){return '<div class="tr"><a href="#t'+t.id+'">'+(isNew(t
 function resumeHtml(){var p=posAll(),a=Object.keys(p).filter(function(k){var t=TH.filter(function(x){return x.id==k})[0];return t&&p[k][0]>=2&&p[k][0]<t.p.length}).sort(function(x,y){return p[y][1]-p[x][1]}).slice(0,3);if(!a.length)return '';
  var h='<div class="box resbox"><p style="text-align:right;margin:2px 6px"><button type="button" class="clrbtn" onclick="clrPos(0)">ぜんぶ けす</button></p>';a.forEach(function(k){var t=TH.filter(function(x){return x.id==k})[0],n=p[k][0];h+='<div class="tr"><a href="#t'+t.id+'/p'+n+'">'+esc(t.t)+'</a> <span class="meta">&gt;&gt;'+n+' まで読んだよ（全'+t.p.length+'）</span> <button type="button" class="clrbtn" onclick="clrPos('+t.id+')">✕</button></div>'});return fold('resume','📖 続きから読む',h+'</div>',true)}
 function clrPos(id){var p=posAll();if(!id){p={}}else{delete p[id]}lsSet('bbsPos',p);if(typeof route==='function')route();else location.reload()}
+window.clrPos=clrPos;
 function favPage(){document.title='お気に入りスレ - ぼんちゃんねる';var f=favList().map(function(id){return TH.filter(function(t){return t.id==id})[0]}).filter(Boolean);
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">⭐ お気に入りスレ <span class="meta">('+f.length+')</span></div>';
  if(!f.length)h+='<p class="meta" style="padding:10px">まだ ないよ。スレの上の「☆ お気に入り」を おすと、ここに ならぶよ。</p>';
