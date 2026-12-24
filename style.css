@@ -221,3 +221,16 @@ body:not(.honke) .tll .tr>a{font-weight:bold;font-size:1.06em;line-height:1.5}
 body:not(.honke) .tll .tr>a:before{content:none}
 body:not(.honke) .tll .tr .meta{margin-top:3px;font-size:.78em;color:#8A7A66}
 body.dark:not(.honke) .tll .tr{background:#2A241E;border-bottom-color:#4A3E30}body.dark:not(.honke) .tll .tr:nth-child(even){background:#322A22}
+
+/* ---- v346: 関連スレ・ランキング / 名レス集 / 画像シェア ---- */
+.imgb{text-decoration:none;margin-left:4px;font-size:.9em;opacity:.65}
+body.honke .imgb{display:none}
+.mtrel{margin:14px 0 6px;padding:8px 10px;background:#FFFDF6;border:1px solid #E0B77A;border-radius:6px}
+.mtrel .mth{font-weight:bold;color:#7A2434;border-left:6px solid #E8505B;padding:2px 8px;margin:8px 0 4px;background:#FFF6E4}
+.mtrel ul{list-style:none;margin:0;padding:0}.mtrel li{padding:3px 2px;border-bottom:1px dotted #D8C7A3;line-height:1.5}
+.mtrel a{text-decoration:none}.mtrel .tc{background:#E8505B;color:#fff;border-radius:4px;padding:0 6px;font-size:.8em}
+.rk{display:inline-block;min-width:1.7em;margin-right:6px;text-align:center;border-radius:4px;background:#B9B2A6;color:#fff;font-weight:bold;font-size:.85em}
+.rk.r1{background:#E8B000}.rk.r2{background:#9AA3AB}.rk.r3{background:#C2763A}
+.mg{padding:10px 8px;border-bottom:1px dashed #D8C7A3}.mgb{margin:4px 0 4px 2px;font-size:1.05em;font-weight:600;line-height:1.7}
+body.honke:not(.dark) .mtrel{background:#fff;border-color:#999;border-radius:0}body.honke .mtrel .mth{background:#CCFFCC;color:#000;border-left:0}body.honke .mtrel .tc{background:none;color:#000}
+body.dark .mtrel{background:#2A241E;border-color:#4A3E30}body.dark .mtrel .mth{background:#3A3024;color:#EADFCB}
