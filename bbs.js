@@ -507,10 +507,11 @@ document.addEventListener('click',function(e){var lb=e.target.closest&&e.target.
   else if(K==='Dk'){try{if(V==='a')localStorage.removeItem('bbsDark');else localStorage.setItem('bbsDark',V)}catch(er){}if(window.bbsDark)window.bbsDark()}
   else if(K.indexOf('Fm_')===0){try{if(V==='x')localStorage.removeItem('bbs'+K);else localStorage.setItem('bbs'+K,V)}catch(er){}}
   setPage();return}
+ b=e.target.closest&&e.target.closest('.unrdbtn');if(b){e.preventDefault();var _u=lsGet('bbsUnrd',0)==1?0:1;lsSet('bbsUnrd',_u);b.className='chip unrdbtn'+(_u?' on':'');b.textContent=_u?'📕 未読だけ表示中（おして もどす）':'📗 未読のスレだけ 見る';var _i=document.getElementById('q'),_r=document.getElementById('results');if(_r)_r.innerHTML=resultsHtml(CURC,_i?_i.value:'');return}
  b=e.target.closest&&e.target.closest('.fsbtn');if(b){e.preventDefault();FS=FS==='m'?'l':FS==='l'?'s':'m';lsSet('bbsFs',FS);applyFs();document.querySelectorAll('.fsbtn').forEach(function(x){x.textContent='🔠 文字：'+FSN[FS]});return}});
 function resultsHtml0(cat,q){
  var h='',qq=norm(q.trim());
- var ths=TH.filter(function(t){return !cat||t.tag.split(',').indexOf(cat)>=0});
+ var ths=TH.filter(function(t){return (!cat||t.tag.split(',').indexOf(cat)>=0)&&!(lsGet('bbsUnrd',0)==1&&isRead(t.id))});
  if(qq){
   var total=0,out='';
   ths.slice().sort(function(a,b){return a.id-b.id}).forEach(function(t){
@@ -545,7 +546,7 @@ function list(cat,q){
  var order=[],cnt={};TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
  var h=fold('notice','📢 お知らせ','<div class="notice">管理ボン：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ようこそ、ぼんちゃんねるへ。ここは、ボンたちのおしゃべりを、読んで楽しむ掲示板です。書きこむボンは、管理ボンのわたし（缶長）に、名前を教えてね。ハンドルネームでも、本名でも、好きなほうでどうぞ。</div>',false);
  if(!cat&&!q)h+=resumeHtml();if(!cat&&!q)h+=hotHtml();var _nn=TH.filter(isNew).length;if(_nn&&!cat&&!q)h+='<p class="newnote">🆕 前に来たときより、あたらしい スレが '+_nn+'本 あるよ（NEWの めじるし）</p>';h+=fold('tools','🧰 べんりメニュー','<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#u">👥 ボン別に読む</a><a href="#rec">🎯 ボンのおすすめスレ</a><a href="#fav">⭐ お気に入り ('+favList().length+')</a><a href="#later">🕑 あとで読む ('+laterList().length+')</a><a href="#read">📗 読んだ記録 ('+readCount()+'/'+TH.length+')</a><a href="#otsu">💛 おつボンしたレス ('+otsuCount()+')</a><a href="#meigen">🏆 名レス集</a><a href="#dict">📚 ぼんちゃんねる語じてん</a><a href="#guide">📖 ちびボンでもわかる</a><a href="#set">⚙ せってい</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'むかし風にする')+'</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></div>',false);
- h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
+ h+='<p class="unrdrow"><button type="button" class="chip unrdbtn'+(lsGet('bbsUnrd',0)==1?' on':'')+'">'+(lsGet('bbsUnrd',0)==1?'📕 未読だけ表示中（おして もどす）':'📗 未読のスレだけ 見る')+'</button></p>';h+='<div class="srch"><input id="q" type="search" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
  var _co=true;try{var _v=localStorage.getItem('bbsCats');_co=_v===null?window.innerWidth>=900:_v==='1'}catch(e){}h+='<details class="catd" id="catd"'+(_co?' open':'')+'><summary>📂 板（カテゴリ）'+(cat?'：'+esc(cat):'')+'</summary><div class="cats"><a class="chip'+(cat?'':' on')+'" href="#">すべて <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="chip'+(c===cat?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
  h+='</div></details>'+adHtml(0)+'<div id="results">'+resultsHtml(cat,q)+'</div>';

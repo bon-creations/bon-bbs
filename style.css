@@ -234,3 +234,5 @@ body.honke .imgb{display:none}
 .mg{padding:10px 8px;border-bottom:1px dashed #D8C7A3}.mgb{margin:4px 0 4px 2px;font-size:1.05em;font-weight:600;line-height:1.7}
 body.honke:not(.dark) .mtrel{background:#fff;border-color:#999;border-radius:0}body.honke .mtrel .mth{background:#CCFFCC;color:#000;border-left:0}body.honke .mtrel .tc{background:none;color:#000}
 body.dark .mtrel{background:#2A241E;border-color:#4A3E30}body.dark .mtrel .mth{background:#3A3024;color:#EADFCB}
+
+.unrdrow{margin:4px 6px}.unrdbtn{cursor:pointer;border:1px solid #aaa;background:transparent;font:inherit}.unrdbtn.on{background:#fde;border-color:#c66}
