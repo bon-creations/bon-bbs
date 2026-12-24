@@ -583,7 +583,7 @@ var AD={hoka:{img:'img/ads/hokahoka.jpg',nm:'ほかほか屋',cp:'揚げたて�
 onigiri:{img:'img/ads/onigiri.jpg',nm:'おにぎり屋さん',cp:'にぎりたて、あるよ〜',to:'#t2'},bp:{img:'img/ads/bonpedia.jpg',nm:'ボンペディア',cp:'ボン界の百科事典、読んでみてね',to:'https://bon-creations.github.io/bonpedia/'},kan:{img:'img/ads/kanzume.jpg',nm:'缶詰屋さん',cp:'缶詰、いろいろそろってます！（管理ボンおすすめ）',to:'#t15'},mus:{img:'img/ads/museum.jpg',nm:'ボンちゃんの小さな博物館',cp:'ひらいてます。ゆっくり見ていってね',to:'https://bon-creations.github.io/museum/'},
 sakaba:{img:'img/ads/sakaba.jpg',nm:'ボンダイルの酒場',cp:'今夜も、歌と焼き串で、お待ちしてます',to:'#t72'},iseki:{img:'img/ads/iseki.jpg',nm:'ナイツ家の遺跡ツアー',cp:'今日はどこを掘る？ ご案内します',to:'#t121'},makiwari:{img:'img/ads/makiwari.jpg',nm:'薪割り道場',cp:'勝負、受けて立つ',to:'#t184'},
 ehon:{img:'img/ads/ehon.jpg',nm:'ボンたちの絵本',cp:'「ボンかいって なあに」「はじめての おうち」、読んでみてね',to:'https://bon-creations.github.io/museum/ehon.html'},
-kow:{img:'img/ads/kowbon.jpg',nm:'つみつみ九梵城',cp:'管理ボンが作った、つみつみゲーム。どこまで高く積める？',to:'https://bon-creations.github.io/kowbon/'},
+kow:{img:'img/ads/kowbon.jpg',nm:'つみつみ九梵城',cp:'つみつみゲーム、できました。どこまで高く積める？',to:'https://bon-creations.github.io/kowbon/'},
 iro:{img:'img/ads/irodori.jpg',nm:'いろどり幼稚園',cp:'園長みきボン「おれが門で待ってるよ。フリーにあそびにおいで！」',to:'https://bon-creations.github.io/bonpedia/bp_g20-sensei.html'}};
 var ADS=[AD.kan,AD.hoka,AD.kan,AD.moko,AD.onigiri,AD.kan,AD.niji,AD.bp,AD.kan,AD.mus,AD.iro,AD.ehon,AD.sakaba,AD.iseki,AD.makiwari,AD.kow];
 var LASTAD=null;function adHtml(k){var a,n=0;do{a=ADS[Math.floor(Math.random()*ADS.length)];n++}while(a===LASTAD&&n<20);LASTAD=a;return '<a class="ad" href="'+a.to+'"'+(/^http/.test(a.to)?' target="_blank" rel="noopener"':'')+'><span class="adl">広告</span><img src="'+a.img+'" alt="'+a.nm+'" loading="lazy"><span class="adc">'+esc(a.nm)+'　'+esc(a.cp)+'</span></a>'}
