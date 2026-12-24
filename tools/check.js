@@ -5,6 +5,7 @@
 const {TH}=require('./lib');
 const names=/(おこ|にこ|ひょえ|もぐ|ねむ|てれ|にじ|ふみ|ゆげ|ミカ|イシス|サルゴン|モイ|トーワ|ボルス|ギュス|ウィル|ジニー|ディアナ|コーデリア)ボン/;
 let bad=0;
+for(let k=0;k<TH.length;k++){if(!(k in TH)||!TH[k]||!TH[k].tag){console.log('HOLE',k,'(,, が混ざっている)');bad+=100}}
 TH.forEach(t=>t.p.forEach((p,i)=>{
   [...p[1].matchAll(/>>(\d+)/g)].forEach(x=>{const n=+x[1];if(n>=i+1||n<1){bad++;console.log('anchor',t.id,i+1,p[1].slice(0,30))}});
   if(names.test(p[1]))console.log('name',t.id,i+1,p[1].slice(0,40));
