@@ -236,3 +236,5 @@ body.honke:not(.dark) .mtrel{background:#fff;border-color:#999;border-radius:0}b
 body.dark .mtrel{background:#2A241E;border-color:#4A3E30}body.dark .mtrel .mth{background:#3A3024;color:#EADFCB}
 
 .unrdrow{margin:4px 6px}.unrdbtn{cursor:pointer;border:1px solid #aaa;background:transparent;font:inherit}.unrdbtn.on{background:#fde;border-color:#c66}
+
+.boardnote{margin:6px;padding:6px 8px;border:1px dashed #b88;background:#fff7f0;font-size:.92em}body.dark .boardnote{background:#2a2420}
