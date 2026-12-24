@@ -22,7 +22,7 @@ import re,sys,os
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 data=sys.argv[1]
 exec(open(data,encoding='utf-8').read())
-f=os.path.join(root,'bbs.js')
+f=os.path.join(root,'src','th.js')
 src=open(f,encoding='utf-8').read()
 lines=src.split('\n')
 pr=re.compile(r"^\['([^']*)','(.*)'\](,|\]\},)$")

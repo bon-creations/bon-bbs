@@ -2,11 +2,12 @@
 # 一覧(BUMP)で、同じボンが立てたスレ・同じ【シリーズ】のスレが連続しないように、並びをばらす。 使い方: python3 tools/spread.py
 # 先頭から順に「直前と立てた人がちがう、いちばん近いスレ」を選ぶ(順番は、なるべく元のまま)。
 import re,os,json
-f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bbs.js')
+f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','app.js')
 s=open(f,encoding='utf-8').read()
+THS=open(os.path.join(os.path.dirname(f),'th.js'),encoding='utf-8').read()
 m=re.search(r'var BUMP=\[([^\]]*)\]',s);B=[int(x) for x in m.group(1).split(',') if x.strip()]
 op={};ser={}
-for a,t,b in re.findall(r"\{id:(\d+),t:'((?:[^'\\]|\\.)*)',tag:'[^']*',p:\[\['((?:[^'\\]|\\.)*)'",s):
+for a,t,b in re.findall(r"\{id:(\d+),t:'((?:[^'\\]|\\.)*)',tag:'[^']*',p:\[\['((?:[^'\\]|\\.)*)'",THS):
     op[int(a)]=b;mm=re.match(r'【([^】]*)】',t);ser[int(a)]=mm.group(1) if mm else None
 def same(a,b):
     return op.get(a)==op.get(b) or (ser.get(a) is not None and ser.get(a)==ser.get(b))

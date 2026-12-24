@@ -114,3 +114,9 @@ pushすると、数分で https://bon-creations.github.io/bon-bbs/ に反映さ�
 - 自分で作った設定や、考えた文(例: 「島のお風呂は、たらいにお湯」)
 - 迷って決めたところ(あとで直せるように)
 - 次にやることの案(1つ)
+
+
+## データの置き場所(v338〜)
+- スレの全文は `src/th.js`(`var TH=[ ... ];`)に書く。画面の動きは `src/app.js`。
+- `node tools/build.js`(`sh bump.sh` が自動で実行)で、`bbs.js`(スレの題名・レス数・1レス目だけ)と `data/c*.js`(本文。必要なスレだけ読みこむ)ができる。`bbs.js` と `data/` は直接さわらない。
+- `tools/*.js`・`new_thread.py` なども `src/` を見る。

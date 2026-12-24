@@ -35,10 +35,14 @@ for tid,(title,tag,P) in T.items():
         last[n]=k;posts.append((n,t))
     out=",".join("['%s','%s']"%(q(n),q(t)) for n,t in posts)
     blks.append("{id:%d,t:'%s',tag:'%s',p:[%s]}"%(tid,q(title),tag,out));ids.append(tid);print(tid,len(posts),'レス')
-f=os.path.join(root,'bbs.js')
+f=os.path.join(root,'src','th.js')
 s=open(f,encoding='utf-8').read()
-A="\n];\nvar IDS=";assert s.count(A)==1
-s=s.replace(A,",\n"+",\n".join(blks)+A).replace("var BUMP=[","var BUMP=["+",".join(str(i) for i in reversed(ids))+",",1)
+A="\n];\n";assert s.endswith(A)
+s=s[:-len(A)]+",\n"+",\n".join(blks)+A
+open(f,'w',encoding='utf-8').write(s)
+f=os.path.join(root,'src','app.js')
+s=open(f,encoding='utf-8').read()
+s=s.replace("var BUMP=[","var BUMP=["+",".join(str(i) for i in reversed(ids))+",",1)
 open(f,'w',encoding='utf-8').write(s)
 
 import subprocess;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'spread.py')])

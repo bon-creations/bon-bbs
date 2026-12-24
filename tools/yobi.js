@@ -1,7 +1,6 @@
 // 呼称チェック: 書きこみ者ごとの「ほかのボンの呼び方」と実際のレスを比べる
 // 使い方: node tools/yobi.js [スレid]  (違反を一覧)
-const fs=require('fs');const src=fs.readFileSync(__dirname+'/../bbs.js','utf8');
-const i=src.indexOf('var TH=[');const j=src.indexOf('\n];',i);const TH=eval(src.slice(i+7,j+3));
+const {TH}=require('./lib');
 const S='さん',C='ちゃん',Y='',T='っち',M='さま',SE='先生';
 const D={赤いアタシ:Y,'にこにこ(ˊ▽ˋ )':C,副館長さん:Y,'ひょえ(○△○)':S,おひつのとなり:T,ねむ:Y,そでかくし:S,'かんづめコレクター@管理ボン':S,
 早起き駅員:S,しろ先生:S,番台のあねご:C,見まわり係:S,切手あつめ:C,'もこ@パン屋':C,町の記者さん:S,おまけ多め:Y,心配性さん:S,本のしおり:S,

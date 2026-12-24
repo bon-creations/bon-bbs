@@ -2,7 +2,7 @@
 # 1行にまとまった新しい形式のスレを、1レス1行にほどく(extend.py を使う前に)。
 # 使い方: python3 tools/explode.py 240 244 245
 import re,sys,os
-f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','bbs.js')
+f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src','th.js')
 ids=set(sys.argv[1:])
 out=[]
 for l in open(f,encoding='utf-8').read().split('\n'):
