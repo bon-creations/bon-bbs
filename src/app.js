@@ -211,7 +211,7 @@ function postHtml(t,i,p){
  var own=(ctx.ids[0]||idOf(t.p[0][0],0,t.id))===id;var idh='<span class="idv'+(c>1?' multi':'')+'" data-id="'+id+'">ID:'+id+(c>1?'('+ctx.ord[i]+'/'+c+')':'')+'</span>'+(own&&i>0?' <span class="ow">【主】</span>':'');
  var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';
  var bc=BCOL[p[0]]||(p[0]==='ななしボン'?'nn':'ot');var fc=BFACE[p[0]]?' <span class="fc">'+BFACE[p[0]]+'</span>':'';
- return '<div class="res bc-'+bc+'"'+(NCOL[p[0]]?' style="--nc:'+NCOL[p[0]]+'"':'')+' id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a>'+fc+' <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span>'+'<div class="bd">'+body+'</div>'+rp+otsuHtml(t.id,n)+'</div>'}
+ return '<div class="res bc-'+bc+'"'+(NCOL[p[0]]?' style="--nc:'+NCOL[p[0]]+'"':'')+' id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a>'+(p[0]===ADMIN_NAME?' <span class="trip">◆KanChoU.5g</span>':p[0]==='副館長さん'?' <span class="trip">◆NijiBon.Xw</span>':'')+fc+' <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span>'+'<div class="bd">'+body+'</div>'+rp+otsuHtml(t.id,n)+'</div>'}
 function navHtml(t,mode,bot){
  var n=t.p.length,h='<div'+(bot?' id="bottom"':'')+' class="nav"><a href="#">■ 板にもどる</a> <a href="#t'+t.id+'">全部</a>';
  for(var a=1,k=0;a<=n&&k<8;a+=100,k++){h+=' <a href="#t'+t.id+'/r'+a+'-'+Math.min(n,a+99)+'">'+a+'-'+Math.min(n,a+99)+'</a>'}

@@ -172,3 +172,36 @@ body.lh-s .res .bd{line-height:1.4}body.lh-l .res .bd{line-height:2.1}
 .setbody{padding:6px 10px 12px}.srow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px dotted #D8C7A3}
 .segb{font:inherit;font-size:.9em;padding:3px 9px;margin:1px;border:1px solid #B5586B;border-radius:12px;background:#FFF8EA;color:#7A2434;cursor:pointer}.segb.on{background:#B5586B;color:#fff}
 body.dark .segb{background:#2A241E;color:#F0A3B0}body.dark .segb.on{background:#B5586B;color:#fff}body.dark .srow{border-bottom-color:#4A3E30}
+
+/* ---- v344: むかし風を本物の2chに近づける ---- */
+.trip{display:none}
+body.honke{font-family:"Mona","IPAMonaPGothic","MS PGothic","ＭＳ Ｐゴシック","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;font-size:16px;line-height:1.25}
+body.honke .trip{display:inline;color:#117743;font-weight:bold;font-size:.95em}
+body.honke .res{padding:2px 6px 0;margin:0}
+body.honke .res .meta{font-size:1em;color:#000}
+body.honke .res .no{font-weight:normal;text-decoration:underline;color:#0000EE}
+body.honke .bd{padding-left:1em;margin:4px 0 14px;line-height:1.25;white-space:pre-wrap}
+body.honke a.nm{text-decoration:none;color:#117743}
+body.honke .anc{color:#0000EE;text-decoration:underline}
+body.honke .idv{color:#000}
+body.honke .res .del{color:#000}
+body.honke .rp,body.honke .rx,body.honke .otsu,body.honke .otsub{display:none}
+body.honke .tll .tn{font-weight:normal}body.honke .tll .tn:after{content:":"}
+body.honke .tll .tr{padding:0 8px;line-height:1.35;border:0}
+body.honke:not(.dark) .tll .tr>a:visited{color:#800080}
+body.honke .tll .tr>a{color:#0000EE;text-decoration:underline}
+body.honke .tc{color:#000}body.honke .newm{color:#f00;font-weight:bold}
+body.honke .ttl{font-size:1.25em;font-weight:bold;margin:10px 0 4px}
+body.honke .nav{font-size:.95em}
+
+/* ---- v344: ボン風を、ボン版まとめサイト風に(レスの見た目) ---- */
+body:not(.honke) .res{margin:0;padding:12px 8px 10px 14px;border:0;border-bottom:1px dashed #D8C7A3;border-radius:0;background:#FFFDF6;box-shadow:none;overflow:visible}
+body:not(.honke) .res::before{width:4px;top:10px;bottom:10px;border-radius:2px}
+body:not(.honke) .res .no{background:none;color:var(--nc);border-radius:0;padding:0;font-size:1em;font-weight:bold}
+body:not(.honke) .res .no:after{content:":"}
+body:not(.honke) .res .nm{font-weight:bold;text-decoration:none}
+body:not(.honke) .res .meta{font-size:.8em;color:#8A7A66}
+body:not(.honke) .bd{padding-left:0;margin-top:6px;font-size:1.08em;line-height:1.75;font-weight:600}
+body:not(.honke) .rp{padding-left:0}
+body:not(.honke) .ttl{border-left:8px solid #E8505B;border-bottom:3px double #E0B77A;padding:6px 8px;font-size:1.25em;line-height:1.45;margin:10px 0 14px;background:#FFF6E4}
+body:not(.honke) .tc{background:#E8505B;color:#fff;border-radius:4px;padding:0 6px;font-size:.8em;margin-left:4px}
