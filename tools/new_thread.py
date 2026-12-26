@@ -30,7 +30,7 @@ for tid,(title,tag,P) in T.items():
     for k,(n,t) in enumerate(zip(names,texts),1):
         m=re.match(r'>(\S+) ',t)
         if m:
-            r=m.group(1);tgt=lab[r] if r in lab else last[r]
+            r=m.group(1);tgt=int(r[1:]) if re.fullmatch(r'>\d+',r) else (lab[r] if r in lab else last[r])
             t='>>%d '%tgt+t[m.end():]
         last[n]=k;posts.append((n,t))
     out=",".join("['%s','%s']"%(q(n),q(t)) for n,t in posts)
