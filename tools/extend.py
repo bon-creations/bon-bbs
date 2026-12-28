@@ -19,6 +19,7 @@
 # 1レス1行の古い形式のスレにだけ使える。1行にまとまった新しい形式のスレは、先にほどく:
 #   python3 tools/explode.py <id> ...
 import re,sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import days
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 data=sys.argv[1]
 exec(open(data,encoding='utf-8').read())
@@ -55,6 +56,7 @@ for tid,d in T.items():
         tail=posts[L-k:]
         for t in tail: t[1]=shift(t[1],p,m)
         posts=posts[:L-k]+newposts+tail
+        days.added(tid,L-k)
     for old,newt in d.get('after',[]):
         assert old in posts[-1][1],(tid,old)
         posts[-1][1]=posts[-1][1].replace(old,newt)

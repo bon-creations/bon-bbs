@@ -3,7 +3,7 @@
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');
 const th=fs.readFileSync(path.join(root,'src/th.js'),'utf8');
-const app=fs.readFileSync(path.join(root,'src/app.js'),'utf8');
+const app=fs.readFileSync(path.join(root,'src/dates.js'),'utf8')+fs.readFileSync(path.join(root,'src/app.js'),'utf8');
 const TH=eval(th.replace(/^var TH=/,'').replace(/;\s*$/,''));
 const LIM=90000;let k=0,cur={},size=0,out=[];
 function flush(){if(!Object.keys(cur).length)return;out.push(['c'+k,cur]);k++;cur={};size=0}

@@ -12,6 +12,7 @@
 # >名前 本文 … その名前のボンの、いちばん近い前のレスへの >>番号 に、自動で直る。
 # 本文の途中で改行したいときは、次の行に、そのまま続けて書く(「名前|」の形でない行は、前のレスの続き)。
 import re,sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import days
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 exec(open(sys.argv[1],encoding='utf-8').read())
 def q(x):return x.replace("\\","\\\\").replace("'","\\'")
@@ -40,6 +41,7 @@ s=open(f,encoding='utf-8').read()
 A="\n];\n";assert s.endswith(A)
 s=s[:-len(A)]+",\n"+",\n".join(blks)+A
 open(f,'w',encoding='utf-8').write(s)
+for i in ids: days.new(i)
 f=os.path.join(root,'src','app.js')
 s=open(f,encoding='utf-8').read()
 s=s.replace("var BUMP=[","var BUMP=["+",".join(str(i) for i in reversed(ids))+",",1)

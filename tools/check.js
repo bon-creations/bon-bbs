@@ -18,3 +18,8 @@ const b=m[1].split(',').map(Number),ids=TH.map(t=>t.id);
 // id172以下の古いスレは、もともと BUMP に入れていない
 const miss=ids.filter(i=>i>172&&!b.includes(i)),dup=b.filter((x,i)=>b.indexOf(x)!==i),none=b.filter(x=>!ids.includes(x));
 console.log('BUMP もれ',miss.length,'/ 二重',dup.length,'/ ないスレ',none.length,miss.length+dup.length+none.length?JSON.stringify({miss,dup,none}):'OK')}
+
+// 投稿日(src/dates.js): ぜんぶのスレにあるか、日が もどらないか
+{const src=require('fs').readFileSync(require('path').join(__dirname,'../src/dates.js'),'utf8');const DAYS=eval('('+src.replace(/^var DAYS=/,'').replace(/;\s*$/,'')+')');
+const ng=TH.filter(t=>{const a=DAYS[t.id];if(!a)return true;let d=a[0],i=0;return a.slice(1).some(([x,y])=>{const bad=x<=i||x>=t.p.length||y<d;i=x;d=y;return bad})}).map(t=>t.id);
+console.log('投稿日 NG',ng.length,ng.length?ng.join(','):'OK')}
