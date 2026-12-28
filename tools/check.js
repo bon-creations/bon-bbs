@@ -11,3 +11,10 @@ TH.forEach(t=>t.p.forEach((p,i)=>{
   if(names.test(p[1]))console.log('name',t.id,i+1,p[1].slice(0,40));
 }));
 console.log(TH.length,'threads',TH.reduce((s,t)=>s+t.p.length,0),'posts',bad,'bad(基準は4)');
+
+// 更新順(BUMP)の もれ・二重・ない番号
+{const m=require('fs').readFileSync(require('path').join(__dirname,'../src/app.js'),'utf8').match(/var BUMP=\[([^\]]*)\]/);
+const b=m[1].split(',').map(Number),ids=TH.map(t=>t.id);
+// id172以下の古いスレは、もともと BUMP に入れていない
+const miss=ids.filter(i=>i>172&&!b.includes(i)),dup=b.filter((x,i)=>b.indexOf(x)!==i),none=b.filter(x=>!ids.includes(x));
+console.log('BUMP もれ',miss.length,'/ 二重',dup.length,'/ ないスレ',none.length,miss.length+dup.length+none.length?JSON.stringify({miss,dup,none}):'OK')}

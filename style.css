@@ -245,3 +245,10 @@ button.unrdbtn.on{background:#ffe3e8;border-color:#c55}
 
 header h1 #lw{display:inline-block;position:relative;width:min(92%,560px);line-height:0}header h1 #lw>a{display:block}header h1 #lw>a>img{width:100%}header h1 #boardico{position:absolute;right:-2px;bottom:-8px;width:24%;max-width:110px;height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}header h1 #boardico[hidden]{display:none}body.honke header h1 #lw{width:min(70%,380px)}
 header h1 #lw.hasb{display:flex;align-items:center;justify-content:center;gap:4px;width:min(96%,560px)}header h1 #lw.hasb>a{flex:1 1 0;min-width:0}header h1 #lw.hasb #boardico{position:static;flex:0 0 27%;width:27%;max-width:105px;filter:none}body:not(.dark) header h1 #boardico{mix-blend-mode:multiply}
+
+/* 読み上げ専用・キーボードの 目じるし・色いがいの 選択じるし */
+.sronly{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #1A66C2!important;outline-offset:2px}
+body.dark a:focus-visible,body.dark button:focus-visible,body.dark input:focus-visible,body.dark summary:focus-visible{outline-color:#8CC4FF!important}
+.chip.on,.sortb .sb.on,.segb.on{text-decoration:underline;text-underline-offset:3px}
+.loaderr{padding:20px;text-align:center}.loaderr .retrybtn{min-height:44px;padding:0 18px}
