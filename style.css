@@ -252,3 +252,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 body.dark a:focus-visible,body.dark button:focus-visible,body.dark input:focus-visible,body.dark summary:focus-visible{outline-color:#8CC4FF!important}
 .chip.on,.sortb .sb.on,.segb.on{text-decoration:underline;text-underline-offset:3px}
 .loaderr{padding:20px;text-align:center}.loaderr .retrybtn{min-height:44px;padding:0 18px}
+
+/* 推しボンのテーマ色 */
+body[data-oshi="hyoe"]{--oshi:#2F62B8;--oshibg:#E4EDFB}
+body[data-oshi="oko"]{--oshi:#C0392B;--oshibg:#FBE5E2}
+body[data-oshi="niko"]{--oshi:#D9A400;--oshibg:#FFF5CC}
+body[data-oshi="mogu"]{--oshi:#3E8E4A;--oshibg:#E5F4E3}
+body[data-oshi="nemu"]{--oshi:#7A55B5;--oshibg:#EFE7FA}
+body[data-oshi="tere"]{--oshi:#D4628F;--oshibg:#FCE8F0}
+body[data-oshi="niji"]{--oshi:#8A86A8;--oshibg:#F4F3F8}
+body[data-oshi]:not([data-oshi="x"]){border-top:6px solid var(--oshi)}
+body[data-oshi]:not([data-oshi="x"]) .bh{border-left:6px solid var(--oshi)}
+body[data-oshi]:not([data-oshi="x"]):not(.dark),body[data-oshi]:not([data-oshi="x"]):not(.dark) header{background:var(--oshibg)}
+body[data-oshi]:not([data-oshi="x"]):not(.dark) .bh{background:#FFF8EA}
+body[data-oshi="niji"]{border-image:linear-gradient(90deg,#E5565B,#F2A53A,#F2D93A,#5BB95F,#4A90D9,#8A63C9) 1;border-width:6px 0 0;border-style:solid}

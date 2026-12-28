@@ -157,6 +157,7 @@ document.addEventListener('click',function(e){var lb=e.target.closest&&e.target.
  b=e.target.closest&&e.target.closest('.morebtn');if(b){e.preventDefault();window.NOLIM=true;route();return}
  b=e.target.closest&&e.target.closest('.segb');if(b){e.preventDefault();var K=b.getAttribute('data-k'),V=b.getAttribute('data-v');
   if(K==='Fs'){FS=V;lsSet('bbsFs',FS);applyFs()}else if(K==='Lh'){lsSet('bbsLh',V);applyLh()}else if(K==='N'){lsSet('bbsN',+V)}
+  else if(K==='Os'){lsSet('bbsOshi',V);applyOshi()}
   else if(K==='Dk'){try{if(V==='a')localStorage.removeItem('bbsDark');else localStorage.setItem('bbsDark',V)}catch(er){}if(window.bbsDark)window.bbsDark()}
   else if(K.indexOf('Fm_')===0){try{if(V==='x')localStorage.removeItem('bbs'+K);else localStorage.setItem('bbs'+K,V)}catch(er){}}
   setPage();return}
@@ -180,6 +181,7 @@ function resultsHtml0(cat,q){
  var _lim=+lsGet('bbsN',0)||0;var _all=ths.slice().sort(function(a,b){return SORT==='age'?(lastm(b)-lastm(a)||b.id-a.id):SORT==='cnt'?(b.p.length-a.p.length||b.id-a.id):(cat||CURQ?b.id-a.id:ORD[a.id]-ORD[b.id])});var _cut=(_lim&&!window.NOLIM&&_all.length>_lim)?_all.length-_lim:0;if(_cut)_all=_all.slice(0,_lim);_all.forEach(function(t,k){
   h+='<div class="tr"><a href="#t'+t.id+'">'+(t.tag.split(',').indexOf('お知らせ・新機能')>=0?'★ ':'')+(isNew(t)?'<span class="newm">NEW</span> ':'')+(isFav(t.id)?'⭐ ':'')+(isRead(t.id)?'<span class="rdm">✔</span> ':'')+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">'+esc(t.tag.split(',').join(' / '))+' ／ 立て主 '+esc(t.p[0][0])+' ／ 勢い '+ikioi(t)+' ／ 最終 '+last(t)+'</div></div>'});
  if(_cut)h+='<div class="tr"><button type="button" class="clrbtn morebtn">のこり '+_cut+'本も 見る</button> <a href="#set">⚙ 表示数を かえる</a></div>';return h+'</div></div>'}
+function applyOshi(){var v='x';v=lsGet('bbsOshi','x');document.body.setAttribute('data-oshi',v)}
 function setPage(){document.title='せってい - ぼんちゃんねる';var G=function(k,d){return lsGet(k,d)};
  function seg(key,cur,opts){return opts.map(function(o){return '<button type="button" class="segb'+(String(cur)===String(o[0])?' on" aria-pressed="true':'" aria-pressed="false')+'" data-k="'+key+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')}
  var dm=null;try{dm=localStorage.getItem('bbsDark')}catch(e){}var dv=dm==='1'?'1':dm==='0'?'0':'a';
@@ -188,6 +190,7 @@ function setPage(){document.title='せってい - ぼんちゃんねる';var G=f
  '<div class="srow"><span>文字の大きさ</span><span>'+seg('Fs',FS,[['s','小'],['m','ふつう'],['l','大']])+'</span></div>'+
  '<div class="srow"><span>レスの行間</span><span>'+seg('Lh',G('bbsLh','m'),[['s','せまい'],['m','ふつう'],['l','ひろい']])+'</span></div>'+
  '<div class="srow"><span>ダークモード</span><span>'+seg('Dk',dv,[['a','端末に合わせる'],['0','ライト'],['1','ダーク']])+'</span></div>'+
+ '<div class="srow"><span>推しボンのテーマ色</span><span>'+seg('Os',G('bbsOshi','x'),[['x','なし'],['hyoe','ひょえ'],['oko','おこ'],['niko','にこ'],['mogu','もぐ'],['nemu','ねむ'],['tere','てれ'],['niji','にじ']])+'</span></div>'+
  '<div class="srow"><span>スレ一覧の表示数</span><span>'+seg('N',G('bbsN',0),[['0','ぜんぶ'],['30','30本'],['50','50本'],['100','100本']])+'</span></div>'+
  '<p class="meta" style="margin:10px 0 2px"><b>トップページの たたみ方</b></p>'+fm('notice','お知らせ')+fm('resume','続きから読む')+fm('hot','話題')+fm('tools','べんりメニュー')+
  '</div></div>';root.innerHTML=h;window.scrollTo(0,0)}
@@ -248,6 +251,7 @@ function renderSide(){var sd=document.getElementById('side');if(!sd)return;var c
  sd.innerHTML=h;['b','m'].forEach(function(k){var c=false;try{c=localStorage.getItem('bbsSd'+k)==='1'}catch(e){}sd.querySelectorAll('[data-sec="'+k+'"]').forEach(function(e){e.classList.toggle('shut',c)})})}
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.sdh');if(!h)return;var k=h.getAttribute('data-sec'),c=!h.classList.contains('shut');document.querySelectorAll('#side [data-sec="'+k+'"]').forEach(function(x){x.classList.toggle('shut',c)});try{localStorage.setItem('bbsSd'+k,c?'1':'0')}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.stylebtn');if(!b)return;e.preventDefault();STYLEH=!STYLEH;try{localStorage.setItem('bbsStyle',STYLEH?'honke':'bon')}catch(x){}applyStyle();route()});
+applyOshi();
 
 /* ===== このスレの中をさがす・読んだ記録・おつボン ===== */
 var _RD=null,_OT=null;
