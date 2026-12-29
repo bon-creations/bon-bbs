@@ -1423,6 +1423,13 @@ applyStyle();applyFs();applyLh();window.addEventListener('hashchange',function()
 
 /* ===== ボン風だけ: 画面の「読む」を「食べる」に(本文・スレ名・名前は そのまま) ===== */
 (function(){
+function arc(){var h=root.querySelector('h2.ttl[data-arc]');if(!h)return;var half=h.clientWidth/2;if(!half)return;[].forEach.call(h.querySelectorAll('.cx-ch'),function(c){var u=(c.offsetLeft+c.offsetWidth/2-half)/half;c.style.transform='translateY('+(11*(1-u*u)).toFixed(1)+'px) rotate('+(-Math.atan(22*u/half)).toFixed(3)+'rad)'})}
+window.addEventListener('resize',arc);
+function canTitle(){var h=root.querySelector('h2.ttl:not([data-arc])');if(!h||document.body.classList.contains('honke')||!h.parentNode.querySelector('.tsrch')||!h.firstChild||h.firstChild.nodeType!==3)return;
+ var full=h.firstChild.nodeValue.trim(),txt=full.replace(/【[^】]*】\s*/g,'')||full,f=document.createDocumentFragment();
+ Array.from(txt).forEach(function(c){var e=document.createElement('span');e.className='cx-ch';e.setAttribute('aria-hidden','true');e.textContent=c;f.appendChild(e)});
+ h.setAttribute('data-arc','1');h.setAttribute('aria-label',full);h.replaceChild(f,h.firstChild);arc();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(arc);setTimeout(arc,600)}
+new MutationObserver(canTitle).observe(root,{childList:true,subtree:true});canTitle();
 var SKIP='.cx-keep,.bd,.nm,.ttl,.notice,script,style,textarea';
 var R=[[/おつボンしたレス/g,'備蓄棚'],[/スレ(ッド)?一覧/g,'缶詰棚'],[/新着/g,'入荷'],[/書き?[こ込]む/g,'缶に詰める'],[/レス数/g,'缶数'],[/(\d\s*)レス/g,'$1缶'],[/お気に入り/g,'とっておき'],[/あとで読む中/g,'おやつにとっておき中'],[/あとで読む/g,'おやつにとっておく'],[/読んだ記録/g,'ごちそうさま帳'],[/検索(?!に)/g,'棚をさがす'],[/おつボン(?=したレス|！|$)/g,'備蓄'],[/つまみ読み/g,'つまみ食い'],[/未読/g,'まだ食べてない'],[/読め(?=[るたなまず])/g,'食べられ'],[/読んで/g,'食べて'],[/読んだ/g,'食べた'],[/読む/g,'食べる'],[/読もう/g,'食べよう'],[/読ま/g,'食べ'],[/読み(?!こ|込|上)/g,'食べ']];
 function conv(s){return s.split('付箋を読んだボン').map(function(x){R.forEach(function(r){x=x.replace(r[0],r[1])});return x}).join('付箋を読んだボン')}

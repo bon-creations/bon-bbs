@@ -376,3 +376,4 @@ body:not(.honke) .cx-stack div:nth-child(even) i{background-image:url(img/can_mi
 body:not(.honke) .cx-count{display:block;margin-top:4px;font-family:"DotGothic16",monospace}
 body:not(.honke) .cx-empty::before{content:"からっぽの棚";display:block;margin:0 auto 10px;width:80%;padding:44px 0 4px;border-bottom:10px solid #B9844C;box-shadow:0 5px 0 #8A5A2E;font-size:12px;opacity:.75}
 body.dark:not(.honke){background-color:#14100C;background-image:radial-gradient(ellipse at 50% 0,rgba(255,200,110,.16),transparent 55%),repeating-linear-gradient(180deg,transparent 0 150px,#4A3420 150px 158px,#2A1D10 158px 162px);background-attachment:fixed}
+body:not(.honke) .ttl .cx-ch{display:inline-block;white-space:pre}
