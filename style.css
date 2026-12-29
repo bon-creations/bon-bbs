@@ -287,3 +287,14 @@ body.honke .box:not(.hotbox)>.tll .tr>a::before{counter-increment:sure;content:c
 .ad.adslim img{width:88px;height:48px;object-fit:cover;flex:none}
 .ad.adslim .adc{flex:1;font-size:.8em;line-height:1.4;padding:4px 8px}
 .ad.adslim .adl{top:2px;left:2px;font-size:.6em}
+
+/* ---- ボン風を缶詰ラベルに ---- */
+body:not(.honke) .ttl:has(~.tsrch){margin:6px 0 10px;padding:16px 12px 10px;text-align:center;background:#722F37;color:#FFF6E3;border-left:0;border-top:5px double #F2C14E;border-bottom:5px double #F2C14E;border-radius:4px;line-height:1.5;position:relative}
+body:not(.honke) .ttl:has(~.tsrch)::before{content:"ぼんちゃんねる缶";display:block;font-size:.65em;font-weight:normal;letter-spacing:.15em;margin-bottom:2px}
+body:not(.honke) .ttl:has(~.tsrch) .meta{display:block;color:#F6DFC0;font-size:.7em;font-weight:normal}
+body:not(.honke) .ttl:has(~.tsrch) .rdm{font-size:.7em}
+body:not(.honke) .res{border-left:1px solid #B9B9B9;border-right:1px solid #B9B9B9;border-bottom:2px dashed #D9B98A;background:#FFF6E3}
+body:not(.honke) .res .no{display:inline-block;min-width:22px;line-height:22px;padding:0 3px;border-radius:999px;background:#F2C14E;color:#3A2A1E;text-align:center}
+body:not(.honke) .res .no:after{content:""}
+body.dark:not(.honke) .res{background:#2A241E;border-color:#4A3E30}
+body.dark:not(.honke) .res .no{background:#C99A3A;color:#1E1A16}
