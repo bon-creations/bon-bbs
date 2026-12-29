@@ -1418,15 +1418,16 @@ applyStyle();applyFs();applyLh();window.addEventListener('hashchange',function()
 /* ===== ボン風だけ: 画面の「読む」を「食べる」に(本文・スレ名・名前は そのまま) ===== */
 (function(){
 var SKIP='.bd,.nm,.ttl,.notice,script,style,textarea';
-var R=[[/おつボン(?=したレス|！|$)/g,'備蓄'],[/つまみ読み/g,'つまみ食い'],[/未読/g,'まだ食べてない'],[/読め(?=[るたなまず])/g,'食べられ'],[/読んで/g,'食べて'],[/読んだ/g,'食べた'],[/読む/g,'食べる'],[/読もう/g,'食べよう'],[/読ま/g,'食べ'],[/読み(?!こ|込|上)/g,'食べ']];
-function conv(s){R.forEach(function(r){s=s.replace(r[0],r[1])});return s}
+var R=[[/スレ(ッド)?一覧/g,'缶詰棚'],[/新着/g,'入荷'],[/書き?[こ込]む/g,'缶に詰める'],[/レス数/g,'缶数'],[/(\d\s*)レス/g,'$1缶'],[/お気に入り/g,'とっておき'],[/あとで読む中/g,'おやつにとっておき中'],[/あとで読む/g,'おやつにとっておく'],[/読んだ記録/g,'ごちそうさま帳'],[/検索(?!に)/g,'棚をさがす'],[/おつボン(?=したレス|！|$)/g,'備蓄'],[/つまみ読み/g,'つまみ食い'],[/未読/g,'まだ食べてない'],[/読め(?=[るたなまず])/g,'食べられ'],[/読んで/g,'食べて'],[/読んだ/g,'食べた'],[/読む/g,'食べる'],[/読もう/g,'食べよう'],[/読ま/g,'食べ'],[/読み(?!こ|込|上)/g,'食べ']];
+function conv(s){return s.split('付箋を読んだボン').map(function(x){R.forEach(function(r){x=x.replace(r[0],r[1])});return x}).join('付箋を読んだボン')}
 function node(n){
  var p=n.parentNode;if(!p||!p.closest||p.closest(SKIP))return;
- var a=p.closest('a[href^="#t"]');if(a&&p===a)return;
+ var a=p.closest('a[href^="#t"]');if(a&&p===a&&/^#t\d/.test(a.getAttribute('href')))return;
  var v=n.nodeValue;
  if(document.body.classList.contains('honke')){if(n._o!==undefined&&v===n._n){n.nodeValue=n._o;n._o=undefined}return}
- if(v.indexOf('読')<0&&v.indexOf('おつボン')<0)return;var c=conv(v);if(c!==v){n._o=v;n._n=c;n.nodeValue=c}}
-function walk(e){if(e.nodeType===3){node(e);return}if(e.nodeType!==1)return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(node)}
+ var c=conv(v);if(c!==v){n._o=v;n._n=c;n.nodeValue=c}}
+function hold(e){var v=e.getAttribute('placeholder');if(document.body.classList.contains('honke')){if(e._o!==undefined){e.setAttribute('placeholder',e._o);e._o=undefined}return}var c=conv(v);if(c!==v){e._o=v;e.setAttribute('placeholder',c)}}
+function walk(e){if(e.nodeType===3){node(e);return}if(e.nodeType!==1)return;if(e.hasAttribute('placeholder'))hold(e);[].forEach.call(e.querySelectorAll('[placeholder]'),hold);var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(node)}
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')node(m.target);else [].forEach.call(m.addedNodes,walk)})}).observe(document.body,{childList:true,characterData:true,subtree:true});
 var was=document.body.classList.contains('honke');
 new MutationObserver(function(){var h=document.body.classList.contains('honke');if(h!==was){was=h;walk(document.body)}}).observe(document.body,{attributes:true,attributeFilter:['class']});
