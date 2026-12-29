@@ -408,3 +408,10 @@ body.dark .cx-menu summary{background:#2A241E;color:#F0A3B0;border-color:#B5586B
 .cx-menu details{flex-basis:100%}.cx-menu details[open]{display:block}.cx-menu details>a{display:inline-block;margin:8px 6px 0 0}
 .cx-menu>a,.cx-menu details>summary{align-self:flex-start}
 .cx-menu details>a{display:table;margin:8px 0 0 22px}
+
+/* 推しボンのテーマ色でも缶詰壁紙を出す */
+body:not(.honke)[data-oshi]:not([data-oshi="x"]):not(.dark){background:var(--oshibg) url(img/bg-kan-t.webp) repeat;background-size:420px 420px}
+body:not(.honke)[data-oshi]:not([data-oshi="x"]):not(.dark) header{background:transparent}
+/* せってい ボタンを上に */
+.topset{margin:0 0 8px;text-align:right}.topset a{display:inline-block;padding:6px 14px;border:1px solid #7A2434;border-radius:999px;background:#FFF8EA;color:#7A2434;font-size:.9em;text-decoration:none}
+body.dark .topset a{background:#2A241E;color:#F0A3B0;border-color:#B5586B}
