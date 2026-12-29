@@ -266,3 +266,4 @@ body[data-oshi]:not([data-oshi="x"]) .bh{border-left:6px solid var(--oshi)}
 body[data-oshi]:not([data-oshi="x"]):not(.dark),body[data-oshi]:not([data-oshi="x"]):not(.dark) header{background:var(--oshibg)}
 body[data-oshi]:not([data-oshi="x"]):not(.dark) .bh{background:#FFF8EA}
 body[data-oshi="niji"]{border-image:linear-gradient(90deg,#E5565B,#F2A53A,#F2D93A,#5BB95F,#4A90D9,#8A63C9) 1;border-width:6px 0 0;border-style:solid}
+.stbook{padding:10px 12px;border-bottom:1px dotted #D8C7A3}.sth{font-weight:bold;margin-bottom:6px}.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}.st{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px dashed #C9B48A;border-radius:50%;font-size:.75em;color:#8A775A}.st.on{border-style:solid;border-color:#7A2434;background:#FFF1F0;font-size:1.3em}body.dark .st.on{background:#33201F}
