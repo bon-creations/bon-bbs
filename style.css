@@ -377,3 +377,16 @@ body:not(.honke) .cx-count{display:block;margin-top:4px;font-family:"DotGothic16
 body:not(.honke) .cx-empty::before{content:"からっぽの棚";display:block;margin:0 auto 10px;width:80%;padding:44px 0 4px;border-bottom:10px solid #B9844C;box-shadow:0 5px 0 #8A5A2E;font-size:12px;opacity:.75}
 body.dark:not(.honke){background-color:#14100C;background-image:radial-gradient(ellipse at 50% 0,rgba(255,200,110,.16),transparent 55%),repeating-linear-gradient(180deg,transparent 0 150px,#4A3420 150px 158px,#2A1D10 158px 162px);background-attachment:fixed}
 body:not(.honke) .ttl .cx-ch{display:inline-block;white-space:pre}
+
+/* ---- 缶詰要素その3(ボン風だけ): ふたボタン・缶切りの線・棚の札・ゴトン ---- */
+.cx-drop{display:none}
+body:not(.honke) #bbs-root button,body:not(.honke) #side button,body:not(.honke) .chip,body:not(.honke) .otsu,body:not(.honke) .sortb a,body:not(.honke) #darkbtn{border:2px solid #8d959d;border-radius:999px;background:radial-gradient(ellipse at 50% 35%,#FFFFFF 0 45%,#E3E8EC 62%,#C3CAD1 100%);color:#722F37;box-shadow:inset 0 0 0 2px #EEF1F4,inset 0 0 0 3px #AEB6BE,0 2px 0 #7d858d}
+body:not(.honke) .sortb a.on,body:not(.honke) .chip.on,body:not(.honke) .otsu.on{background:radial-gradient(ellipse at 50% 35%,#FFF6C8 0 45%,#F5D66B 70%,#D9AE2F 100%);color:#5a2a10}
+body.dark:not(.honke) #bbs-root button,body.dark:not(.honke) #side button,body.dark:not(.honke) .chip,body.dark:not(.honke) .otsu,body.dark:not(.honke) .sortb a,body.dark:not(.honke) #darkbtn{background:radial-gradient(ellipse at 50% 35%,#5b6168,#353a40);color:#F4E7D2;box-shadow:inset 0 0 0 2px #454b52,0 2px 0 #000}
+body:not(.honke) .box .bh{position:relative;border-bottom:0;margin-bottom:9px}
+body:not(.honke) .box .bh::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:linear-gradient(45deg,transparent 33.3%,#9aa2aa 33.3% 50%,transparent 50%) 0 0/12px 8px,linear-gradient(-45deg,transparent 33.3%,#9aa2aa 33.3% 50%,transparent 50%) 0 0/12px 8px}
+body:not(.honke) a[href^="#c/"]{display:inline-block;position:relative;margin:6px 3px 2px;padding:3px 10px 3px 16px;background:#F3E1B5;color:#5a3a14;border:1px solid #8A5A2E;border-radius:3px 6px 6px 3px;box-shadow:0 2px 0 #8A5A2E;text-decoration:none}
+body:not(.honke) a[href^="#c/"]::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;border:1px solid #8A5A2E}
+body:not(.honke) .cx-drop{display:block;position:fixed;left:50%;bottom:14px;margin-left:-32px;width:64px;height:60px;z-index:9996;pointer-events:none;background:url(img/can_sekihan.webp) center/100% 100% no-repeat;animation:cxdrop 1.1s ease-in forwards}
+.cx-goton{position:absolute;left:70px;top:18px;white-space:nowrap;font-weight:700;color:#722F37;text-shadow:0 0 4px #fff,0 0 4px #fff}
+@keyframes cxdrop{0%{transform:translateY(-90vh)}45%{transform:translateY(0)}55%{transform:translateY(-22px) rotate(-8deg)}65%,85%{transform:translateY(0);opacity:1}100%{opacity:0}}
