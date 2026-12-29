@@ -1087,7 +1087,7 @@ otsu:{img:'img/ads/otsumami.jpg',nm:'おつまみ屋さん',cp:'ジャーキー�
 kow:{img:'img/ads/kowbon.jpg',nm:'つみつみ九梵城',cp:'つみつみゲーム、できました。どこまで高く積める？',to:'https://bon-creations.github.io/kowbon/'},
 iro:{img:'img/ads/irodori.jpg',nm:'いろどり幼稚園',cp:'園長みきボン「おれが門で待ってるよ。フリーにあそびにおいで！」',to:'https://bon-creations.github.io/bonpedia/bp_g20-sensei.html'}};
 var ADS=[AD.kan,AD.hoka,AD.kan,AD.moko,AD.onigiri,AD.kan,AD.niji,AD.bp,AD.kan,AD.mus,AD.iro,AD.ehon,AD.sakaba,AD.otsu,AD.iseki,AD.makiwari,AD.kow];
-var LASTAD=null;function adHtml(k){var a,n=0;do{a=ADS[Math.floor(Math.random()*ADS.length)];n++}while(a===LASTAD&&n<20);LASTAD=a;return '<a class="ad" href="'+a.to+'"'+(/^http/.test(a.to)?' target="_blank" rel="noopener"':'')+'><span class="adl">広告</span><img src="'+a.img+'" alt="'+a.nm+'" loading="lazy"><span class="adc">'+esc(a.nm)+'　'+esc(a.cp)+'</span></a>'}
+var LASTAD=null;function adHtml(k,slim){var a,n=0;do{a=ADS[Math.floor(Math.random()*ADS.length)];n++}while(a===LASTAD&&n<20);LASTAD=a;return '<a class="ad'+(slim?' adslim':'')+'" href="'+a.to+'"'+(/^http/.test(a.to)?' target="_blank" rel="noopener"':'')+'><span class="adl">広告</span><img src="'+a.img+'" alt="'+a.nm+'" loading="lazy"><span class="adc">'+esc(a.nm)+'　'+esc(a.cp)+'</span></a>'}
 var PART={55:43,56:52,57:45};var NEXTP={};for(var pk in PART)NEXTP[PART[pk]]=+pk;
 function partNav(t){var h='';if(PART[t.id])h+='<a href="#t'+PART[t.id]+'">◀ 前スレ</a> ';if(NEXTP[t.id])h+='<a href="#t'+NEXTP[t.id]+'">次スレ ▶</a>';return h}
 function watcher(t,i){var o=[-1,1,-2,2];for(var k=0;k<o.length;k++){var q=t.p[i+o[k]];if(q&&q[0]!=='ひょえ(○△○)'&&q[0]!=='ななしボン'&&q[1]!=='#del')return q[0]}return ''}
@@ -1208,8 +1208,8 @@ function show0(id,mode){
  document.title=t.t+' - ぼんちゃんねる';
  mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode==='l50')from=Math.max(0,t.p.length-50);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);var to=t.p.length;if(mode&&mode.charAt(0)==='r'){var rg=mode.slice(1).split('-');from=Math.max(0,(+rg[0]||1)-1);if(rg[1])to=Math.min(t.p.length,+rg[1])}
  CURT=t.id;var _rp=posAll()[t.id],_bn='';if(!mode&&_rp&&_rp[0]>=2&&_rp[0]<t.p.length)_bn='<div class="resume">📖 前は &gt;&gt;'+_rp[0]+' まで読んだよ。 <a href="#t'+t.id+'/p'+_rp[0]+'">つづきから読む</a></div>';
- var h=_bn+navHtml(t,mode)+'<h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag.split(',').join(' / '))+'</span>'+(isRead(t.id)?' <span class="rdm">✔ 読んだ</span>':'')+'</h2>'+tsrchHtml()+adHtml(t.id);
- for(var i=from;i<to;i++)h+=postHtml(t,i,t.p[i]);h+=adHtml(t.id+1);h+=relHtml(t);
+ var h=_bn+navHtml(t,mode)+'<h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag.split(',').join(' / '))+'</span>'+(isRead(t.id)?' <span class="rdm">✔ 読んだ</span>':'')+'</h2>'+tsrchHtml()+adHtml(t.id,1);
+ for(var i=from;i<to;i++)h+=postHtml(t,i,t.p[i]);h+=adHtml(t.id+1,1);h+=relHtml(t);
  h+=(t.p.length>=900?'<p class="meta" style="margin:8px 0">このスレッドは900レスを超えました。1000で書きこめなくなるので、次スレの用意をおねがいします。</p>':'')+navHtml(t,mode,1)+'<p class="meta" style="margin:10px 0">※このスレッドは、みる専用です。書きこみはできません。</p>';
  root.innerHTML=h;window.scrollTo(0,0);if(jump){var el=document.getElementById('r'+jump);if(el){el.classList.add('flash');el.scrollIntoView({block:'center'})}}setTimeout(trackPos,300)}
 
