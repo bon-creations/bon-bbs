@@ -1415,6 +1415,24 @@ document.addEventListener('click',function(e){var rn=e.target.closest&&e.target.
  [].forEach.call(document.querySelectorAll('#bbs-root .idv'),function(s){s.setAttribute('data-on','')});if(on)v.setAttribute('data-on','1')});
 applyStyle();applyFs();applyLh();window.addEventListener('hashchange',function(){renderSide()});window.addEventListener('hashchange',route);route();renderSide();
 
+/* ===== ボン風だけ: 画面の「読む」を「食べる」に(本文・スレ名・名前は そのまま) ===== */
+(function(){
+var SKIP='.bd,.nm,.ttl,.notice,script,style,textarea';
+var R=[[/おつボン(?=したレス|！|$)/g,'備蓄'],[/つまみ読み/g,'つまみ食い'],[/未読/g,'まだ食べてない'],[/読め(?=[るたなまず])/g,'食べられ'],[/読んで/g,'食べて'],[/読んだ/g,'食べた'],[/読む/g,'食べる'],[/読もう/g,'食べよう'],[/読ま/g,'食べ'],[/読み(?!こ|込|上)/g,'食べ']];
+function conv(s){R.forEach(function(r){s=s.replace(r[0],r[1])});return s}
+function node(n){
+ var p=n.parentNode;if(!p||!p.closest||p.closest(SKIP))return;
+ var a=p.closest('a[href^="#t"]');if(a&&p===a)return;
+ var v=n.nodeValue;
+ if(document.body.classList.contains('honke')){if(n._o!==undefined&&v===n._n){n.nodeValue=n._o;n._o=undefined}return}
+ if(v.indexOf('読')<0&&v.indexOf('おつボン')<0)return;var c=conv(v);if(c!==v){n._o=v;n._n=c;n.nodeValue=c}}
+function walk(e){if(e.nodeType===3){node(e);return}if(e.nodeType!==1)return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(node)}
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')node(m.target);else [].forEach.call(m.addedNodes,walk)})}).observe(document.body,{childList:true,characterData:true,subtree:true});
+var was=document.body.classList.contains('honke');
+new MutationObserver(function(){var h=document.body.classList.contains('honke');if(h!==was){was=h;walk(document.body)}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+walk(document.body);
+})();
+
 /* ===== 缶詰の見た目: 棚・値札・大容量・開けたて・ふた・空き缶・たたく音・缶の底 ===== */
 (function(){
 var root=document.getElementById('bbs-root');if(!root)return;
