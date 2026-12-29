@@ -350,3 +350,16 @@ body:not(.honke) .cx-aki{display:block;position:absolute;right:10px;bottom:2px;z
 body:not(.honke) .cx-kan{display:block;position:absolute;z-index:9999;pointer-events:none;font-size:22px;font-weight:700;color:#722F37;text-shadow:0 0 4px #fff,0 0 4px #fff;animation:cxkan .9s ease-out forwards}
 @keyframes cxkan{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.2) rotate(-8deg)}100%{opacity:0;transform:translateY(-30px)}}
 body:not(.honke) .cx-bottom{display:block;margin:4px auto 16px;width:78%;padding:14px 0;text-align:center;font-family:"DotGothic16",monospace;color:#6b737b;border-radius:50%;border:3px solid #8d959d;background:repeating-radial-gradient(ellipse,#e9edf0 0 6px,#c3cad1 6px 9px)}
+
+/* ---- 備蓄棚と 読み込み中のころころ(ボン風だけ) ---- */
+body:not(.honke) .hit[data-can]{position:relative;min-height:72px;padding:10px 8px 12px 70px;border-bottom:8px solid #B9844C;box-shadow:0 3px 0 #8A5A2E,0 7px 8px -4px rgba(60,35,10,.35);margin-bottom:10px}
+body:not(.honke) .hit[data-can]::before{content:"";position:absolute;left:6px;bottom:0;width:56px;height:60px;background:url(img/can_saba.webp) center bottom/100% 100% no-repeat}
+body:not(.honke) .hit[data-can="sekihan"]::before{background-image:url(img/can_sekihan.webp)}
+body:not(.honke) .hit[data-can="mikan"]::before{background-image:url(img/can_mikan.webp)}
+body:not(.honke) .hit[data-can="niku"]::before{background-image:url(img/can_niku.webp)}
+body:not(.honke) .hit[data-can="gunyo"]::before{background-image:url(img/can_gunyo.webp)}
+body:not(.honke) .hit[data-can="gyudon"]::before{background-image:url(img/can_gyudon.webp)}
+body:not(.honke) .hit[data-can="kin"]::before{background-image:url(img/can_kin.webp)}
+body:not(.honke) .cx-load::before{content:"🥫";display:block;width:1.2em;margin:0 auto 8px;font-size:40px;line-height:1.2;animation:cxroll 1.4s ease-in-out infinite alternate}
+@keyframes cxroll{from{transform:translateX(-90px) rotate(-360deg)}to{transform:translateX(90px) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){body:not(.honke) .cx-load::before{animation:none}}

@@ -40,7 +40,7 @@ function errHtml(){return '<div class="loaderr"><p class="meta">読みこめな�
 function gate(fn,ks){var h=location.hash,left=0,bad=false,shown=false;
  ks.forEach(function(k){if(!LOADED[k])left++});
  if(!left){fn();return}
- root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ</a></div><p class="meta" style="padding:20px;text-align:center">スレを読みこんでるよ…ぷるぷる</p>';say('スレを読みこんでいます');
+ root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ</a></div><p class="meta cx-load" style="padding:20px;text-align:center">スレを読みこんでるよ…ぷるぷる</p>';say('スレを読みこんでいます');
  ks.filter(function(k){return !LOADED[k]}).forEach(function(k){loadChunk(k,function(ok){if(!ok)bad=true;if(--left>0)return;if(location.hash!==h)return;
   if(bad){root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ</a></div>'+errHtml();say('読みこめませんでした')}else{say('読みこみました');fn()}})})}
 function allK(){var a=[];for(var i=0;i<NCH;i++)a.push(i);return a}
@@ -161,7 +161,7 @@ document.addEventListener('click',function(e){var lb=e.target.closest&&e.target.
  b=e.target.closest&&e.target.closest('.segb');if(b){e.preventDefault();var K=b.getAttribute('data-k'),V=b.getAttribute('data-v');
   if(K==='Fs'){FS=V;lsSet('bbsFs',FS);applyFs()}else if(K==='Lh'){lsSet('bbsLh',V);applyLh()}else if(K==='N'){lsSet('bbsN',+V)}
   else if(K==='Os'){lsSet('bbsOshi',V);applyOshi()}
-  else if(K==='Dk'){try{if(V==='a')localStorage.removeItem('bbsDark');else localStorage.setItem('bbsDark',V)}catch(er){}if(window.bbsDark)window.bbsDark()}
+  else if(K==='Dk'){try{localStorage.setItem('bbsDark',V)}catch(er){}if(window.bbsDark)window.bbsDark()}
   else if(K.indexOf('Fm_')===0){try{if(V==='x')localStorage.removeItem('bbs'+K);else localStorage.setItem('bbs'+K,V)}catch(er){}}
   setPage();return}
  b=e.target.closest&&e.target.closest('.unrdbtn');if(b){e.preventDefault();var _u=lsGet('bbsUnrd',0)==1?0:1;lsSet('bbsUnrd',_u);b.className='chip unrdbtn'+(_u?' on':'');b.textContent=_u?'📕 未読だけ表示中（おして もどす）':'📗 未読のスレだけ 見る';var _i=document.getElementById('q'),_r=document.getElementById('results');if(_r)_r.innerHTML=resultsHtml(CURC,_i?_i.value:'');return}
@@ -187,7 +187,7 @@ function resultsHtml0(cat,q){
 function applyOshi(){var v='x';v=lsGet('bbsOshi','x');document.body.setAttribute('data-oshi',v)}
 function setPage(){document.title='せってい - かんづめちゃんねる';var G=function(k,d){return lsGet(k,d)};
  function seg(key,cur,opts){return opts.map(function(o){return '<button type="button" class="segb'+(String(cur)===String(o[0])?' on" aria-pressed="true':'" aria-pressed="false')+'" data-k="'+key+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')}
- var dm=null;try{dm=localStorage.getItem('bbsDark')}catch(e){}var dv=dm==='1'?'1':dm==='0'?'0':'a';
+ var dm=null;try{dm=localStorage.getItem('bbsDark')}catch(e){}var dv=dm==='1'?'1':dm==='a'?'a':'0';
  function fm(k,t){var v='';try{v=localStorage.getItem('bbsFm_'+k)||''}catch(e){}return '<div class="srow"><span>'+t+'</span><span>'+seg('Fm_'+k,v||'x',[['x','前回のまま'],['o','いつも開く'],['c','いつも閉じる']])+'</span></div>'}
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">⚙ せってい <span class="meta">（この端末だけに ほぞんされるよ）</span></div><div class="setbody">'+
  '<div class="srow"><span>文字の大きさ</span><span>'+seg('Fs',FS,[['s','小'],['m','ふつう'],['l','大']])+'</span></div>'+
@@ -254,7 +254,7 @@ function navHtml(t,mode,bot){
  if(n>800)h+=' …';
  h+=' <a href="#t'+t.id+'/l50">最新50</a> <a href="#t'+t.id+'/l10">最新10</a> '+(bot?'<a href="#top">▲上へ</a>':'<a href="#bottom">▼下へ</a>')+' <a href="#" class="rnd">🎲 ランダム</a> <a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'むかし風にする')+'</a> <a href="#" class="favbtn'+(isFav(t.id)?' on':'')+'" data-t="'+t.id+'">'+(isFav(t.id)?'★ お気に入り中':'☆ お気に入り')+'</a> <a href="#" class="laterbtn'+(isLater(t.id)?' on':'')+'" data-t="'+t.id+'">'+(isLater(t.id)?'✔ あとで読む中':'🕑 あとで読む')+'</a> <a href="#" class="readbtn'+(isRead(t.id)?' on':'')+'" data-t="'+t.id+'">'+(isRead(t.id)?'✔ 読んだ':'☐ 読んだことにする')+'</a> <a href="#" class="sharebtn" data-t="'+t.id+'">📤 シェア</a> '+partNav(t)+'</div>';
  return h}
-var STYLEH=true;try{STYLEH=localStorage.getItem('bbsStyle')!=='bon'}catch(e){}
+var STYLEH=false;try{STYLEH=localStorage.getItem('bbsStyle')==='honke'}catch(e){}
 function applyStyle(){document.body.classList.toggle('honke',STYLEH)}
 function renderSide(){var sd=document.getElementById('side');if(!sd)return;var cnt={},order=[];TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
  var cur=(location.hash.match(/^#c\/(.+)$/)||[])[1];cur=cur?decodeURIComponent(cur):'';
@@ -292,7 +292,7 @@ function toggleOtsu(k){var a=lsGet('bbsOtsu',[]),i=a.indexOf(k);if(i>=0)a.splice
 function otsuHtml(tid,n){var k=tid+':'+n,on=!!otsuAll()[k];return '<div class="rx"><a href="#" class="otsu'+(on?' on':'')+'" data-k="'+k+'">'+(on?'💛 おつボン！':'🤍 おつボン')+'</a></div>'}
 function otsuPage0(){CURT=0;document.title='おつボンしたレス - かんづめちゃんねる';var a=lsGet('bbsOtsu',[]),n=0,out='';
  a.forEach(function(k){var m=k.split(':'),t=TH.filter(function(x){return x.id==m[0]})[0],i=+m[1]-1;if(!t||!t.p[i]||t.p[i][1]==='#del')return;n++;var p=t.p[i],s2=p[1].length>80?p[1].slice(0,80)+'…':p[1];
-  out+='<div class="hit"><a href="#t'+t.id+'/p'+(i+1)+'"><b>'+esc(t.t)+'</b></a> <span class="meta">&gt;&gt;'+(i+1)+' ／ <span class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'">'+esc(p[0])+'</span></span> <a href="#" class="otsu on otsux" data-k="'+k+'">💛 はずす</a><div class="hl">'+esc(s2)+'</div></div>'});
+  out+='<div class="hit" data-can="'+canOf(p[0])+'"><a href="#t'+t.id+'/p'+(i+1)+'"><b>'+esc(t.t)+'</b></a> <span class="meta">&gt;&gt;'+(i+1)+' ／ <span class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'">'+esc(p[0])+'</span></span> <a href="#" class="otsu on otsux" data-k="'+k+'">💛 はずす</a><div class="hl">'+esc(s2)+'</div></div>'});
  root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">💛 おつボンしたレス <span class="meta">('+n+')</span></div>'+(out||'<p class="meta" style="padding:10px">まだ ないよ。すきな ひとことの下の「🤍 おつボン」を おすと、ここに あつまるよ。じぶんの たんまつに だけ のこるよ。</p>')+'</div>';window.scrollTo(0,0)}
 function tsrchHtml(){return '<div class="tsrch"><input id="tq" type="search" placeholder="🔍 このスレの中をさがす" autocomplete="off"><a href="#" class="tqp">▲</a><a href="#" class="tqn">▼</a><span id="tqi" class="meta"></span></div>'}
 var TQ=[],TQI=-1;
@@ -453,7 +453,7 @@ applyStyle();applyFs();applyLh();window.addEventListener('hashchange',function()
 /* ===== ボン風だけ: 画面の「読む」を「食べる」に(本文・スレ名・名前は そのまま) ===== */
 (function(){
 var SKIP='.bd,.nm,.ttl,.notice,script,style,textarea';
-var R=[[/スレ(ッド)?一覧/g,'缶詰棚'],[/新着/g,'入荷'],[/書き?[こ込]む/g,'缶に詰める'],[/レス数/g,'缶数'],[/(\d\s*)レス/g,'$1缶'],[/お気に入り/g,'とっておき'],[/あとで読む中/g,'おやつにとっておき中'],[/あとで読む/g,'おやつにとっておく'],[/読んだ記録/g,'ごちそうさま帳'],[/検索(?!に)/g,'棚をさがす'],[/おつボン(?=したレス|！|$)/g,'備蓄'],[/つまみ読み/g,'つまみ食い'],[/未読/g,'まだ食べてない'],[/読め(?=[るたなまず])/g,'食べられ'],[/読んで/g,'食べて'],[/読んだ/g,'食べた'],[/読む/g,'食べる'],[/読もう/g,'食べよう'],[/読ま/g,'食べ'],[/読み(?!こ|込|上)/g,'食べ']];
+var R=[[/おつボンしたレス/g,'備蓄棚'],[/スレ(ッド)?一覧/g,'缶詰棚'],[/新着/g,'入荷'],[/書き?[こ込]む/g,'缶に詰める'],[/レス数/g,'缶数'],[/(\d\s*)レス/g,'$1缶'],[/お気に入り/g,'とっておき'],[/あとで読む中/g,'おやつにとっておき中'],[/あとで読む/g,'おやつにとっておく'],[/読んだ記録/g,'ごちそうさま帳'],[/検索(?!に)/g,'棚をさがす'],[/おつボン(?=したレス|！|$)/g,'備蓄'],[/つまみ読み/g,'つまみ食い'],[/未読/g,'まだ食べてない'],[/読め(?=[るたなまず])/g,'食べられ'],[/読んで/g,'食べて'],[/読んだ/g,'食べた'],[/読む/g,'食べる'],[/読もう/g,'食べよう'],[/読ま/g,'食べ'],[/読み(?!こ|込|上)/g,'食べ']];
 function conv(s){return s.split('付箋を読んだボン').map(function(x){R.forEach(function(r){x=x.replace(r[0],r[1])});return x}).join('付箋を読んだボン')}
 function node(n){
  var p=n.parentNode;if(!p||!p.closest||p.closest(SKIP))return;
@@ -504,10 +504,10 @@ hd.appendChild(b)})();
 
 /* ダークモード */
 (function(){var hd=document.querySelector('header');if(!hd)return;var KEY='bbsDark',st=null;try{st=localStorage.getItem(KEY)}catch(e){}
-var on=st==='1'||(st===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+var on=st==='1'||(st==='a'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
 var b=document.createElement('button');b.type='button';b.id='darkbtn';
 function apply(){document.body.classList.toggle('dark',on);b.innerHTML=BI(on?'sun':'moon');b.setAttribute('aria-label',on?'ライトモードにする':'ダークモードにする');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',on?'#1E1A16':'#EFE9DD')}
-window.bbsDark=function(){var s2=null;try{s2=localStorage.getItem(KEY)}catch(e){}on=s2==='1'||(s2===null&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);apply()};
+window.bbsDark=function(){var s2=null;try{s2=localStorage.getItem(KEY)}catch(e){}on=s2==='1'||(s2==='a'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);apply()};
 b.addEventListener('click',function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply()});
 apply();hd.appendChild(b)})();
 
