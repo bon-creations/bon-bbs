@@ -478,7 +478,8 @@ var TH=[
 {id:486,t:'【お知らせ】ボン風が 缶詰ラベルに なりました',tag:'お知らせ・新機能',c:7,n:8,p:[["缶詰コレクター","ボン風の スレを、缶詰の ラベルみたいに しました。「ボン風にする」を 押して 見てくださいね。"]]},
 {id:487,t:'【お知らせ】板ごとの 名無しが できました',tag:'お知らせ・新機能',c:7,n:6,p:[["缶詰コレクター","板ごとに、名前を かくして 書ける 名前を 作ったよ。ほっぺ板なら「本体はほっぺ」だよ"]]},
 {id:488,t:'【ほっぺ】いまの ほっぺ どんな感じ',tag:'ほっぺ',c:7,n:16,p:[["本体はほっぺ","もちもちしてる"]]},
-{id:489,t:'【実況】ころころ競走 いま 坂の上',tag:'あそび・クイズ',c:7,n:13,p:[["町の記者さん","6時12分、坂の上に 到着。ころころ競走、まもなく はじまります"]]}
+{id:489,t:'【実況】ころころ競走 いま 坂の上',tag:'あそび・クイズ',c:7,n:13,p:[["町の記者さん","6時12分、坂の上に 到着。ころころ競走、まもなく はじまります"]]},
+{id:490,t:'【お知らせ】かんづめちゃんねるに 改名します',tag:'お知らせ・新機能',c:7,n:17,p:[["缶詰コレクター","おしらせです。缶が 増えすぎたので、ぼんちゃんねるは「かんづめちゃんねる」に 改名します"]]}
 ];
 var NCH=8;
 TH.forEach(function(t){t.p.length=t.n});
@@ -961,7 +962,8 @@ var DAYS={
 486:[90],
 487:[90],
 488:[90],
-489:[90]
+489:[90],
+490:[90]
 };
 
 var IDS={'兄貴分':'taylorAni','ベテラン術士':'narcBow','物知り姉さん':'elnrBook','ギュスの父':'gus12king','無口な剣士':'gusSword','荷物持ち担当':'robertPk','お財布係':'primePurse','ヴァン先生の弟子':'meteaAxe','ギュスのお母さん':'gusMama','弟のほう':'philipB','マリー':'marieTea','ヤーデの槍':'yadeSpr','ギュス様一筋':'flinPaw','世話焼き':'leslieB','ヨハン':'johanMn','てれ':'KakushiT','もぐ':'mgmg','ららら':'lalaMusubi','古着あつめ':'minoNeko','りりぃ':'RiriLily','いろは':'irohaKjr','ぐみ先生':'GumiGumi','自由な園長':'MikiEncho','えだ先生':'uEda','知恵袋':'mukashiT','たがや@農家':'hatakeSg','缶詰コレクター':'Sakusha','赤いアタシ':'PunPunOk','にこにこ(ˊ▽ˋ )':'LalalaNi','ひょえ(○△○)':'HyoeHyoe','おひつのとなり':'mgmg','ねむ':'nemuZzzN','そでかくし':'KakushiT','副館長さん':'RainbowU','切手あつめ':'fumiStmp','番台のあねご':'MugiYuge','本のしおり':'shioriBk','早起き駅員':'IchibanH','もこ@パン屋':'AtsuAtsu','おまけ多め':'KorokkeH','心配性さん':'odaiJiOd','しろ先生':'DrShiro','ひだまりのよもぎ':'moxaYmg','商店街のおれ':'kabuShop','まどか@役場':'madoKaHn','町の記者さん':'memoKish','見まわり係':'IjouNasi','ジニーのおじいちゃん':'Will_N','赤ずきん':'CordeliA','リッチ@ジニーの親父':'horiateM','ジニーのお母さん':'jinnyMama','ジニー@見習いディガー':'GinnyDig','鋼':'13seiGus','一人遊び':'HitoriMk','酒場の歌い手':'Isis_musik','サルゴン':'MeraMera','モイ':'JittoMoi','トーワ@野生の勘':'TowaKanX','ボルス様':'BolsSama'};
@@ -984,7 +986,7 @@ var ctx={ids:[],cnt:{},ord:[],refs:{}};
 function nums(s){var o=[];String(s).split(',').forEach(function(p){var m=p.match(/^(\d+)-(\d+)$/);if(m){for(var k=+m[1];k<=Math.min(+m[2],+m[1]+60);k++)o.push(k)}else if(/^\d+$/.test(p))o.push(+p)});return o}
 function mkctx(t){ctx={ids:[],cnt:{},ord:[],refs:{}};t.p.forEach(function(p,i){if(p[1]==='#del')return;var id=idOf(p[0],i,t.id);ctx.ids[i]=id;ctx.cnt[id]=(ctx.cnt[id]||0)+1;ctx.ord[i]=ctx.cnt[id];var re=/>>(\d+(?:[-,]\d+)*)/g,m;while((m=re.exec(p[1]))){nums(m[1]).forEach(function(n){var a=ctx.refs[n]=ctx.refs[n]||[];if(a.indexOf(i+1)<0)a.push(i+1)})}})}
 function last(t){var m=Math.floor(base(t.id)+(t.p.length-1)*stp(t.id));return dstr(dayOf(t.id,t.p.length-1),1)+' '+pad(Math.floor(m/60))+':'+pad(m%60)}
-var BUMP=[374,430,479,348,313,411,329,488,399,483,352,446,443,485,432,478,318,484,384,246,302,192,358,103,456,442,337,320,486,299,477,439,451,423,330,469,373,441,323,481,445,487,363,412,433,489,482,400,335,159,379,449,267,328,466,332,431,321,356,474,390,429,97,340,464,251,307,190,410,349,475,391,248,447,194,333,472,422,196,401,301,444,338,289,324,193,359,450,361,116,476,448,480,293,197,319,295,370,244,7,257,375,20,369,331,455,198,254,95,32,310,256,125,347,378,308,245,458,468,247,19,186,117,96,199,250,98,416,334,346,326,191,383,336,88,235,436,462,249,25,344,101,100,268,312,33,189,297,367,269,380,317,23,362,12,467,18,388,427,371,148,316,288,195,413,236,17,465,234,213,178,262,281,381,372,300,341,470,409,360,253,223,24,179,13,457,406,354,404,279,106,113,260,176,461,435,14,405,452,473,218,182,265,93,343,315,240,126,345,30,10,471,174,396,258,377,29,228,459,305,115,222,290,226,177,263,397,180,2,303,376,102,385,394,212,339,205,417,220,368,227,403,277,255,280,124,6,4,270,206,242,232,266,294,252,271,238,26,261,221,415,418,87,364,357,40,296,419,183,202,386,276,282,365,81,203,387,285,181,398,264,233,21,241,434,382,150,15,219,366,425,389,211,37,42,259,184,214,229,402,16,342,460,175,231,217,210,453,208,392,278,298,35,173,438,239,454,272,185,283,225,355,187,420,215,437,230,304,22,243,31,201,350,428,207,39,188,287,204,395,286,414,351,407,292,274,209,440,309,216,393,284,426,38,463,200,291,273,353,36,421,237,224,275,424,408];
+var BUMP=[374,430,479,348,313,411,329,488,399,483,352,490,443,446,432,478,318,484,384,246,302,192,358,103,456,442,337,320,486,299,477,439,451,423,330,469,373,441,485,481,445,159,363,412,433,489,482,400,379,332,323,449,267,328,335,466,431,390,356,474,190,429,97,340,464,251,307,349,410,194,475,391,248,447,333,301,472,321,196,487,444,422,401,193,338,359,450,324,361,319,244,480,370,293,295,197,375,455,289,7,257,331,369,20,116,254,198,32,448,310,95,256,247,378,125,308,476,245,468,347,19,186,117,96,199,250,98,458,334,346,326,191,383,416,88,235,436,462,249,25,336,189,100,317,380,268,12,344,367,101,388,269,362,33,148,23,18,413,371,465,236,297,195,262,316,427,381,234,178,467,213,281,253,288,341,223,409,360,470,17,312,372,406,179,13,457,404,354,260,300,279,24,113,176,106,405,461,265,452,435,14,473,343,93,315,182,240,218,345,30,471,126,174,377,258,29,10,396,459,228,115,177,180,2,226,305,263,397,376,222,385,102,212,303,394,277,339,403,227,368,417,270,205,280,6,124,290,255,4,271,26,220,238,294,266,206,232,418,221,40,357,87,183,242,252,415,261,364,419,296,202,398,365,276,386,203,241,181,81,387,264,282,366,233,21,382,285,434,42,259,389,219,211,150,425,342,37,15,229,402,184,217,460,175,214,231,438,453,173,392,210,35,16,278,208,298,239,437,355,225,304,185,215,454,243,283,201,187,420,39,188,350,207,428,31,351,204,274,395,272,230,309,209,286,22,393,287,414,407,292,440,273,216,353,224,284,200,291,426,38,463,36,421,237,275,424,408];
 function lastm(t){var k=BUMP.indexOf(t.id);return k>=0?100000-k:base(t.id)+stp(t.id)*(t.p.length-1)}
 function ikioi(t){var span=Math.max(1,(t.p.length-1)*stp(t.id))/60;return Math.round(t.p.length/span*10)/10}
 var root=document.getElementById('bbs-root');
@@ -1039,7 +1041,7 @@ function toggleFav(id){var f=favList(),k=f.indexOf(+id);if(k>=0)f.splice(k,1);el
 function laterList(){return lsGet('bbsLater',[])}
 function isLater(id){return laterList().indexOf(+id)>=0}
 function toggleLater(id){var f=laterList(),k=f.indexOf(+id);if(k>=0)f.splice(k,1);else f.unshift(+id);lsSet('bbsLater',f);return k<0}
-function laterPage(){CURT=0;document.title='あとで読むスレ - ぼんちゃんねる';var f=laterList().map(function(id){return TH.filter(function(t){return t.id==id})[0]}).filter(Boolean);
+function laterPage(){CURT=0;document.title='あとで読むスレ - かんづめちゃんねる';var f=laterList().map(function(id){return TH.filter(function(t){return t.id==id})[0]}).filter(Boolean);
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">🕑 あとで読むスレ <span class="meta">('+f.length+')</span></div>';
  if(!f.length)h+='<p class="meta" style="padding:10px">まだ ないよ。スレの上の「🕑 あとで読む」を おすと、ここに ならぶよ。さいごまで読むと、じぶんで きえるよ。</p>';
  f.forEach(function(t){h+=thMini(t,' <a href="#" class="laterbtn laterx" data-t="'+t.id+'">はずす</a>')});root.innerHTML=h+'</div>';window.scrollTo(0,0)}
@@ -1077,7 +1079,7 @@ var DICT=[
 ['ほわほわ','やさしくて、あたたかい話題に書く言葉。','この話、ほわほわする'],
 ['ぱたぱた','忙しい、あわてている、というときに書く。','返事おくれた。ぱたぱた']];
 function dictCount(w){var n=0,ex=[];for(var i=0;i<TH.length;i++){var t=TH[i],hit=false;for(var j=0;j<t.p.length;j++){var x=t.p[j][1];if(x&&x!=='#del'&&x.indexOf(w)>=0&&t.p[j][0]!=='缶詰コレクター'){hit=true;if(ex.length<2)ex.push([t.id,j+1,t.p[j][0]])}}if(hit)n++}return [n,ex]}
-function dictPage0(w){CURT=0;document.title='ぼんちゃんねる語じてん - ぼんちゃんねる';var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📚 ぼんちゃんねる語じてん <span class="meta">('+DICT.length+'語)</span></div><div class="dict">';
+function dictPage0(w){CURT=0;document.title='かんづめちゃんねる語じてん - かんづめちゃんねる';var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📚 かんづめちゃんねる語じてん <span class="meta">('+DICT.length+'語)</span></div><div class="dict">';
  DICT.forEach(function(d){if(w&&d[0]!==w)return;var c=dictCount(d[0]);h+='<div class="dent" id="d-'+esc(d[0])+'"><div class="dw">'+esc(d[0])+'</div><div class="dm">'+esc(d[1])+'</div><div class="de">れい：'+esc(d[2])+'</div>';
   if(c[0]){h+='<div class="dj"><a href="#q/'+encodeURIComponent(d[0])+'">この言葉が出てくるスレ（'+c[0]+'本）</a>';c[1].forEach(function(e){h+=' <a href="#t'+e[0]+'/p'+e[1]+'">&gt;&gt;'+e[1]+'（スレ'+e[0]+'）</a>'})}else h+='<div class="dj"><span class="meta">まだ どのスレにも 出てこないよ</span>';h+='</div></div>'});
  if(w)h+='<p style="padding:8px"><a href="#dict">↩ ぜんぶの ことばを 見る</a></p>';root.innerHTML=h+'</div></div>';window.scrollTo(0,0)}
@@ -1096,23 +1098,23 @@ function resumeHtml(){var p=posAll(),a=Object.keys(p).filter(function(k){var t=T
  var h='<div class="box resbox"><p style="text-align:right;margin:2px 6px"><button type="button" class="clrbtn" onclick="clrPos(0)">ぜんぶ けす</button></p>';a.forEach(function(k){var t=TH.filter(function(x){return x.id==k})[0],n=p[k][0];h+='<div class="tr"><a href="#t'+t.id+'/p'+n+'">'+esc(t.t)+'</a> <span class="meta">&gt;&gt;'+n+' まで読んだよ（全'+t.p.length+'）</span> <button type="button" class="clrbtn" onclick="clrPos('+t.id+')">✕</button></div>'});return fold('resume','📖 続きから読む',h+'</div>',true)}
 function clrPos(id){var p=posAll();if(!id){p={}}else{delete p[id]}lsSet('bbsPos',p);if(typeof route==='function')route();else location.reload()}
 window.clrPos=clrPos;
-function favPage(){document.title='お気に入りスレ - ぼんちゃんねる';var f=favList().map(function(id){return TH.filter(function(t){return t.id==id})[0]}).filter(Boolean);
+function favPage(){document.title='お気に入りスレ - かんづめちゃんねる';var f=favList().map(function(id){return TH.filter(function(t){return t.id==id})[0]}).filter(Boolean);
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">⭐ お気に入りスレ <span class="meta">('+f.length+')</span></div>';
  if(!f.length)h+='<p class="meta" style="padding:10px">まだ ないよ。スレの上の「☆ お気に入り」を おすと、ここに ならぶよ。</p>';
  f.forEach(function(t){h+=thMini(t,' <a href="#" class="favbtn favx" data-t="'+t.id+'">はずす</a>')});root.innerHTML=h+'</div>';window.scrollTo(0,0)}
 function recPage0(name){var cnt={};TH.forEach(function(t){t.p.forEach(function(p){if(p[1]==='#del'||isNN(p[0]))return;cnt[p[0]]=(cnt[p[0]]||0)+1})});
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#rec">ボンをえらびなおす</a></div>';
- if(!name){document.title='ボンのおすすめスレ - ぼんちゃんねる';var ns=Object.keys(cnt).filter(function(n){return cnt[n]>=5}).sort(function(a,b){return cnt[b]-cnt[a]||(a<b?-1:1)});
+ if(!name){document.title='ボンのおすすめスレ - かんづめちゃんねる';var ns=Object.keys(cnt).filter(function(n){return cnt[n]>=5}).sort(function(a,b){return cnt[b]-cnt[a]||(a<b?-1:1)});
   h+='<div class="box"><div class="bh">🎯 ボンのおすすめスレ</div><p class="meta" style="padding:8px 10px 0">すきな ボンを えらぶと、そのボンが たくさん はなしている スレを、おすすめするよ。まだ読んでいないスレが先に出るよ。</p><div class="ulist">';
   ns.forEach(function(n){h+='<a class="uchip'+((n===ADMIN_NAME||n==='副館長さん')?' adm':'')+'" href="#rec/'+encodeURIComponent(n)+'">'+esc(n)+'</a>'});root.innerHTML=h+'</div></div>';window.scrollTo(0,0);return}
- document.title=name+'のおすすめスレ - ぼんちゃんねる';var pos=posAll(),L=[];
+ document.title=name+'のおすすめスレ - かんづめちゃんねる';var pos=posAll(),L=[];
  TH.forEach(function(t){var c=0,smp='';t.p.forEach(function(p,i){if(p[0]===name&&p[1]!=='#del'){c++;if(!smp&&p[1].length>8)smp=p[1].replace(/^>>\d+(-\d+)?\s*/,'')}});if(c>=2)L.push({t:t,c:c,smp:smp,read:!!pos[t.id]})});
  L.sort(function(a,b){return (a.read-b.read)||(b.c-a.c)||(b.t.id-a.t.id)});L=L.slice(0,6);
  h+='<div class="box"><div class="bh"><span class="nm'+((name===ADMIN_NAME||name==='副館長さん')?' adm':'')+'">'+esc(name)+'</span> が よく出てくる スレ</div>';
  L.forEach(function(e){var s2=e.smp.length>56?e.smp.slice(0,56)+'…':e.smp;h+=thMini(e.t,' <span class="meta">'+esc(name)+'：'+e.c+'件'+(e.read?' ／ 読んだことあるよ':'')+'</span>'+(s2?'<div class="hl meta">「'+esc(s2)+'」</div>':''))});
  if(!L.length)h+='<p class="meta" style="padding:10px">おすすめできる スレが みつからなかったよ。</p>';
  root.innerHTML=h+'<div class="nav" style="padding:8px 10px"><a href="#u/'+encodeURIComponent(name)+'">'+esc(name)+'の書きこみを ぜんぶ見る</a></div></div>';window.scrollTo(0,0)}
-function sharePage(id){var t=TH.filter(function(x){return x.id==id})[0];if(!t)return;var url=location.href.split('#')[0]+'#t'+id,txt=t.t+' - ぼんちゃんねる';
+function sharePage(id){var t=TH.filter(function(x){return x.id==id})[0];if(!t)return;var url=location.href.split('#')[0]+'#t'+id,txt=t.t+' - かんづめちゃんねる';
  function done(ok){var b=document.querySelector('.sharebtn[data-t="'+id+'"]');if(!b)return;var o=b.textContent;b.textContent=ok?'✅ コピーしたよ':'⚠️ コピーできなかった';setTimeout(function(){b.textContent=o},1800)}
  if(navigator.share){navigator.share({title:txt,text:txt,url:url}).catch(function(){});return}
  var fb=function(){var a=document.createElement('textarea');a.value=txt+'\n'+url;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);done(ok)};
@@ -1150,7 +1152,7 @@ function resultsHtml0(cat,q){
   h+='<div class="tr"><a href="#t'+t.id+'">'+(t.tag.split(',').indexOf('お知らせ・新機能')>=0?'★ ':'')+(isNew(t)?'<span class="newm">NEW</span> ':'')+(isFav(t.id)?'⭐ ':'')+(isRead(t.id)?'<span class="rdm">✔</span> ':'')+esc(t.t)+' <span class="tc">('+t.p.length+')</span></a><div class="meta">'+esc(t.tag.split(',').join(' / '))+' ／ 立て主 '+esc(t.p[0][0])+' ／ 勢い '+ikioi(t)+' ／ 最終 '+last(t)+'</div></div>'});
  if(_cut)h+='<div class="tr"><button type="button" class="clrbtn morebtn">のこり '+_cut+'本も 見る</button> <a href="#set">⚙ 表示数を かえる</a></div>';return h+'</div></div>'}
 function applyOshi(){var v='x';v=lsGet('bbsOshi','x');document.body.setAttribute('data-oshi',v)}
-function setPage(){document.title='せってい - ぼんちゃんねる';var G=function(k,d){return lsGet(k,d)};
+function setPage(){document.title='せってい - かんづめちゃんねる';var G=function(k,d){return lsGet(k,d)};
  function seg(key,cur,opts){return opts.map(function(o){return '<button type="button" class="segb'+(String(cur)===String(o[0])?' on" aria-pressed="true':'" aria-pressed="false')+'" data-k="'+key+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')}
  var dm=null;try{dm=localStorage.getItem('bbsDark')}catch(e){}var dv=dm==='1'?'1':dm==='0'?'0':'a';
  function fm(k,t){var v='';try{v=localStorage.getItem('bbsFm_'+k)||''}catch(e){}return '<div class="srow"><span>'+t+'</span><span>'+seg('Fm_'+k,v||'x',[['x','前回のまま'],['o','いつも開く'],['c','いつも閉じる']])+'</span></div>'}
@@ -1166,10 +1168,10 @@ function hotHtml(){try{var ids=BUMP.slice(0,16),best=[],used={};ids.map(function
 function foldO(k,d){try{var _m=localStorage.getItem('bbsFm_'+k);if(_m==='o')return true;if(_m==='c')return false;var v=localStorage.getItem('bbsF_'+k);return v===null?d:v==='1'}catch(e){return d}}
 function fold(k,title,inner,d){return '<details class="fold" data-k="'+k+'"'+(foldO(k,d)?' open':'')+'><summary>'+title+'</summary>'+inner+'</details>'}
 function list(cat,q){
- document.title=(cat?cat+' - ':'')+'ぼんちゃんねる';cat=cat||'';q=q||'';CURC=cat;CURQ=q;CURT=0;
+ document.title=(cat?cat+' - ':'')+'かんづめちゃんねる';cat=cat||'';q=q||'';CURC=cat;CURQ=q;CURT=0;
  var order=[],cnt={};TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
- var h=fold('notice','📢 お知らせ','<div class="notice">管理ボン：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ようこそ、ぼんちゃんねるへ。ここは、ボンたちのおしゃべりを、読んで楽しむ掲示板です。書きこむボンは、管理ボンのわたし（缶詰コレクター）に、名前を教えてね。ハンドルネームでも、本名でも、好きなほうでどうぞ。</div>',false);
- if(!cat&&!q)h+=resumeHtml();if(!cat&&!q)h+=hotHtml();if(!cat&&!q)h+=todayHtml();var _nn=TH.filter(isNew).length;if(_nn&&!cat&&!q)h+='<p class="newnote">🆕 前に来たときより、あたらしい スレが '+_nn+'本 あるよ（NEWの めじるし）</p>';h+=fold('tools','🧰 べんりメニュー','<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#gacha">🥫 スレガチャ</a><a href="#quiz">❓ ボン当てクイズ</a><a href="#u">👥 ボン別に読む</a><a href="#rec">🎯 ボンのおすすめスレ</a><a href="#fav">⭐ お気に入り ('+favList().length+')</a><a href="#later">🕑 あとで読む ('+laterList().length+')</a><a href="#read">📗 読んだ記録・スタンプ帳 ('+readCount()+'/'+TH.length+')</a><a href="#otsu">💛 おつボンしたレス ('+otsuCount()+')</a><a href="#meigen">🏆 名レス集</a><a href="#dict">📚 ぼんちゃんねる語じてん</a><a href="#guide">📖 ちびボンでもわかる</a><a href="#set">⚙ せってい</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'むかし風にする')+'</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></div>',false);
+ var h=fold('notice','📢 お知らせ','<div class="notice">管理ボン：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ようこそ、かんづめちゃんねるへ。ここは、ボンたちのおしゃべりを、読んで楽しむ掲示板です。書きこむボンは、管理ボンのわたし（缶詰コレクター）に、名前を教えてね。ハンドルネームでも、本名でも、好きなほうでどうぞ。</div>',false);
+ if(!cat&&!q)h+=resumeHtml();if(!cat&&!q)h+=hotHtml();if(!cat&&!q)h+=todayHtml();var _nn=TH.filter(isNew).length;if(_nn&&!cat&&!q)h+='<p class="newnote">🆕 前に来たときより、あたらしい スレが '+_nn+'本 あるよ（NEWの めじるし）</p>';h+=fold('tools','🧰 べんりメニュー','<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#gacha">🥫 スレガチャ</a><a href="#quiz">❓ ボン当てクイズ</a><a href="#u">👥 ボン別に読む</a><a href="#rec">🎯 ボンのおすすめスレ</a><a href="#fav">⭐ お気に入り ('+favList().length+')</a><a href="#later">🕑 あとで読む ('+laterList().length+')</a><a href="#read">📗 読んだ記録・スタンプ帳 ('+readCount()+'/'+TH.length+')</a><a href="#otsu">💛 おつボンしたレス ('+otsuCount()+')</a><a href="#meigen">🏆 名レス集</a><a href="#dict">📚 かんづめちゃんねる語じてん</a><a href="#guide">📖 ちびボンでもわかる</a><a href="#set">⚙ せってい</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'ボン風にする':'むかし風にする')+'</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></div>',false);
  h+='<p class="unrdrow"><button type="button" class="chip unrdbtn'+(lsGet('bbsUnrd',0)==1?' on':'')+'">'+(lsGet('bbsUnrd',0)==1?'📕 未読だけ表示中（おして もどす）':'📗 未読のスレだけ 見る')+'</button></p>';h+='<div class="srch"><input id="q" type="search" aria-label="スレ・書きこみ・ハンドルネームを検索" placeholder="🔍 スレ・書きこみ・ハンドルネームを検索" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
  var _bi=document.getElementById('boardico');if(_bi&&cat&&BIMG[cat]){_bi.src='img/board/'+BIMG[cat]+'.webp';_bi.alt=cat;_bi.hidden=false;_bi.parentNode.className='hasb'}
  var _co=true;try{var _v=localStorage.getItem('bbsCats');_co=_v===null?window.innerWidth>=900:_v==='1'}catch(e){}h+='<details class="catd" id="catd"'+(_co?' open':'')+'><summary>📂 板（カテゴリ）'+(cat?'：'+esc(cat):'')+'</summary><div class="cats"><a class="chip'+(cat?'':' on" aria-current="page')+'" href="#">すべて <span>'+TH.length+'</span></a>';
@@ -1225,7 +1227,7 @@ function renderSide(){var sd=document.getElementById('side');if(!sd)return;var c
  var cur=(location.hash.match(/^#c\/(.+)$/)||[])[1];cur=cur?decodeURIComponent(cur):'';
  var h='<div class="sdh" data-sec="b">板一覧 <i></i></div><div class="sdb" data-sec="b"><a href="#" class="sdi'+(!cur&&!/^#t/.test(location.hash)?' on':'')+'">全スレ <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="sdi'+(c===cur?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
- h+='</div><div class="sdh" data-sec="m">メニュー <i></i></div><div class="sdb" data-sec="m"><a class="sdi" href="#guide">ちびボンでもわかる</a><a class="sdi" href="#u">ボン別に読む</a><a class="sdi" href="#rec">ボンのおすすめスレ</a><a class="sdi" href="#fav">お気に入りスレ</a><a class="sdi" href="#later">あとで読むスレ</a><a class="sdi" href="#read">読んだ記録</a><a class="sdi" href="#otsu">おつボンしたレス</a><a class="sdi" href="#dict">ぼんちゃんねる語じてん</a><a class="sdi rnd" href="#">ランダム</a></div>';
+ h+='</div><div class="sdh" data-sec="m">メニュー <i></i></div><div class="sdb" data-sec="m"><a class="sdi" href="#guide">ちびボンでもわかる</a><a class="sdi" href="#u">ボン別に読む</a><a class="sdi" href="#rec">ボンのおすすめスレ</a><a class="sdi" href="#fav">お気に入りスレ</a><a class="sdi" href="#later">あとで読むスレ</a><a class="sdi" href="#read">読んだ記録</a><a class="sdi" href="#otsu">おつボンしたレス</a><a class="sdi" href="#dict">かんづめちゃんねる語じてん</a><a class="sdi rnd" href="#">ランダム</a></div>';
  sd.innerHTML=h;['b','m'].forEach(function(k){var c=false;try{c=localStorage.getItem('bbsSd'+k)==='1'}catch(e){}sd.querySelectorAll('[data-sec="'+k+'"]').forEach(function(e){e.classList.toggle('shut',c)})})}
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.sdh');if(!h)return;var k=h.getAttribute('data-sec'),c=!h.classList.contains('shut');document.querySelectorAll('#side [data-sec="'+k+'"]').forEach(function(x){x.classList.toggle('shut',c)});try{localStorage.setItem('bbsSd'+k,c?'1':'0')}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.stylebtn');if(!b)return;e.preventDefault();STYLEH=!STYLEH;try{localStorage.setItem('bbsStyle',STYLEH?'honke':'bon')}catch(x){}applyStyle();route()});
@@ -1239,12 +1241,12 @@ function isRead(id){return !!readSet()[id]}
 function readCount(){return readIds().length}
 function markRead(id){id=+id;if(isRead(id))return;var a=lsGet('bbsRead',[]);if(a.indexOf(id)<0){a.push(id);lsSet('bbsRead',a)}_RD=null}
 function toggleRead(id){id=+id;var a=lsGet('bbsRead',[]),k=a.indexOf(id);if(k>=0)a.splice(k,1);else a.push(id);lsSet('bbsRead',a);_RD=null;return k<0}
-var RTIER=[[0,'はじめの いっぽ'],[10,'ちびボン読者'],[30,'ころころ読者'],[60,'ぬくぬく読者'],[100,'おひつ級の読者'],[150,'ボン界の物知り'],[200,'ぼんちゃんねる名誉住民']];
+var RTIER=[[0,'はじめの いっぽ'],[10,'ちびボン読者'],[30,'ころころ読者'],[60,'ぬくぬく読者'],[100,'おひつ級の読者'],[150,'ボン界の物知り'],[200,'かんづめちゃんねる名誉住民']];
 function readTier(n,tot){if(tot>0&&n>=tot)return 'ぜんぶ読んだ！ 大ボン読者';var t=RTIER[0][1];RTIER.forEach(function(x){if(n>=x[0])t=x[1]});return t}
 function stampBook(n,tot){var all=Math.floor(tot/10),got=Math.min(all,Math.floor(n/10)),h='<div class="stbook"><div class="sth">🥫 缶詰スタンプ帳 <span class="meta">('+got+' / '+all+')</span></div><div class="stg">';
  for(var i=1;i<=all;i++)h+='<span class="st'+(i<=got?' on':'')+'" title="'+(i*10)+'スレ">'+(i<=got?'🥫':i*10)+'</span>';
  return h+'</div><p class="meta" style="margin:6px 0 0">10スレ 読むごとに、缶詰が 1こ たまるよ。'+(got<all?'つぎの 缶詰まで、あと '+(got*10+10-n)+' スレ。':'ぜんぶ そろったね。')+'</p></div>'}
-function readPage(){CURT=0;document.title='読んだ記録 - ぼんちゃんねる';var ids=readIds(),tot=TH.length,n=ids.length,pc=tot?Math.round(n/tot*100):0,nx=null;
+function readPage(){CURT=0;document.title='読んだ記録 - かんづめちゃんねる';var ids=readIds(),tot=TH.length,n=ids.length,pc=tot?Math.round(n/tot*100):0,nx=null;
  for(var i=0;i<RTIER.length;i++){if(RTIER[i][0]>n){nx=RTIER[i];break}}
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📗 読んだ記録 <span class="meta">('+n+' / '+tot+')</span></div><div class="rdbox"><div class="rdt">いまの しょうごう：<b>'+readTier(n,tot)+'</b></div><div class="rbar"><i style="width:'+pc+'%"></i></div><p class="meta" style="margin:4px 0">'+pc+'％ 読んだよ。'+(n>=tot?'ぜんぶ 読んだね。ボン！':(nx?'つぎの「'+nx[1]+'」まで、あと '+(nx[0]-n)+' スレ。':'もう ほとんど ぜんぶ！'))+'</p><p class="meta" style="margin:4px 0">さいごの ひとことまで 読むと「✔」が つくよ。スレの 上の「☐ 読んだことにする」でも つけられるよ。</p></div>'+stampBook(n,tot);
  if(!n)h+='<p class="meta" style="padding:10px">まだ ないよ。スレを さいごまで 読むと、ここに ならぶよ。</p>';
@@ -1255,7 +1257,7 @@ function otsuAll(){if(!_OT){_OT={};lsGet('bbsOtsu',[]).forEach(function(k){_OT[k
 function otsuCount(){return lsGet('bbsOtsu',[]).length}
 function toggleOtsu(k){var a=lsGet('bbsOtsu',[]),i=a.indexOf(k);if(i>=0)a.splice(i,1);else{a.unshift(k);if(a.length>300)a.length=300}lsSet('bbsOtsu',a);_OT=null;return i<0}
 function otsuHtml(tid,n){var k=tid+':'+n,on=!!otsuAll()[k];return '<div class="rx"><a href="#" class="otsu'+(on?' on':'')+'" data-k="'+k+'">'+(on?'💛 おつボン！':'🤍 おつボン')+'</a></div>'}
-function otsuPage0(){CURT=0;document.title='おつボンしたレス - ぼんちゃんねる';var a=lsGet('bbsOtsu',[]),n=0,out='';
+function otsuPage0(){CURT=0;document.title='おつボンしたレス - かんづめちゃんねる';var a=lsGet('bbsOtsu',[]),n=0,out='';
  a.forEach(function(k){var m=k.split(':'),t=TH.filter(function(x){return x.id==m[0]})[0],i=+m[1]-1;if(!t||!t.p[i]||t.p[i][1]==='#del')return;n++;var p=t.p[i],s2=p[1].length>80?p[1].slice(0,80)+'…':p[1];
   out+='<div class="hit"><a href="#t'+t.id+'/p'+(i+1)+'"><b>'+esc(t.t)+'</b></a> <span class="meta">&gt;&gt;'+(i+1)+' ／ <span class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'">'+esc(p[0])+'</span></span> <a href="#" class="otsu on otsux" data-k="'+k+'">💛 はずす</a><div class="hl">'+esc(s2)+'</div></div>'});
  root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">💛 おつボンしたレス <span class="meta">('+n+')</span></div>'+(out||'<p class="meta" style="padding:10px">まだ ないよ。すきな ひとことの下の「🤍 おつボン」を おすと、ここに あつまるよ。じぶんの たんまつに だけ のこるよ。</p>')+'</div>';window.scrollTo(0,0)}
@@ -1287,7 +1289,7 @@ function relHtml(t){var tg=t.tag.split(',');
  if(rel.length)h+='<div class="mth">📌 あわせて読みたい</div><ul>'+rel.map(function(x){return li(x)}).join('')+'</ul>';
  h+='<div class="mth">🏆 人気スレランキング <span class="meta">(レス数)</span></div><ul>'+rk.map(li).join('')+'</ul></div>';return h}
 function meigenPage(){needAll(function(){meigenPage0()})}
-function meigenPage0(){CURT=0;document.title='名レス集 - ぼんちゃんねる';var L=[];
+function meigenPage0(){CURT=0;document.title='名レス集 - かんづめちゃんねる';var L=[];
  TH.forEach(function(t){var c={};t.p.forEach(function(p,i){if(p[1]==='#del')return;var m=p[1].match(/^>>(\d+)/);if(m){var k=+m[1]-1;if(k<i)c[k]=(c[k]||0)+1}});
   for(var k in c){var q=t.p[k];if(!q||q[1]==='#del'||q[1].length>110||c[k]<3)continue;L.push([t,+k,c[k]])}});
  L.sort(function(a,b){return b[2]-a[2]||a[0].id-b[0].id}).splice(40);
@@ -1305,7 +1307,7 @@ function shareRes(tid,n){var t=BYID[tid],p=t&&t.p[n-1];if(!p||p[1]==='#del')retu
  x.font='bold 26px '+F;x.fillStyle='#2E5BA8';x.fillText(n+':',pd,y);var nw=x.measureText(n+': ').width;x.fillStyle='#1B7A2B';x.fillText(p[0],pd+nw,y);
  y+=44;x.font='600 34px '+F;x.fillStyle='#2E241C';bl.forEach(function(l,i){x.fillText(l,pd+10,y+i*54)});y+=bl.length*54+36;
  x.strokeStyle='#D8C7A3';x.lineWidth=2;x.beginPath();x.moveTo(pd,y-10);x.lineTo(W-pd,y-10);x.stroke();
- x.font='bold 22px '+F;x.fillStyle='#7A2434';x.fillText('ぼんちゃんねる',pd,y+6);x.font='20px '+F;x.fillStyle='#8A7A66';x.textAlign='right';x.fillText(tm(tid,n-1).split('.')[0],W-pd,y+8);
+ x.font='bold 22px '+F;x.fillStyle='#7A2434';x.fillText('かんづめちゃんねる',pd,y+6);x.font='20px '+F;x.fillStyle='#8A7A66';x.textAlign='right';x.fillText(tm(tid,n-1).split('.')[0],W-pd,y+8);
  c.toBlob(function(b){if(!b)return;var f=null;try{f=new File([b],'bonch-'+tid+'-'+n+'.png',{type:'image/png'})}catch(e){}
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:t.t}).catch(function(){})}
   else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bonch-'+tid+'-'+n+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}})}
@@ -1314,7 +1316,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function show0(id,mode){
  var t=TH.filter(function(x){return x.id==id})[0];if(!t)return list();
  setTimeout(function(){markSeen(id)},1200);
- document.title=t.t+' - ぼんちゃんねる';
+ document.title=t.t+' - かんづめちゃんねる';
  mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode==='l50')from=Math.max(0,t.p.length-50);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);var to=t.p.length;if(mode&&mode.charAt(0)==='r'){var rg=mode.slice(1).split('-');from=Math.max(0,(+rg[0]||1)-1);if(rg[1])to=Math.min(t.p.length,+rg[1])}
  CURT=t.id;var _rp=posAll()[t.id],_bn='';if(!mode&&_rp&&_rp[0]>=2&&_rp[0]<t.p.length)_bn='<div class="resume">📖 前は &gt;&gt;'+_rp[0]+' まで読んだよ。 <a href="#t'+t.id+'/p'+_rp[0]+'">つづきから読む</a></div>';
  var h=_bn+navHtml(t,mode)+songHtml(t.id)+'<h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag.split(',').join(' / '))+'</span>'+(isRead(t.id)?' <span class="rdm">✔ 読んだ</span>':'')+'</h2>'+tsrchHtml()+adHtml(t.id,1);
@@ -1327,12 +1329,12 @@ function users0(name){
  TH.forEach(function(t){t.p.forEach(function(p,i){if(p[1]==='#del'||isNN(p[0]))return;cnt[p[0]]=(cnt[p[0]]||0)+1;if(name&&p[0]===name){(byName[t.id]=byName[t.id]||{t:t,h:[]}).h.push(i)}})});
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a> <a href="#u">ボン一覧</a></div>';
  if(!name){
-  document.title='ボン別 - ぼんちゃんねる';
+  document.title='ボン別 - かんづめちゃんねる';
   var ns=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||(a<b?-1:1)});
   h+='<div class="box"><div class="bh">ボン別に読む <span class="meta">('+ns.length+')</span></div><div class="ulist">';
   ns.forEach(function(n){h+='<a class="uchip'+((n===ADMIN_NAME||n==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(n)+'">'+esc(n)+' <span>'+cnt[n]+'</span></a>'});
   root.innerHTML=h+'</div></div>';window.scrollTo(0,0);return}
- document.title=name+'の書きこみ - ぼんちゃんねる';
+ document.title=name+'の書きこみ - かんづめちゃんねる';
  var ids=Object.keys(byName).map(Number).sort(function(a,b){return b-a}),out='';
  ids.forEach(function(id){var e=byName[id],t=e.t,hs=e.h;
   out+='<div class="hit"><a href="#t'+t.id+'"><b>'+esc(t.t)+'</b></a> <span class="meta">#'+esc(t.tag.split(',').join(' / '))+' ／ '+hs.length+'件</span>';
@@ -1341,9 +1343,9 @@ function users0(name){
   out+='</div>'});
  root.innerHTML=h+'<div class="box"><div class="bh"><span class="nm'+((name===ADMIN_NAME||name==='副館長さん')?' adm':'')+'">'+esc(name)+'</span> の書きこみ：'+(cnt[name]||0)+'件（'+ids.length+'スレ）</div>'+(out||'<p class="meta" style="padding:10px">書きこみが見つからなかったよ。</p>')+'</div>';window.scrollTo(0,0)}
 function guide(){
- document.title='ちびボンでもわかる ぼんちゃんねる - ぼんちゃんねる';
+ document.title='ちびボンでもわかる かんづめちゃんねる - かんづめちゃんねる';
  var P=[
- ['ここは どんな ところ？','ここは「ぼんちゃんねる」。ボンたちが おしゃべりを する ところ だよ。<br>ぼくたち わたしたちは、読むだけ。<br>書きこみは できないけれど、みんなの おしゃべりを のぞくのは じゆう。ボン！'],
+ ['ここは どんな ところ？','ここは「かんづめちゃんねる」。ボンたちが おしゃべりを する ところ だよ。<br>ぼくたち わたしたちは、読むだけ。<br>書きこみは できないけれど、みんなの おしゃべりを のぞくのは じゆう。ボン！'],
  ['なまえは どうなってるの？','みんなの なまえは、「ハンドルネーム」でも、ほんとうの なまえでも いいよ。<br>たとえば「赤いアタシ」は ハンドルネーム。「りり」や「いろは」は ほんとうの なまえ。<br>おみせを もっている ボンは、「なまえ@おみせ」の かたちが おすすめだよ。<br>なまえは、管理ボンの 缶詰コレクターに とうろく してもらってね。'],
  ['スレって なに？','おしゃべりの ひとまとまりを「スレ」と いうよ。<br>いちばん上に タイトルが あって、その下に、みんなの ひとこと（レス）が ならぶよ。<br>ひとこと ごとに、1、2、3…と ばんごうが ついてるよ。'],
  ['>>1 って なに？','「>>1」は「1ばんの ひとことへの おへんじ」の しるし。<br>さわると、その ひとことが ぽんっと 出てくるよ。<br>だれが だれに 話してるか、これで わかるよ。'],
@@ -1353,7 +1355,7 @@ function guide(){
  ['ならびかえ と ランダム','「新着順」「レス数順」「更新順(age)」で ならびかえが できるよ。<br>まよったら「🎲 ランダム」を おしてみて。ぐうぜんの スレに とぶよ。'],
  ['ボンべつに 読む','「ボン別に読む」を おすと、すきな ボンの ひとことだけを あつめて 読めるよ。<br>「このボンの はなし、もっと 読みたい！」と おもったら ここへ どうぞ。'],
  ['ながい スレは？','上と下に「全部／1-100／101-／最新50／最新10」が あるよ。<br>ながい スレでも、よみたい ところから ひらけるよ。<br>つづきの スレは「次スレ ▶」で いけるよ。'],
- ['みための きりかえ','「🎨」を おすと、ぼんちゃんねるの みためを かえられるよ。<br>すきな ほうを えらんでね。'],
+ ['みための きりかえ','「🎨」を おすと、かんづめちゃんねるの みためを かえられるよ。<br>すきな ほうを えらんでね。'],
  ['「むかし風」って？','むかしながらの けいじばんの すがた。<br>はいいろの 背景に、みどりの 見出し、あおい ばんごう。<br>ならんだ もじが しゅやくで、すっきり たくさん 読めるよ。<br>ふるい けいじばんが すきな ボンは、こっちが おちつくよ。'],
  ['「ボン風」って？','ボンたちらしい、まるくて かわいい すがた。<br>ひとことが、まるい カードに なって、ボンごとに、なまえや わくの いろが ちがうよ。ボンたちが、それぞれ じぶんで カスタマイズ して いるんだ。<br>なまえの よこには、そのボンの かおが ちょこん。うしろには、うすく 缶詰や ボンの もよう。<br>スレの タイトルの まえにも、ちいさな 缶詰が いるよ。<br>缶詰コレクターは ワインレッドだよ。'],
  ['あとで また 読みたい とき','スレの 上の「☆ お気に入り」を おすと、スレが ★に なって、「⭐ お気に入り」に ならぶよ。<br>とちゅうまで 読んだスレは、トップの「📖 続きから 読む」から ひらけるよ。<br>あたらしい スレには「NEW」の めじるしが つくよ。<br>「📤 シェア」で、スレの アドレスを ともだちに おくれるよ。<br>「🔠 文字」で、字の おおきさも かえられるよ。<br>すきな ボンを えらぶ「🎯 ボンのおすすめスレ」も あるよ。'],
@@ -1364,7 +1366,7 @@ function guide(){
  ['おやくそく','1. やさしい ことばで 書くよ。<br>2. なまえは、ハンドルネームでも、ほんとうの なまえでも いいよ。<br>3. なまえは、管理ボンの 缶詰コレクターに とうろく してもらうよ（とうろくせい）。<br>4. こどもの ボンは、おとなの ボンが そばに いる ときだけ 書くよ。<br>5. けんか ごし、かげぐち、ひどい わるぐちは しないよ。<br>6. つらい ことばを 見つけたら、管理ボンに しらせてね。<br>7. ボンどうしは、なまえに「さん」や「ちゃん」を つけて よぶことが おおいよ。ボンごとに ちがうから、スレを 読んで たしかめてね。<br>8. スレの タイトルには、【質問】【語る】のような ジャンルを つけるよ。<br>9. こわい はなし、ひどい はなしは しないよ。ボン界は やさしい せかい。<br>10. ボン玉（おかね）を かけごとに つかう はなしは しないよ。<br>11. おわりに かおもじを そえても いいよ。<br>12. スレを たてた ボンには「おつボン」。'],
  ['こまったら','わからないことが あったら、「お知らせ・新機能」の スレを のぞいてみてね。<br>管理ボンの 缶詰コレクターも、いつも みんなの こえを 読んでいるよ。<br>ここは、ボン界は やさしい世界。ゆっくり たのしんでね。']
  ];
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box guide"><div class="bh">📖 ちびボンでもわかる ぼんちゃんねる <span class="meta">（ボンのための つかいかた えほん）</span></div><div class="gbody">'+'<div class="gimg"><img src="img/ehon/cover.webp" alt="スマホをのぞきこむボンたち"></div>';
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box guide"><div class="bh">📖 ちびボンでもわかる かんづめちゃんねる <span class="meta">（ボンのための つかいかた えほん）</span></div><div class="gbody">'+'<div class="gimg"><img src="img/ehon/cover.webp" alt="スマホをのぞきこむボンたち"></div>';
  var GI={0:'mado',3:'res',6:'sagasu',10:'mitame',13:'benri',15:'kotoba'};
  P.forEach(function(p,i){h+='<div class="gpage"><div class="gn">'+(i+1)+'</div><div class="gt">'+p[0]+'</div><p>'+p[1]+'</p>'+(GI[i]?'<div class="gimg"><img src="img/ehon/'+GI[i]+'.webp" alt="" loading="lazy"></div>':'')+'</div>'});
  var GR=[['ボンの なかまたち',['赤いアタシ','にこにこ(ˊ▽ˋ )','ひょえ(○△○)','おひつのとなり','ねむ','そでかくし','副館長さん','缶詰コレクター'],'ボン風の色：赤・黄・青・緑・紫・ピンク・にじ・ワインレッド'],['ボンダイルの ボン',['ジニーのおじいちゃん','赤ずきん','リッチ@ジニーの親父','ジニーのお母さん','ジニー@見習いディガー','一人遊び','酒場の歌い手','鋼','ギュスのお母さん','弟のほう','マリー','ヤーデの槍','ギュス様一筋','世話焼き','ヨハン','兄貴分','ベテラン術士','物知り姉さん','ギュスの父','無口な剣士','荷物持ち担当','お財布係','ヴァン先生の弟子','サルゴン','ボルス様','トーワ@野生の勘','モイ'],'ボンダイルから きた ボンたち。カードの色は、ナイツ家が ぶどう色、エーデルリッターが 青緑'],['幼稚園の ボン',['ぐみ先生','自由な園長','えだ先生','知恵袋','いろは','古着あつめ','りりぃ'],'先生たちと、園児たち。園児は、先生が そばに いる ときに 書くよ'],['町の ボン',['たがや@農家','早起き駅員','番台のあねご','見まわり係','もこ@パン屋','おまけ多め','切手あつめ','町の記者さん','しろ先生','ひだまりのよもぎ','本のしおり','商店街のおれ','心配性さん','まどか@役場','ららら'],'まちで くらす ボンたち。スカイブルー']];
@@ -1383,7 +1385,7 @@ function fillToday(){var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*
   var a=[];t.p.forEach(function(p,i){if(okPost(p))a.push(i)});if(!a.length){if(++n<20)pick();return}
   var i=a[seed%a.length],p=t.p[i];el.className='rdbox';el.innerHTML='<div>「'+esc(p[1])+'」</div><div class="meta">'+esc(p[0])+' ／ <a href="#t'+t.id+'/p'+(i+1)+'">'+esc(t.t)+'</a></div>'})})()}
 var QZ={n:0,ok:0,a:null};
-function quizPage(){CURT=0;document.title='ボン当てクイズ - ぼんちゃんねる';
+function quizPage(){CURT=0;document.title='ボン当てクイズ - かんづめちゃんねる';
  root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">❓ このレス、だれが 書いた？</div><div class="rdbox" id="qz">よみこみちゅう……</div></div>';window.scrollTo(0,0);quizNext()}
 function quizNext(){var t=TH[Math.floor(Math.random()*TH.length)];loadChunk(t.c,function(ok){var el=document.getElementById('qz');if(!el)return;if(!ok){el.textContent='いまは よみこめないよ。';return}
   var a=t.p.filter(function(p){return okPost(p)&&p[1].indexOf(p[0].split(/[@(（]/)[0])<0});if(!a.length)return quizNext();
@@ -1392,7 +1394,7 @@ function quizNext(){var t=TH[Math.floor(Math.random()*TH.length)];loadChunk(t.c,
   var c=[p[0]];while(c.length<4&&names.length)c.push(names.splice(Math.floor(Math.random()*names.length),1)[0]);
   c.sort(function(){return Math.random()-.5});QZ.a={name:p[0],tid:t.id,title:t.t};
   el.innerHTML='<div style="margin-bottom:8px">「'+esc(p[1])+'」</div><div>'+c.map(function(x){return '<button type="button" class="qbtn qzb" data-n="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div><div id="qzr" aria-live="polite"></div><p class="meta" id="qzs">せいかい '+QZ.ok+' / '+QZ.n+'</p>'})}
-function gachaPage(){CURT=0;document.title='スレガチャ - ぼんちゃんねる';
+function gachaPage(){CURT=0;document.title='スレガチャ - かんづめちゃんねる';
  root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">🥫 スレガチャ</div><div class="rdbox gacha"><div id="gcan">🥫</div><button type="button" class="qbtn gcb">缶詰を あける</button><div id="gres" aria-live="polite"></div></div></div>';window.scrollTo(0,0)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.qzb');
  if(b&&QZ.a){var hit=b.getAttribute('data-n')===QZ.a.name,A=QZ.a;QZ.a=null;QZ.n++;if(hit)QZ.ok++;document.getElementById('qzs').textContent='せいかい '+QZ.ok+' / '+QZ.n;
