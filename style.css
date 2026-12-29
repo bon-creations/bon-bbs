@@ -269,3 +269,5 @@ body[data-oshi="niji"]{border-image:linear-gradient(90deg,#E5565B,#F2A53A,#F2D93
 .stbook{padding:10px 12px;border-bottom:1px dotted #D8C7A3}.sth{font-weight:bold;margin-bottom:6px}.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}.st{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px dashed #C9B48A;border-radius:50%;font-size:.75em;color:#8A775A}.st.on{border-style:solid;border-color:#7A2434;background:#FFF1F0;font-size:1.3em}body.dark .st.on{background:#33201F}
 .today{margin:0 0 12px}.qzb,.qznext,.gcb{margin:0 6px 6px 0;min-height:40px}.gacha{text-align:center}#gcan{font-size:72px;line-height:1.3}#gcan.shake{animation:gshake .7s}@keyframes gshake{20%{transform:rotate(-15deg)}40%{transform:rotate(15deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}}@media (prefers-reduced-motion:reduce){#gcan.shake{animation:none}}
 .qbtn{font:inherit;padding:6px 14px;border:1px solid #B5586B;border-radius:999px;background:#FFF8EA;color:#7A2434;cursor:pointer}body.dark .qbtn{background:#2A241E;color:#F0A3B0}
+
+body.honke .uchip .ge{display:none}
