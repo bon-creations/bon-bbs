@@ -298,3 +298,9 @@ body:not(.honke) .res .no{display:inline-block;min-width:22px;line-height:22px;p
 body:not(.honke) .res .no:after{content:""}
 body.dark:not(.honke) .res{background:#2A241E;border-color:#4A3E30}
 body.dark:not(.honke) .res .no{background:#C99A3A;color:#1E1A16}
+
+/* ---- 投稿日の刻印(ボン風だけ) ---- */
+.dt-b{display:none}
+body:not(.honke) .dt-h{display:none}
+body:not(.honke) .dt-b{display:inline-block;font-family:"DotGothic16",monospace;font-size:13px;letter-spacing:.06em;color:#4A3A30}
+body.dark:not(.honke) .dt-b{color:#D9CDBE}
