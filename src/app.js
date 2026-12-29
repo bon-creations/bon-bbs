@@ -449,6 +449,30 @@ document.addEventListener('click',function(e){var rn=e.target.closest&&e.target.
  [].forEach.call(document.querySelectorAll('#bbs-root .res'),function(r){r.classList.toggle('hi',on&&r.getAttribute('data-id')===id)});
  [].forEach.call(document.querySelectorAll('#bbs-root .idv'),function(s){s.setAttribute('data-on','')});if(on)v.setAttribute('data-on','1')});
 applyStyle();applyFs();applyLh();window.addEventListener('hashchange',function(){renderSide()});window.addEventListener('hashchange',route);route();renderSide();
+
+/* ===== 缶詰の見た目: 棚・値札・大容量・開けたて・ふた・空き缶・たたく音・缶の底 ===== */
+(function(){
+var root=document.getElementById('bbs-root');if(!root)return;
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,done='',base=0;
+function mk(cls,text){var e=document.createElement('span');e.className=cls;e.textContent=text;return e}
+var io=window.IntersectionObserver?new IntersectionObserver(function(a){a.forEach(function(x){var r=x.target;
+ if(x.isIntersecting){if(!r._lid){r._lid=1;if(!still&&!document.body.classList.contains('honke')){var l=mk('cx-lid','');r.appendChild(l);setTimeout(function(){l.remove()},900)}}}
+ else if(r._lid&&x.boundingClientRect.bottom<0&&!r._aki){r._aki=1;r.classList.add('aki');r.appendChild(mk('cx-aki','空き缶'))}})}):null;
+function deco(){
+ [].forEach.call(root.querySelectorAll('.tr:not([data-cx])'),function(row){var a=row.querySelector('a[href^="#t"]');if(!a)return;var id=+a.getAttribute('href').slice(2),t=TH.filter(function(x){return x.id===id})[0];if(!t)return;
+  row.setAttribute('data-cx',canOf(t.p[0][0]));if(t.p.length>=40)a.appendChild(mk('cx-big','大容量'))});
+ var rs=root.querySelectorAll('.res[id^="r"]');if(!rs.length||!root.querySelector('.tsrch'))return;
+ var key=location.hash+'|'+CURT;
+ if(done!==key){done=key;var m=lsGet('bbsCanSeen',{});base=m[CURT]||0}
+ var max=0;
+ [].forEach.call(rs,function(r){var n=+r.id.slice(1);if(n>max)max=n;if(r._cx)return;r._cx=1;if(base&&n>base)r.appendChild(mk('cx-new','開けたて'));if(io)io.observe(r)});
+ var m2=lsGet('bbsCanSeen',{});if(max>(m2[CURT]||0)){m2[CURT]=max;lsSet('bbsCanSeen',m2)}
+ var last=rs[rs.length-1];if(!root.querySelector('.cx-bottom')){var b=document.createElement('div');b.className='cx-bottom';b.textContent='缶の底';last.parentNode.insertBefore(b,last.nextSibling)}
+}
+new MutationObserver(deco).observe(root,{childList:true,subtree:true});deco();
+document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.otsu');if(!o||document.body.classList.contains('honke')||!o.classList.contains('on'))return;
+ var s=mk('cx-kan',['カンッ！','コンッ！','カーン！'][Math.floor(Math.random()*3)]);s.style.left=(e.pageX-30)+'px';s.style.top=(e.pageY-40)+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},900)});
+})();
 /* リンクをコピー(いまのページ・スレのアドレス) */
 (function(){var hd=document.querySelector('header');if(!hd)return;
 var b=document.createElement('button');b.type='button';b.id='copylink';b.innerHTML=BI('link');b.setAttribute('aria-label','このページのリンクをコピー');
