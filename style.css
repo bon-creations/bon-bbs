@@ -289,10 +289,10 @@ body.honke .box:not(.hotbox)>.tll .tr>a::before{counter-increment:sure;content:c
 .ad.adslim .adl{top:2px;left:2px;font-size:.6em}
 
 /* ---- ボン風を缶詰ラベルに ---- */
-body:not(.honke) .ttl:has(~.tsrch){margin:6px 0 10px;padding:16px 12px 10px;text-align:center;background:#722F37;color:#FFF6E3;border-left:0;border-top:5px double #F2C14E;border-bottom:5px double #F2C14E;border-radius:4px;line-height:1.5;position:relative}
-body:not(.honke) .ttl:has(~.tsrch)::before{content:"ぼんちゃんねる缶";display:block;font-size:.65em;font-weight:normal;letter-spacing:.15em;margin-bottom:2px}
-body:not(.honke) .ttl:has(~.tsrch) .meta{display:block;color:#F6DFC0;font-size:.7em;font-weight:normal}
-body:not(.honke) .ttl:has(~.tsrch) .rdm{font-size:.7em}
+/* 缶の絵(img/canlabel.webp)の胴だけを、題の長さに合わせて縦にのばす */
+body:not(.honke) .ttl:has(~.tsrch){position:relative;margin:10px 0 40px;padding:0;min-height:36px;border-style:solid;border-color:transparent;border-width:74px 0 53px;border-image:url(img/canlabel.webp) 161 0 114 0 fill / 74px 0 53px 0 stretch;text-align:center;color:#FFF6E3;font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:17px;line-height:1.5;text-wrap:balance}
+body:not(.honke) .ttl:has(~.tsrch) .meta{position:absolute;left:0;right:0;top:calc(100% + 56px);color:#75634D;font-size:13px;font-weight:400;font-family:sans-serif}
+body.dark:not(.honke) .ttl:has(~.tsrch) .meta{color:#C8C0B2}
 body:not(.honke) .res{border-left:1px solid #B9B9B9;border-right:1px solid #B9B9B9;border-bottom:2px dashed #D9B98A;background:#FFF6E3}
 body:not(.honke) .res .no{display:inline-block;min-width:22px;line-height:22px;padding:0 3px;border-radius:999px;background:#F2C14E;color:#3A2A1E;text-align:center}
 body:not(.honke) .res .no:after{content:""}
