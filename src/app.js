@@ -482,7 +482,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(a){a.forEac
 function deco(){
  [].forEach.call(root.querySelectorAll('.tr:not([data-cx])'),function(row){var a=row.querySelector('a[href^="#t"]');if(!a)return;var id=+a.getAttribute('href').slice(2),t=TH.filter(function(x){return x.id===id})[0];if(!t)return;
   row.setAttribute('data-cx',canOf(t.p[0][0]));if(t.p.length>=40)a.appendChild(mk('cx-big','大容量'))});
- [].forEach.call(root.querySelectorAll('.tr[data-cx] .meta:not([data-age])'),function(m){m.setAttribute('data-age','1');var d=m.textContent.match(/最終 (\d+)\/(\d+)/);if(!d)return;var now=new Date(),x=new Date(now.getFullYear(),d[1]-1,+d[2]);if(x-now>2*864e5)x.setFullYear(x.getFullYear()-1);if(now-x>180*864e5)m.parentNode.appendChild(mk('cx-old','熟成中'))});
+ [].forEach.call(root.querySelectorAll('.tr[data-cx] .meta:not([data-age])'),function(m){m.setAttribute('data-age','1');var d=m.textContent.match(/最終 (\d+)\/(\d+)/);if(!d)return;var now=new Date(),x=new Date(now.getFullYear(),d[1]-1,+d[2]);if(x-now>2*864e5)x.setFullYear(x.getFullYear()-1);if(now-x>90*864e5)m.parentNode.appendChild(mk('cx-old','熟成中'))});
  [].forEach.call(root.querySelectorAll('p.meta:not(.cx-empty)'),function(p){if(p.textContent.indexOf('見つからなかった')>=0){p.classList.add('cx-empty')}});
  var rs=root.querySelectorAll('.res[id^="r"]');if(!rs.length||!root.querySelector('.tsrch'))return;
  var key=location.hash+'|'+CURT;
@@ -552,7 +552,7 @@ function secret(){
  var w=el('div','position:fixed;inset:0;z-index:9999;background:rgba(46,36,28,.6);display:flex;align-items:center;justify-content:center;padding:20px');
  var c=el('div','max-width:340px;width:100%;padding:18px 16px;line-height:2;'+CARD);
  c.appendChild(el('b','display:block;margin-bottom:6px','缶詰コレクターの ひとりごと'));
- ['だれも 見てないよね。付箋が 足りない','今日の 缶は まだ 開けてない','きょうも 書いてくれて ありがとう'].forEach(function(t){c.appendChild(el('p','margin:4px 0',t))});
+ ['だれも 見ていませんよね。付箋が 足りません','今日の 缶は まだ 開けていません','きょうも 書いてくださって ありがとうございます'].forEach(function(t){c.appendChild(el('p','margin:4px 0',t))});
  var b=el('button','margin-top:10px;padding:6px 20px;border:1px solid #722F37;border-radius:999px;background:#fff;color:#722F37','とじる');b.type='button';c.appendChild(b);w.appendChild(c);document.body.appendChild(w);
  w.addEventListener('click',function(e){if(e.target===w||e.target===b)w.remove()});
 }
