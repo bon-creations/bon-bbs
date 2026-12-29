@@ -394,7 +394,9 @@ function guide(){
  ['あとで また 読みたい とき','スレの 上の「☆ お気に入り」を おすと、スレが ★に なって、「⭐ お気に入り」に ならぶよ。<br>とちゅうまで 読んだスレは、トップの「📖 続きから 読む」から ひらけるよ。<br>あたらしい スレには「NEW」の めじるしが つくよ。<br>「📤 シェア」で、スレの アドレスを ともだちに おくれるよ。<br>「🔠 文字」で、字の おおきさも かえられるよ。<br>すきな ボンを えらぶ「🎯 ボンのおすすめスレ」も あるよ。'],
  ['スレの なかを さがす・読んだしるし・おつボン','スレを ひらくと、タイトルの 下に「🔍 このスレの中をさがす」が あるよ。ことばを 入れると、あった ところに きいろい しるしが つくよ。▼▲で つぎへ いけるよ。<br>さいごまで 読んだスレには「✔」が つくよ。「📗 読んだ記録」で、いくつ 読んだか みられるよ。<br>すきな ひとことには「🤍 おつボン」を おしてね。「💛 おつボンしたレス」に あつまるよ。<br>ぜんぶ、じぶんの たんまつに だけ のこるよ。'],
  ['ホームがめんに おく','ホームがめんに ついかすると、アプリみたいに ひらけるよ。<br>アプリの ときは「◀ もどる」「すすむ ▶」の ボタンが でるよ。'],
- ['ボンの ことば','おどろいたときは「ボン！？」、ふしぎなときは「ボン？」、しょんぼりは「しょボン」、ごはんは「ボーン！」。<br>スレを たてたら「おつボン」と いってもらえるよ。<br>かおもじ (・ω・) を つかっても いいよ。'],
+ ['かんづめの ことば（ボン風）','<span class="cx-keep">缶詰棚 … スレの 一覧だよ。<br>入荷 … あたらしく 来た ものだよ。<br>食べる … 読む ことだよ。食べた レスは「空き缶」に なるよ。<br>備蓄 … おいしかった レスを とっておくよ。「備蓄棚」に ならぶよ。<br>とっておき … お気に入りだよ。<br>おやつにとっておく … あとで 読む ことだよ。<br>ごちそうさま帳 … 読んだ 記録だよ。</span>'],
+['缶の しるしと しかけ','<span class="cx-keep">缶の 色で、どんな 住人かが わかるよ。<br>開けたて … まえに 来たあとで ふえた レスだよ。<br>熟成中 … しばらく 書きこみが ない スレだよ。<br>大容量 … レスが たくさん ある スレだよ。<br>レア缶 … たまに ある 金の 缶だよ。<br>さいごまで 読むと、缶が つみあがるよ。</span>'],
+['ボンの ことば','おどろいたときは「ボン！？」、ふしぎなときは「ボン？」、しょんぼりは「しょボン」、ごはんは「ボーン！」。<br>スレを たてたら「おつボン」と いってもらえるよ。<br>かおもじ (・ω・) を つかっても いいよ。'],
  ['板（カテゴリ）って なに？','スレは「板」ごとに わかれてるよ。トップで えらぶと、その板の スレだけ 見られるよ。<br><b>ほっぺ</b>：ほっぺの はなし。<br><img class="bico" src="img/board/gohan.webp" alt="" width="22" height="22"> <b>ごはん</b>：おにぎりや おやつの はなし。<br><img class="bico" src="img/board/kurashi.webp" alt="" width="22" height="22"> <b>暮らし</b>：まいにちの こと、ふつうの おしゃべり。<br><img class="bico" src="img/board/ouchi.webp" alt="" width="22" height="22"> <b>おうち・おへや</b>：おうちの なかの こと。<br><img class="bico" src="img/board/oshigoto.webp" alt="" width="22" height="22"> <b>おしごと</b>：おみせや おしごとの はなし。<br><img class="bico" src="img/board/kisetsu.webp" alt="" width="22" height="22"> <b>季節・行事</b>：クリスマス、お正月など、その ときの できごと。<br><img class="bico" src="img/board/odekake.webp" alt="" width="22" height="22"> <b>おでかけ・町あるき</b>：町や 旅の おはなし。<br><img class="bico" src="img/board/uwasa.webp" alt="" width="22" height="22"> <b>町のうわさ</b>：町の ニュースや うわさ。<br><img class="bico" src="img/board/asobi.webp" alt="" width="22" height="22"> <b>あそび・クイズ</b>：しりとり、なぞなぞ、みんなで あそぶ こと。<br><img class="bico" src="img/board/uta.webp" alt="" width="22" height="22"> <b>うた・おんがく</b>：うたや おんがくの はなし。<br><img class="bico" src="img/board/kaomoji.webp" alt="" width="22" height="22"> <b>顔文字・ことば</b>：ことばや 顔文字、ハンドルネームの はなし。<br>🍑 <b>ボンのからだ</b>：ほっぺや ぷるぷるなど、ボンの からだの こと。<br>💗 <b>愛でる</b>：かわいい ところを みんなで めでる スレ。<br>❓ <b>質問ある？</b>：ボンに ききたい ことを あつめる スレ。<br>🗣 <b>語るスレ</b>：じっくり おもいでや おもいを かたる スレ。<br>🆘 <b>こまりごと・相談</b>：こまった ときの そうだん。<br>📖 <b>解説</b>：ものしりの ボンが、ていねいに おしえてくれる スレ。<br>📚 <b>小説・絵本</b>：博物館の おはなしや 絵本の かんそう。<br>🏜 <b>ボンダイル</b>：ボンダイルから きた ボンたちの はなし。<br>🧸 <b>ちびボンのへや</b>：ちび・のびのび・きらきらボン期の ボンだけが、おとなの ボンなしで 書きこめる 板。おとなの ボンは 見るだけだよ。<br>🍶 <b>おとなの遊戯</b>：おとなボン期いじょうの ボンだけが 書きこめる 板。景品や ちいさな 賭けごとの はなしは、ここだけ。子どもボンは 見るだけだよ。<br>📘 <b>ボンペディア</b>：ボン界の 百科事典の はなし。<br>🥫 <b>管理ボン</b>：缶詰コレクター（管理ボン）からの スレ。<br>🔔 <b>お知らせ・新機能</b>：あたらしい きのうや おしらせ。'],
  ['おやくそく','1. やさしい ことばで 書くよ。<br>2. なまえは、ハンドルネームでも、ほんとうの なまえでも いいよ。<br>3. なまえは、管理ボンの 缶詰コレクターに とうろく してもらうよ（とうろくせい）。<br>4. こどもの ボンは、おとなの ボンが そばに いる ときだけ 書くよ。<br>5. けんか ごし、かげぐち、ひどい わるぐちは しないよ。<br>6. つらい ことばを 見つけたら、管理ボンに しらせてね。<br>7. ボンどうしは、なまえに「さん」や「ちゃん」を つけて よぶことが おおいよ。ボンごとに ちがうから、スレを 読んで たしかめてね。<br>8. スレの タイトルには、【質問】【語る】のような ジャンルを つけるよ。<br>9. こわい はなし、ひどい はなしは しないよ。ボン界は やさしい せかい。<br>10. ボン玉（おかね）を かけごとに つかう はなしは しないよ。<br>11. おわりに かおもじを そえても いいよ。<br>12. スレを たてた ボンには「おつボン」。'],
  ['こまったら','わからないことが あったら、「お知らせ・新機能」の スレを のぞいてみてね。<br>管理ボンの 缶詰コレクターも、いつも みんなの こえを 読んでいるよ。<br>ここは、ボン界は やさしい世界。ゆっくり たのしんでね。']
@@ -452,7 +454,7 @@ applyStyle();applyFs();applyLh();window.addEventListener('hashchange',function()
 
 /* ===== ボン風だけ: 画面の「読む」を「食べる」に(本文・スレ名・名前は そのまま) ===== */
 (function(){
-var SKIP='.bd,.nm,.ttl,.notice,script,style,textarea';
+var SKIP='.cx-keep,.bd,.nm,.ttl,.notice,script,style,textarea';
 var R=[[/おつボンしたレス/g,'備蓄棚'],[/スレ(ッド)?一覧/g,'缶詰棚'],[/新着/g,'入荷'],[/書き?[こ込]む/g,'缶に詰める'],[/レス数/g,'缶数'],[/(\d\s*)レス/g,'$1缶'],[/お気に入り/g,'とっておき'],[/あとで読む中/g,'おやつにとっておき中'],[/あとで読む/g,'おやつにとっておく'],[/読んだ記録/g,'ごちそうさま帳'],[/検索(?!に)/g,'棚をさがす'],[/おつボン(?=したレス|！|$)/g,'備蓄'],[/つまみ読み/g,'つまみ食い'],[/未読/g,'まだ食べてない'],[/読め(?=[るたなまず])/g,'食べられ'],[/読んで/g,'食べて'],[/読んだ/g,'食べた'],[/読む/g,'食べる'],[/読もう/g,'食べよう'],[/読ま/g,'食べ'],[/読み(?!こ|込|上)/g,'食べ']];
 function conv(s){return s.split('付箋を読んだボン').map(function(x){R.forEach(function(r){x=x.replace(r[0],r[1])});return x}).join('付箋を読んだボン')}
 function node(n){
@@ -480,13 +482,19 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(a){a.forEac
 function deco(){
  [].forEach.call(root.querySelectorAll('.tr:not([data-cx])'),function(row){var a=row.querySelector('a[href^="#t"]');if(!a)return;var id=+a.getAttribute('href').slice(2),t=TH.filter(function(x){return x.id===id})[0];if(!t)return;
   row.setAttribute('data-cx',canOf(t.p[0][0]));if(t.p.length>=40)a.appendChild(mk('cx-big','大容量'))});
+ [].forEach.call(root.querySelectorAll('.tr[data-cx] .meta:not([data-age])'),function(m){m.setAttribute('data-age','1');var d=m.textContent.match(/最終 (\d+)\/(\d+)/);if(!d)return;var now=new Date(),x=new Date(now.getFullYear(),d[1]-1,+d[2]);if(x-now>2*864e5)x.setFullYear(x.getFullYear()-1);if(now-x>180*864e5)m.parentNode.appendChild(mk('cx-old','熟成中'))});
+ [].forEach.call(root.querySelectorAll('p.meta:not(.cx-empty)'),function(p){if(p.textContent.indexOf('見つからなかった')>=0){p.classList.add('cx-empty')}});
  var rs=root.querySelectorAll('.res[id^="r"]');if(!rs.length||!root.querySelector('.tsrch'))return;
  var key=location.hash+'|'+CURT;
  if(done!==key){done=key;var m=lsGet('bbsCanSeen',{});base=m[CURT]||0}
  var max=0;
- [].forEach.call(rs,function(r){var n=+r.id.slice(1);if(n>max)max=n;if(r._cx)return;r._cx=1;if(base&&n>base)r.appendChild(mk('cx-new','開けたて'));if(io)io.observe(r)});
+ [].forEach.call(rs,function(r){var n=+r.id.slice(1);if(n>max)max=n;if(r._cx)return;r._cx=1;
+  if((CURT*131+n*37)%41===0&&!/can-(kin|gunyo)/.test(r.className)){r.className=r.className.replace(/\bcan-\w+/,'can-kin');r.appendChild(mk('cx-rare','レア缶'))}
+  if(base&&n>base)r.appendChild(mk('cx-new','開けたて'));if(io)io.observe(r)});
  var m2=lsGet('bbsCanSeen',{});if(max>(m2[CURT]||0)){m2[CURT]=max;lsSet('bbsCanSeen',m2)}
- var last=rs[rs.length-1];if(!root.querySelector('.cx-bottom')){var b=document.createElement('div');b.className='cx-bottom';b.textContent='缶の底';last.parentNode.insertBefore(b,last.nextSibling)}
+ var last=rs[rs.length-1];if(!root.querySelector('.cx-bottom')){var b=document.createElement('div');b.className='cx-bottom';b.textContent='缶の底';last.parentNode.insertBefore(b,last.nextSibling);
+  var st=document.createElement('div');st.className='cx-stack';var left=Math.min(rs.length,36),w=8;while(left>0){var row=document.createElement('div');for(var k=0;k<Math.min(w,left);k++)row.appendChild(document.createElement('i'));st.insertBefore(row,st.firstChild);left-=w;w--}
+  st.appendChild(mk('cx-count',rs.length+'缶 食べた！'));b.parentNode.insertBefore(st,b.nextSibling)}
 }
 new MutationObserver(deco).observe(root,{childList:true,subtree:true});deco();
 document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.otsu');if(!o||document.body.classList.contains('honke')||!o.classList.contains('on'))return;
