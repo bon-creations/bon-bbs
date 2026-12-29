@@ -328,7 +328,5 @@ body:not(.honke) .res.can-gunyo .nm{color:#3F2E24!important}
 /* ---- 本文は缶詰のラベル風。ほかの字は刻印とそろえる(ボン風だけ) ---- */
 body:not(.honke) .res[class*="can-"],body:not(.honke) .res[class*="can-"] *:not(.bd):not(.bd *){font-family:"DotGothic16",monospace}
 body:not(.honke) .res[class*="can-"] .bd{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:17px;line-height:1.7;text-align:left;background:#FFFDF6;border:2px solid #722F37;border-radius:2px;box-shadow:0 0 0 3px #FFFDF6,0 0 0 5px #E5B23C;padding:10px 12px;margin:12px 4px}
-body:not(.honke) .res[class*="can-"] .bd::before{content:"品名　" attr(data-hin);display:block;font-family:"DotGothic16",monospace;font-size:11px;font-weight:400;line-height:1.4;letter-spacing:.08em;color:#722F37;border-bottom:1px solid #722F37;padding-bottom:3px;margin-bottom:6px}
 body:not(.honke) .res[class*="can-"] .bd,body:not(.honke) .res[class*="can-"] .bd *,body:not(.honke) .res.can-niku .bd.bd.bd.bd,body:not(.honke) .res.can-niku .bd.bd.bd.bd *{color:#2A1D14!important}
 body:not(.honke) .res[class*="can-"] .bd a,body:not(.honke) .res.can-niku .bd.bd.bd.bd a{color:#1F55A8!important}
-body:not(.honke) .res[class*="can-"] .bd::before,body:not(.honke) .res.can-niku .bd.bd.bd.bd::before{color:#722F37!important}
