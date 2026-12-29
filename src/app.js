@@ -235,6 +235,11 @@ function postHtml(t,i,p){
  var rp=ctx.refs[n]?'<div class="rp"><a href="javascript:void(0)" class="rpl" data-r="'+ctx.refs[n].join(',')+'">返信('+ctx.refs[n].length+')</a></div>':'';
  var bc=BCOL[p[0]]||(p[0]==='ななしボン'?'nn':'ot');var fc=BFACE[p[0]]&&p[0].indexOf(BFACE[p[0]])<0?' <span class="fc">'+BFACE[p[0]]+'</span>':'';
  return '<div class="res bc-'+bc+'"'+(NCOL[p[0]]?' style="--nc:'+NCOL[p[0]]+'"':'')+' id="r'+n+'" data-id="'+id+'"><span class="no">'+n+'</span> 名前：<a class="nm'+((p[0]===ADMIN_NAME||p[0]==='副館長さん')?' adm':'')+'" href="#u/'+encodeURIComponent(p[0])+'" title="このボンの書きこみを読む">'+esc(p[0])+'</a>'+(p[0]===ADMIN_NAME?' <span class="trip">◆KanChoU.5g</span>':p[0]==='副館長さん'?' <span class="trip">◆NijiBon.Xw</span>':'')+fc+' <span class="meta">投稿日：'+tm(t.id,i)+' '+idh+'</span> <a href="#" class="imgb" data-t="'+t.id+'" data-n="'+n+'" title="このレスを画像にする">📷</a>'+'<div class="bd">'+body+'</div>'+rp+otsuHtml(t.id,n)+'</div>'}
+var SP='https://bon-creations.github.io/bonpedia/audio/',SM='https://bon-creations.github.io/museum/';
+function songsFor(id){var L=['ボンボンライフ',SP+'bonlife.mp3'],M=['ちいさな迷子',SP+'maigo.mp3'];
+var C=[['ボンはひょえボン','hyoe'],['アタシはアタシ','oko'],['きらきら・ハーモニー','niko'],['おかわり、いいよ','mogu'],['ゆめのなかであおう','nemu'],['ことばのページ','tere'],['刻め、年代記','niji'],['ふらりと入ってください','sakusha']].map(function(x){return [x[0],SP+x[1]+'-charasong.mp3']});
+return {131:C,360:[['我らの大地','https://youtu.be/m76fNO5WUz4']],361:[['BON MEMORIA','https://youtu.be/ej6Iek9wujo']],362:[L],363:[M],364:[['小さな冒険者',SM+'theme_jinny.mp3']],446:[L]}[id]||null}
+function songHtml(id){var a=songsFor(id);if(!a)return '';return '<div class="box"><div class="bh">🎵 この曲を 聴く</div>'+a.map(function(x){return '<div style="padding:6px 10px">'+esc(x[0])+(/\.mp3$/.test(x[1])?'<audio controls preload="none" src="'+x[1]+'" style="display:block;width:100%;margin-top:4px"></audio>':' <a href="'+x[1]+'" target="_blank" rel="noopener" class="ext">▶ YouTubeで聴く</a>')+'</div>'}).join('')+'</div>'}
 function navHtml(t,mode,bot){
  var n=t.p.length,h='<div'+(bot?' id="bottom"':'')+' class="nav"><a href="#">■ 板にもどる</a> <a href="#t'+t.id+'">全部</a>';
  for(var a=1,k=0;a<=n&&k<8;a+=100,k++){h+=' <a href="#t'+t.id+'/r'+a+'-'+Math.min(n,a+99)+'">'+a+'-'+Math.min(n,a+99)+'</a>'}
@@ -339,7 +344,7 @@ function show0(id,mode){
  document.title=t.t+' - ぼんちゃんねる';
  mkctx(t);var from=0,jump=0;if(mode==='l10')from=Math.max(0,t.p.length-10);else if(mode==='l50')from=Math.max(0,t.p.length-50);else if(mode&&mode.charAt(0)==='p')jump=+mode.slice(1);var to=t.p.length;if(mode&&mode.charAt(0)==='r'){var rg=mode.slice(1).split('-');from=Math.max(0,(+rg[0]||1)-1);if(rg[1])to=Math.min(t.p.length,+rg[1])}
  CURT=t.id;var _rp=posAll()[t.id],_bn='';if(!mode&&_rp&&_rp[0]>=2&&_rp[0]<t.p.length)_bn='<div class="resume">📖 前は &gt;&gt;'+_rp[0]+' まで読んだよ。 <a href="#t'+t.id+'/p'+_rp[0]+'">つづきから読む</a></div>';
- var h=_bn+navHtml(t,mode)+'<h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag.split(',').join(' / '))+'</span>'+(isRead(t.id)?' <span class="rdm">✔ 読んだ</span>':'')+'</h2>'+tsrchHtml()+adHtml(t.id,1);
+ var h=_bn+navHtml(t,mode)+songHtml(t.id)+'<h2 class="ttl">'+esc(t.t)+' <span class="meta">('+t.p.length+') #'+esc(t.tag.split(',').join(' / '))+'</span>'+(isRead(t.id)?' <span class="rdm">✔ 読んだ</span>':'')+'</h2>'+tsrchHtml()+adHtml(t.id,1);
  for(var i=from;i<to;i++)h+=postHtml(t,i,t.p[i]);h+=adHtml(t.id+1,1);h+=relHtml(t);
  h+=(t.p.length>=900?'<p class="meta" style="margin:8px 0">このスレッドは900レスを超えました。1000で書きこめなくなるので、次スレの用意をおねがいします。</p>':'')+navHtml(t,mode,1)+'<p class="meta" style="margin:10px 0">※このスレッドは、みる専用です。書きこみはできません。</p>';
  root.innerHTML=h;window.scrollTo(0,0);if(jump){var el=document.getElementById('r'+jump);if(el){el.classList.add('flash');el.scrollIntoView({block:'center'})}}setTimeout(trackPos,300)}
