@@ -492,7 +492,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(a){a.forEac
  else if(r._lid&&x.boundingClientRect.bottom<0&&!r._aki){r._aki=1;r.classList.add('aki');r.appendChild(mk('cx-aki','空き缶'))}})}):null;
 function deco(){
  [].forEach.call(root.querySelectorAll('.tr:not([data-cx])'),function(row){var a=row.querySelector('a[href^="#t"]');if(!a)return;var id=+a.getAttribute('href').slice(2),t=TH.filter(function(x){return x.id===id})[0];if(!t)return;
-  row.setAttribute('data-cx',canOf(t.p[0][0]));if(t.p.length>=40)a.appendChild(mk('cx-big','大容量'))});
+  row.setAttribute('data-cx',canOf(t.p[0][0]));var bc=BOARDC[t.tag.split(',')[0]];if(bc){row.style.setProperty('--bc',bc);row.classList.add('cx-tint')}if(t.p.length>=40)a.appendChild(mk('cx-big','大容量'))});
  [].forEach.call(root.querySelectorAll('.tr[data-cx] .meta:not([data-age])'),function(m){m.setAttribute('data-age','1');var d=m.textContent.match(/最終 (\d+)\/(\d+)/);if(!d)return;var now=new Date(),x=new Date(now.getFullYear(),d[1]-1,+d[2]);if(x-now>2*864e5)x.setFullYear(x.getFullYear()-1);if(now-x>90*864e5)m.parentNode.appendChild(mk('cx-old','熟成中'))});
  [].forEach.call(root.querySelectorAll('p.meta:not(.cx-empty)'),function(p){if(p.textContent.indexOf('見つからなかった')>=0){p.classList.add('cx-empty')}});
  var rs=root.querySelectorAll('.res[id^="r"]');if(!rs.length||!root.querySelector('.tsrch'))return;
