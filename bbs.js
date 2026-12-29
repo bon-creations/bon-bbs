@@ -1330,7 +1330,7 @@ function navHtml(t,mode,bot){
  if(n>800)h+=' …';
  h+=' <a href="#t'+t.id+'/l50">最新50</a> <a href="#t'+t.id+'/l10">最新10</a> '+(bot?'<a href="#top">▲上へ</a>':'<a href="#bottom">▼下へ</a>')+' <a href="#" class="rnd">🎲 ランダム</a> <a href="#" class="stylebtn">🎨 '+(STYLEH?'缶詰風にする':'むかし風にする')+'</a> <a href="#" class="favbtn'+(isFav(t.id)?' on':'')+'" data-t="'+t.id+'">'+(isFav(t.id)?'★ お気に入り中':'☆ お気に入り')+'</a> <a href="#" class="laterbtn'+(isLater(t.id)?' on':'')+'" data-t="'+t.id+'">'+(isLater(t.id)?'✔ あとで読む中':'🕑 あとで読む')+'</a> <a href="#" class="readbtn'+(isRead(t.id)?' on':'')+'" data-t="'+t.id+'">'+(isRead(t.id)?'✔ 読んだ':'☐ 読んだことにする')+'</a> <a href="#" class="sharebtn" data-t="'+t.id+'">📤 シェア</a> '+partNav(t)+'</div>';
  return h}
-var STYLEH=false;try{STYLEH=localStorage.getItem('bbsStyle')==='honke'}catch(e){}
+var STYLEH=true;try{STYLEH=localStorage.getItem('bbsStyle')!=='bon'}catch(e){}
 function applyStyle(){document.body.classList.toggle('honke',STYLEH)}
 function renderSide(){var sd=document.getElementById('side');if(!sd)return;var cnt={},order=[];TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
  var cur=(location.hash.match(/^#c\/(.+)$/)||[])[1];cur=cur?decodeURIComponent(cur):'';
