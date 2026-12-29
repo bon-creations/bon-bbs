@@ -474,7 +474,7 @@ var root=document.getElementById('bbs-root');if(!root)return;
 var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,done='',base=0;
 function mk(cls,text){var e=document.createElement('span');e.className=cls;e.textContent=text;return e}
 var io=window.IntersectionObserver?new IntersectionObserver(function(a){a.forEach(function(x){var r=x.target;
- if(x.isIntersecting){if(!r._lid){r._lid=1;if(!still&&!document.body.classList.contains('honke')){var l=mk('cx-lid','');r.appendChild(l);setTimeout(function(){l.remove()},900)}}}
+ if(x.isIntersecting){r._lid=1}
  else if(r._lid&&x.boundingClientRect.bottom<0&&!r._aki){r._aki=1;r.classList.add('aki');r.appendChild(mk('cx-aki','空き缶'))}})}):null;
 function deco(){
  [].forEach.call(root.querySelectorAll('.tr:not([data-cx])'),function(row){var a=row.querySelector('a[href^="#t"]');if(!a)return;var id=+a.getAttribute('href').slice(2),t=TH.filter(function(x){return x.id===id})[0];if(!t)return;

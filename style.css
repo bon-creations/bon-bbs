@@ -332,7 +332,7 @@ body:not(.honke) .res[class*="can-"] .bd,body:not(.honke) .res[class*="can-"] .b
 body:not(.honke) .res[class*="can-"] .bd a,body:not(.honke) .res.can-niku .bd.bd.bd.bd a{color:#1F55A8!important}
 
 /* ---- 缶詰の棚としかけ(ボン風だけ) ---- */
-.cx-big,.cx-new,.cx-aki,.cx-lid,.cx-kan,.cx-bottom{display:none}
+.cx-big,.cx-new,.cx-aki,.cx-kan,.cx-bottom{display:none}
 body:not(.honke) .tr[data-cx]{position:relative;padding:10px 8px 12px 66px;min-height:64px;border-bottom:8px solid #B9844C;box-shadow:0 3px 0 #8A5A2E,0 7px 8px -4px rgba(60,35,10,.35);margin-bottom:8px}
 body:not(.honke) .tr[data-cx]::before{content:"";position:absolute;left:6px;bottom:0;width:54px;height:56px;background:url(img/can_saba.webp) center bottom/100% 100% no-repeat}
 body:not(.honke) .tr[data-cx="sekihan"]::before{background-image:url(img/can_sekihan.webp)}
@@ -347,8 +347,6 @@ body:not(.honke) .res[class*="can-"]{position:relative}
 body:not(.honke) .cx-new{display:block;position:absolute;right:-2px;top:-10px;z-index:3;font-size:12px;font-weight:700;color:#722F37;background:#FFD94A;border:2px solid #722F37;border-radius:999px;padding:1px 10px;transform:rotate(7deg)}
 body:not(.honke) .res.aki{filter:saturate(.3) drop-shadow(0 2px 2px rgba(60,35,10,.2))}
 body:not(.honke) .cx-aki{display:block;position:absolute;right:10px;bottom:2px;z-index:3;font-size:11px;color:#555;border:1.5px dashed #777;border-radius:4px;padding:0 6px;background:#fff;transform:rotate(-6deg)}
-body:not(.honke) .cx-lid{display:block;position:absolute;left:8%;right:8%;top:-6px;height:30px;border-radius:50%;background:linear-gradient(#f4f6f8,#aab2ba);border:2px solid #7d858d;pointer-events:none;z-index:4;transform-origin:50% 0;animation:cxlid .9s ease-in forwards}
-@keyframes cxlid{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-34px) rotateX(75deg)}}
 body:not(.honke) .cx-kan{display:block;position:absolute;z-index:9999;pointer-events:none;font-size:22px;font-weight:700;color:#722F37;text-shadow:0 0 4px #fff,0 0 4px #fff;animation:cxkan .9s ease-out forwards}
 @keyframes cxkan{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.2) rotate(-8deg)}100%{opacity:0;transform:translateY(-30px)}}
 body:not(.honke) .cx-bottom{display:block;margin:4px auto 16px;width:78%;padding:14px 0;text-align:center;font-family:"DotGothic16",monospace;color:#6b737b;border-radius:50%;border:3px solid #8d959d;background:repeating-radial-gradient(ellipse,#e9edf0 0 6px,#c3cad1 6px 9px)}
