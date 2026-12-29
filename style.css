@@ -304,3 +304,31 @@ body.dark:not(.honke) .res .no{background:#C99A3A;color:#1E1A16}
 body:not(.honke) .dt-h{display:none}
 body:not(.honke) .dt-b{display:inline-block;font-family:"DotGothic16",monospace;font-size:13px;letter-spacing:.06em;color:#4A3A30}
 body.dark:not(.honke) .dt-b{color:#D9CDBE}
+
+/* ---- レスを缶に(ボン風だけ)。絵の胴だけを、本文の長さに合わせて縦にのばす ---- */
+body:not(.honke) .res[class*="can-"]{margin:8px 4px;padding:0 18px;background:none;box-shadow:none;border-style:solid;border-color:transparent;border-width:36px 0 30px;border-radius:0;border-image-slice:86 0 121 0 fill;border-image-width:38px 0 54px 0;border-image-repeat:stretch;color:#3A2A1E;position:relative}
+body:not(.honke) .res[class*="can-"]::before,body:not(.honke) .res[class*="can-"]::after{display:none}
+body:not(.honke) .res.can-saba{border-image-source:url(img/can_saba.webp)}
+body:not(.honke) .res.can-sekihan{border-image-source:url(img/can_sekihan.webp)}
+body:not(.honke) .res.can-mikan{border-image-source:url(img/can_mikan.webp)}
+body:not(.honke) .res.can-niku{border-image-source:url(img/can_niku.webp)}
+body:not(.honke) .res.can-gunyo{border-image-source:url(img/can_gunyo.webp)}
+body:not(.honke) .res.can-gyudon{border-image-source:url(img/can_gyudon.webp)}
+body:not(.honke) .res.can-kin{border-image-source:url(img/can_kin.webp)}
+body.dark:not(.honke) .res[class*="can-"] :is(.body,.meta,.dt-b,.no){color:#3A2A1E}
+body:not(.honke) .res.can-niku,body:not(.honke) .res.can-niku :not(.no):not(.otsu):not(.otsu *){color:#FFF9EC!important}
+body:not(.honke) .res.can-niku .otsu,body:not(.honke) .res.can-niku .otsu *{background:#FFF6E3!important;color:#722F37!important}
+body:not(.honke) .res.can-niku .otsu *{background:none!important}
+/* 缶の間をあけて、下に影を落とす。薄いラベルの字は、こい色でそろえる */
+body:not(.honke) .res[class*="can-"]{margin:20px 6px 24px;border-top-width:44px;border-image-width:46px 0 54px 0;filter:drop-shadow(0 6px 4px rgba(60,35,20,.28));font-weight:500}
+body:not(.honke) .res[class*="can-"]:not(.can-niku) :is(.meta,.meta *,.dt-b,.idv){color:#3F2E24!important}
+body:not(.honke) .res.can-niku :is(.meta,.meta *){color:#FFF9EC!important}
+body:not(.honke) .res.can-gunyo .nm{color:#3F2E24!important}
+
+/* ---- 本文は缶詰のラベル風。ほかの字は刻印とそろえる(ボン風だけ) ---- */
+body:not(.honke) .res[class*="can-"],body:not(.honke) .res[class*="can-"] *:not(.bd):not(.bd *){font-family:"DotGothic16",monospace}
+body:not(.honke) .res[class*="can-"] .bd{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:17px;line-height:1.7;text-align:left;background:#FFFDF6;border:2px solid #722F37;border-radius:2px;box-shadow:0 0 0 3px #FFFDF6,0 0 0 5px #E5B23C;padding:10px 12px;margin:12px 4px}
+body:not(.honke) .res[class*="can-"] .bd::before{content:"品名　" attr(data-hin);display:block;font-family:"DotGothic16",monospace;font-size:11px;font-weight:400;line-height:1.4;letter-spacing:.08em;color:#722F37;border-bottom:1px solid #722F37;padding-bottom:3px;margin-bottom:6px}
+body:not(.honke) .res[class*="can-"] .bd,body:not(.honke) .res[class*="can-"] .bd *,body:not(.honke) .res.can-niku .bd.bd.bd.bd,body:not(.honke) .res.can-niku .bd.bd.bd.bd *{color:#2A1D14!important}
+body:not(.honke) .res[class*="can-"] .bd a,body:not(.honke) .res.can-niku .bd.bd.bd.bd a{color:#1F55A8!important}
+body:not(.honke) .res[class*="can-"] .bd::before,body:not(.honke) .res.can-niku .bd.bd.bd.bd::before{color:#722F37!important}
