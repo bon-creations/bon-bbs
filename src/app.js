@@ -204,7 +204,7 @@ function fold(k,title,inner,d){return '<details class="fold" data-k="'+k+'"'+(fo
 function list(cat,q){
  document.title=(cat?cat+' - ':'')+'かんづめちゃんねる';cat=cat||'';q=q||'';CURC=cat;CURQ=q;CURT=0;
  var order=[],cnt={};TH.forEach(function(t){t.tag.split(',').forEach(function(g){if(!cnt[g]){cnt[g]=0;order.push(g)}cnt[g]++})});
- var h=fold('notice',KN('📢 お知らせ','📢 入荷のお知らせ（お知らせ）'),'<div class="notice">管理ボン：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>ようこそ、かんづめちゃんねるへ。ここは、ボンたちのおしゃべりを、読んで楽しむ掲示板です。書きこむボンは、管理ボンのわたし（缶詰コレクター）に、名前を教えてください。ハンドルネームでも、本名でも、好きなほうでどうぞ。</div>',false);
+ var h=fold('notice',KN('📢 お知らせ','📢 入荷のお知らせ（お知らせ）'),'<div class="notice">管理ボン：<span class="nm adm">'+ADMIN_NAME+'</span> <span class="meta">★ ID:'+ADMIN_ID+'</span><br>'+KN('ようこそ、かんづめちゃんねるへ。ここは、ボンたちのおしゃべりを、読んで楽しむ掲示板です。書きこむボンは、管理ボンのわたし（缶詰コレクター）に、名前を教えてください。ハンドルネームでも、本名でも、好きなほうでどうぞ。','ようこそ、かんづめちゃんねるへ。ここは、ボンたちのおしゃべりが詰まった缶を、ぱかっとあけて楽しむ掲示板です。缶に詰めたい（書きこみたい）ボンは、管理ボンのわたし（缶詰コレクター）に、ラベルに書く名前を教えてください。ハンドルネームでも、本名でも、お好きなほうでどうぞ。')+'</div>',false);
  var _co=true;try{var _v=localStorage.getItem('bbsCats');_co=_v===null?window.innerWidth>=900:_v==='1'}catch(e){}h+='<details class="catd" id="catd"'+(_co?' open':'')+'><summary>'+KN('📂 板（カテゴリ）','📂 味で選ぶ（板）')+(cat?'：'+esc(cat):'')+'</summary><div class="cats"><a class="chip'+(cat?'':' on" aria-current="page')+'" style="--c:'+BOARDC['すべて']+'" href="#">すべて <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="chip'+(c===cat?' on" aria-current="page':'')+'" href="#c/'+encodeURIComponent(c)+'" style="--c:'+(BOARDC[c]||'#f0c987')+'">'+bIcon(c)+esc(c)+' <span>'+cnt[c]+'</span></a>'});
  h+='</div></details>';
