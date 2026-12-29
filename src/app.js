@@ -472,3 +472,53 @@ function step(){var r=hidden.shift();if(!r){stop();return}r.style.display='';r.s
 function start(){var rs=[].slice.call(root.querySelectorAll('.res'));if(rs.length<2)return;hidden=rs.slice(1);hidden.forEach(function(r){r.style.display='none'});btn.textContent='■ ぜんぶ表示する';rs[0].scrollIntoView({block:'start'});timer=setTimeout(step,1500)}
 function add(){var s=root.querySelector('.tsrch');if(!s||root.querySelector('#replaybtn'))return;clearTimeout(timer);timer=0;hidden=[];btn=document.createElement('button');btn.type='button';btn.id='replaybtn';btn.className='clrbtn';btn.textContent='▶ 1つずつ見る';btn.addEventListener('click',function(){if(timer)stop();else start()});s.parentNode.insertBefore(btn,s)}
 new MutationObserver(add).observe(root,{childList:true,subtree:true});window.addEventListener('hashchange',stop);add()})();
+
+/* ===== 小ネタ: 缶長のひとりごと / キリ番 / 缶パカッ / 夜中 / おつかれ缶 / ほっぺ / 空き缶 ===== */
+(function(){
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,css,text){var e=document.createElement(tag);e.style.cssText=css;if(text)e.textContent=text;return e}
+var CARD='border:2px solid #722F37;border-radius:14px;background:#FFF6E3;color:#3A2A1E;text-align:center;';
+function toast(text){var t=el('div','position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9998;padding:10px 18px;white-space:nowrap;font-weight:700;'+CARD,text);t.setAttribute('role','status');document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
+var lg=document.getElementById('logohome'),taps=0,last=0,held=false;
+if(lg){
+ var img=lg.querySelector('img');lg.style.webkitTouchCallout='none';lg.style.userSelect='none';lg.style.webkitUserSelect='none';if(img)img.draggable=false;
+ var tm=0;function off(){clearTimeout(tm);if(img)img.style.transform=''}
+ lg.addEventListener('pointerdown',function(){held=false;clearTimeout(tm);tm=setTimeout(function(){held=true;if(img){img.style.transition=still?'none':'transform .9s cubic-bezier(.3,1.8,.5,1)';img.style.transform='scale(1.14,.9)'}toast('ほっぺが のびる〜')},500)});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(n){lg.addEventListener(n,off)});
+ lg.addEventListener('contextmenu',function(e){e.preventDefault()});
+ lg.addEventListener('click',function(e){
+  e.preventDefault();if(held){held=false;return}
+  var now=Date.now();taps=now-last<1500?taps+1:1;last=now;
+  if(taps>=5){taps=0;secret();return}
+  if(location.hash)location.hash='';window.scrollTo(0,0)});
+}
+function secret(){
+ var w=el('div','position:fixed;inset:0;z-index:9999;background:rgba(46,36,28,.6);display:flex;align-items:center;justify-content:center;padding:20px');
+ var c=el('div','max-width:340px;width:100%;padding:18px 16px;line-height:2;'+CARD);
+ c.appendChild(el('b','display:block;margin-bottom:6px','缶長の ひとりごと'));
+ ['だれも 見てないよね。付箋が 足りない','今日の 缶は まだ 開けてない','きょうも 書いてくれて ありがとう'].forEach(function(t){c.appendChild(el('p','margin:4px 0',t))});
+ var b=el('button','margin-top:10px;padding:6px 20px;border:1px solid #722F37;border-radius:999px;background:#fff;color:#722F37','とじる');b.type='button';c.appendChild(b);w.appendChild(c);document.body.appendChild(w);
+ w.addEventListener('click',function(e){if(e.target===w||e.target===b)w.remove()});
+}
+var root=document.getElementById('bbs-root');
+var seen=window.IntersectionObserver?new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting&&window.scrollY>200){seen.disconnect();toast('🥫 おつかれ缶')}})}):null;
+var lastHash=null;
+function deco(){
+ if(!root)return;
+ [].forEach.call(root.querySelectorAll('.res[id^="r"]'),function(r){var n=+r.id.slice(1);if(n&&(n%100===0||n===777)&&!r.querySelector('.kiri'))r.appendChild(el('div','margin:6px 0 0;padding:4px;font-weight:700;'+CARD,'キリ番です。ボーン！')).className='kiri'});
+ var bot=document.getElementById('bottom');
+ if(seen&&bot&&lastHash!==location.hash){lastHash=location.hash;seen.disconnect();seen.observe(bot)}
+}
+if(root){new MutationObserver(deco).observe(root,{childList:true,subtree:true});deco();
+ root.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('.ttl');
+  if(!t||document.body.classList.contains('honke')||!t.parentNode.querySelector('.tsrch')||e.target.closest('a'))return;
+  if(t.animate&&!still)t.animate([{transform:'scale(1)'},{transform:'scale(.95,1.08)'},{transform:'scale(1.03,.96)'},{transform:'scale(1)'}],{duration:350});
+  toast('パカッ')})}
+var h=new Date().getHours();
+if(h<5){var hd=document.querySelector('header');if(hd)hd.appendChild(el('div','margin:6px 10px;padding:6px;font-size:13px;'+CARD,'夜中です。住人は みんな 眠いです…zzz'))}
+if(!still&&Math.random()<0.25)setTimeout(function(){
+ var c=el('div','position:fixed;left:-50px;bottom:6px;z-index:9997;font-size:34px;line-height:1;pointer-events:none','🥫');c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+ if(!c.animate){c.remove();return}
+ c.animate([{transform:'translateX(0) rotate(0)'},{transform:'translateX('+(innerWidth+100)+'px) rotate(900deg)'}],{duration:4500,easing:'linear'}).onfinish=function(){c.remove()}},6000);
+})();
