@@ -398,3 +398,13 @@ body:not(.honke) .cats .chip{color:#2e180b!important;text-shadow:0 0 3px #fff,0 
 body:not(.honke) .tr.cx-tint:not([data-cx="kin"]){isolation:isolate}
 body:not(.honke) .tr.cx-tint:not([data-cx="kin"])::before{background-image:url(img/can_saba.webp)}
 body:not(.honke) .tr.cx-tint:not([data-cx="kin"])::after{content:"";position:absolute;left:6px;bottom:0;width:54px;height:56px;background:var(--bc);mix-blend-mode:multiply;pointer-events:none;-webkit-mask:url(img/can_saba.webp) center bottom/100% 100% no-repeat;mask:url(img/can_saba.webp) center bottom/100% 100% no-repeat}
+/* べんりメニューを3つの缶に整理(2026-12-30) */
+.cx-menu .tg{flex-basis:100%;font-weight:700;font-size:.85em;margin:6px 0 -2px;color:#8A5A2E}body.dark .cx-menu .tg{color:#E8C39E}
+.cx-menu details{display:block}.cx-menu details[open]{display:flex;flex-basis:100%;flex-wrap:wrap;gap:8px}
+.cx-menu details[open]>summary{flex-basis:100%}
+.cx-menu summary{display:inline-block;list-style:none;cursor:pointer;padding:6px 14px;border:1px solid #7A2434;border-radius:999px;background:#FFF8EA;color:#7A2434;font-size:.9em}
+.cx-menu summary::-webkit-details-marker{display:none}.cx-menu summary::after{content:" ▸"}.cx-menu details[open]>summary::after{content:" ▾"}
+body.dark .cx-menu summary{background:#2A241E;color:#F0A3B0;border-color:#B5586B}
+.cx-menu details{flex-basis:100%}.cx-menu details[open]{display:block}.cx-menu details>a{display:inline-block;margin:8px 6px 0 0}
+.cx-menu>a,.cx-menu details>summary{align-self:flex-start}
+.cx-menu details>a{display:table;margin:8px 0 0 22px}
