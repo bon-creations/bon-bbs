@@ -162,7 +162,6 @@ document.addEventListener('click',function(e){var lb=e.target.closest&&e.target.
  b=e.target.closest&&e.target.closest('.segb');if(b){e.preventDefault();var K=b.getAttribute('data-k'),V=b.getAttribute('data-v');
   if(K==='Fs'){FS=V;lsSet('bbsFs',FS);applyFs()}else if(K==='Lh'){lsSet('bbsLh',V);applyLh()}else if(K==='N'){lsSet('bbsN',+V)}
   else if(K==='Os'){lsSet('bbsOshi',V);applyOshi()}
-  else if(K==='Dk'){try{localStorage.setItem('bbsDark',V)}catch(er){}if(window.bbsDark)window.bbsDark()}
   else if(K.indexOf('Fm_')===0){try{if(V==='x')localStorage.removeItem('bbs'+K);else localStorage.setItem('bbs'+K,V)}catch(er){}}
   setPage();return}
  b=e.target.closest&&e.target.closest('.unrdbtn');if(b){e.preventDefault();var _u=lsGet('bbsUnrd',0)==1?0:1;lsSet('bbsUnrd',_u);b.className='chip unrdbtn'+(_u?' on':'');b.textContent=_u?'📕 未読だけ表示中（おして もどす）':'📗 未読のスレだけ 見る';var _i=document.getElementById('q'),_r=document.getElementById('results');if(_r)_r.innerHTML=resultsHtml(CURC,_i?_i.value:'');return}
@@ -188,12 +187,10 @@ function resultsHtml0(cat,q){
 function applyOshi(){var v='x';v=lsGet('bbsOshi','x');document.body.setAttribute('data-oshi',v)}
 function setPage(){document.title='せってい - かんづめちゃんねる';var G=function(k,d){return lsGet(k,d)};
  function seg(key,cur,opts){return opts.map(function(o){return '<button type="button" class="segb'+(String(cur)===String(o[0])?' on" aria-pressed="true':'" aria-pressed="false')+'" data-k="'+key+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')}
- var dm=null;try{dm=localStorage.getItem('bbsDark')}catch(e){}var dv=dm==='1'?'1':dm==='a'?'a':'0';
  function fm(k,t){var v='';try{v=localStorage.getItem('bbsFm_'+k)||''}catch(e){}return '<div class="srow"><span>'+t+'</span><span>'+seg('Fm_'+k,v||'x',[['x','前回のまま'],['o','いつも開く'],['c','いつも閉じる']])+'</span></div>'}
  var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">⚙ せってい <span class="meta">（この端末だけに ほぞんされるよ）</span></div><div class="setbody">'+
  '<div class="srow"><span>文字の大きさ</span><span>'+seg('Fs',FS,[['s','小'],['m','ふつう'],['l','大']])+'</span></div>'+
  '<div class="srow"><span>レスの行間</span><span>'+seg('Lh',G('bbsLh','m'),[['s','せまい'],['m','ふつう'],['l','ひろい']])+'</span></div>'+
- '<div class="srow"><span>ダークモード</span><span>'+seg('Dk',dv,[['a','端末に合わせる'],['0','ライト'],['1','ダーク']])+'</span></div>'+
  '<div class="srow"><span>推しボンのテーマ色</span><span>'+seg('Os',G('bbsOshi','x'),[['x','なし'],['hyoe','ひょえ'],['oko','おこ'],['niko','にこ'],['mogu','もぐ'],['nemu','ねむ'],['tere','てれ'],['niji','にじ']])+'</span></div>'+
  '<div class="srow"><span>スレ一覧の表示数</span><span>'+seg('N',G('bbsN',0),[['0','ぜんぶ'],['30','30本'],['50','50本'],['100','100本']])+'</span></div>'+
  '<p class="meta" style="margin:10px 0 2px"><b>トップページの たたみ方</b></p>'+fm('notice','お知らせ')+fm('resume','続きから読む')+fm('hot','話題')+fm('tools','べんりメニュー')+
@@ -526,14 +523,7 @@ b.addEventListener('click',function(){var u=location.href.split('#')[0]+(/^#t\d+
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){done(true)},function(){fb(u)})}else fb(u)});
 hd.appendChild(b)})();
 
-/* ダークモード */
-(function(){var hd=document.querySelector('header');if(!hd)return;var KEY='bbsDark',st=null;try{st=localStorage.getItem(KEY)}catch(e){}
-var on=st==='1'||(st==='a'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
-var b=document.createElement('button');b.type='button';b.id='darkbtn';
-function apply(){document.body.classList.toggle('dark',on);b.innerHTML=BI(on?'sun':'moon');b.setAttribute('aria-label',on?'ライトモードにする':'ダークモードにする');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',on?'#1E1A16':'#EFE9DD')}
-window.bbsDark=function(){var s2=null;try{s2=localStorage.getItem(KEY)}catch(e){}on=s2==='1'||(s2==='a'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);apply()};
-b.addEventListener('click',function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply()});
-apply();hd.appendChild(b)})();
+
 
 })();
 
