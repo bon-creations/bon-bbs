@@ -428,3 +428,14 @@ body .topset a.stylebtn{display:inline-block;padding:8px 16px;font-size:1em;font
 @media(max-width:560px){body:not(.honke) .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px!important}body:not(.honke) .cats .chip{min-height:58px;padding:9px 6px!important;font-size:13px!important}}
 @media(min-width:900px){body:not(.honke) .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
 body:not(.honke) .cats .chip{min-width:0;overflow-wrap:anywhere}
+
+/* ---- スレッド棚の読みやすさ調整(2026-12-31) ---- */
+body:not(.honke) .tll .tr[data-cx]{padding:12px 12px 12px 70px;min-height:76px;margin:0 0 12px;border-bottom-width:7px;border-radius:5px 5px 9px 9px;transition:transform .15s ease,filter .15s ease}
+body:not(.honke) .tll .tr[data-cx]:hover{transform:translateY(-2px);filter:brightness(1.025) drop-shadow(0 4px 3px rgba(60,35,10,.18))}
+body:not(.honke) .tll .tr[data-cx]>a{display:block;color:#4A2B1B;font-weight:700;font-size:1.02em;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}
+body:not(.honke) .tll .tr[data-cx]>.meta{margin-top:5px;font-size:.78em;line-height:1.5;color:#655344;overflow-wrap:anywhere}
+body:not(.honke) .tll .tr[data-cx] .tc{white-space:nowrap;font-size:.82em}
+body.dark:not(.honke) .tll .tr[data-cx]>a{color:#F1DFC8}
+body.dark:not(.honke) .tll .tr[data-cx]>.meta{color:#D0BFA8}
+@media(max-width:560px){body:not(.honke) .tll .tr[data-cx]{padding:10px 8px 10px 62px;min-height:68px;margin-bottom:10px}body:not(.honke) .tll .tr[data-cx]::before,body:not(.honke) .tll .tr[data-cx]::after{left:4px;width:50px;height:52px}body:not(.honke) .tll .tr[data-cx]>a{font-size:.96em;line-height:1.5}body:not(.honke) .tll .tr[data-cx]>.meta{font-size:.74em}}
+body:not(.honke) .tll .tr[data-cx] .cx-big{font-size:10px;vertical-align:2px}
