@@ -36,11 +36,11 @@ function loadChunk(k,cb){if(LOADED[k]){cb(true);return}
 /* 読み上げ用の おしらせ(画面には 出ない) */
 var LIVE=document.createElement('p');LIVE.id='bbs-live';LIVE.className='sronly';LIVE.setAttribute('role','status');LIVE.setAttribute('aria-live','polite');document.body.appendChild(LIVE);
 var sayT=0;function say(t){clearTimeout(sayT);sayT=setTimeout(function(){LIVE.textContent=t},300)}
-function errHtml(){return '<div class="loaderr"><p class="meta">読みこめなかったよ。電波を見て、もういちど ためしてね。</p><p><button type="button" class="clrbtn retrybtn">🔄 もういちど 読みこむ</button></p></div>'}
+function errHtml(){return '<div class="loaderr"><p class="meta">うまく読みこめなかったよ。通信状態を確認して、もう一度ためしてね。</p><p><button type="button" class="clrbtn retrybtn">🔄 もういちど 読みこむ</button></p></div>'}
 function gate(fn,ks){var h=location.hash,left=0,bad=false,shown=false;
  ks.forEach(function(k){if(!LOADED[k])left++});
  if(!left){fn();return}
- root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ</a></div><p class="meta cx-load" style="padding:20px;text-align:center">スレを読みこんでるよ…ぷるぷる</p>';say('スレを読みこんでいます');
+ root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ</a></div><p class="meta cx-load" style="padding:20px;text-align:center">ボンたちが集まっているよ。もう少し待ってね。</p>';say('スレを読みこんでいます');
  ks.filter(function(k){return !LOADED[k]}).forEach(function(k){loadChunk(k,function(ok){if(!ok)bad=true;if(--left>0)return;if(location.hash!==h)return;
   if(bad){root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ</a></div>'+errHtml();say('読みこめませんでした')}else{say('読みこみました');fn()}})})}
 function allK(){var a=[];for(var i=0;i<NCH;i++)a.push(i);return a}
