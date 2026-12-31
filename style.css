@@ -439,3 +439,16 @@ body.dark:not(.honke) .tll .tr[data-cx]>a{color:#F1DFC8}
 body.dark:not(.honke) .tll .tr[data-cx]>.meta{color:#D0BFA8}
 @media(max-width:560px){body:not(.honke) .tll .tr[data-cx]{padding:10px 8px 10px 62px;min-height:68px;margin-bottom:10px}body:not(.honke) .tll .tr[data-cx]::before,body:not(.honke) .tll .tr[data-cx]::after{left:4px;width:50px;height:52px}body:not(.honke) .tll .tr[data-cx]>a{font-size:.96em;line-height:1.5}body:not(.honke) .tll .tr[data-cx]>.meta{font-size:.74em}}
 body:not(.honke) .tll .tr[data-cx] .cx-big{font-size:10px;vertical-align:2px}
+
+
+/* ---- 開いたスレッドのレスを読みやすく(2026-12-31) ---- */
+body:not(.honke) .res[class*="can-"]{padding-left:22px;padding-right:22px;line-height:1.65}
+body:not(.honke) .res[class*="can-"]>.no{margin-right:5px}
+body:not(.honke) .res[class*="can-"]>.nm{font-weight:800;text-decoration:none;border-bottom:1px dotted currentColor}
+body:not(.honke) .res[class*="can-"]>.meta{display:inline-flex;flex-wrap:wrap;gap:2px 7px;align-items:center;margin-left:4px;font-size:.76em;line-height:1.5;vertical-align:middle}
+body:not(.honke) .res[class*="can-"]>.bd{margin-top:9px;padding:0 2px 0 1.25em;line-height:1.8;overflow-wrap:anywhere}
+body:not(.honke) .res[class*="can-"]>.rp{margin:8px 0 0 1.25em;padding:0;font-size:.8em}
+body:not(.honke) .res[class*="can-"]>.rp .rpl{display:inline-block;padding:3px 10px;border:1px solid rgba(80,55,35,.38);border-radius:999px;color:#55351F;text-decoration:none;background:rgba(255,250,235,.55)}
+body:not(.honke) .res[class*="can-"]>.rp .rpl:hover{background:rgba(255,255,255,.8)}
+body.dark:not(.honke) .res[class*="can-"]>.rp .rpl{color:#3A2A1E}
+@media(max-width:560px){body:not(.honke) .res[class*="can-"]{padding-left:14px;padding-right:14px;margin-left:2px;margin-right:2px}body:not(.honke) .res[class*="can-"]>.meta{display:flex;margin:4px 0 0 27px;font-size:.72em}body:not(.honke) .res[class*="can-"]>.bd{padding-left:.6em;margin-top:7px;line-height:1.75}body:not(.honke) .res[class*="can-"]>.rp{margin-left:.6em}}
