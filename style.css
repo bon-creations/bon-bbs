@@ -365,10 +365,9 @@ body:not(.honke) .cx-load::before{content:"🥫";display:block;width:1.2em;margi
 @media (prefers-reduced-motion:reduce){body:not(.honke) .cx-load::before{animation:none}}
 
 /* ---- 缶詰要素その2(ボン風だけ) ---- */
-.cx-old,.cx-rare,.cx-stack{display:none}
+.cx-old,.cx-stack{display:none}
 body:not(.honke) a[href="#top"],body:not(.honke) a[href="#bottom"]{display:inline-block;margin:4px 2px;padding:7px 14px 8px;font-weight:700;color:#722F37;text-decoration:none;border:2px solid #7d858d;border-radius:50% / 9px;background:linear-gradient(#c9d0d6 0 5px,#FFF3C4 5px calc(100% - 5px),#c9d0d6 calc(100% - 5px))}
 body:not(.honke) .cx-old{display:inline-block;font-size:11px;color:#6b4a1f;background:#EBD6B0;border:1px dashed #8A5A2E;border-radius:4px;padding:0 6px;margin-top:2px}
-body:not(.honke) .cx-rare{display:block;position:absolute;left:-2px;top:-10px;z-index:3;font-size:12px;font-weight:700;color:#fff;background:#B8860B;border:2px solid #fff;border-radius:999px;padding:1px 10px;transform:rotate(-7deg)}
 body:not(.honke) .cx-stack{display:block;margin:0 auto 16px;text-align:center}
 body:not(.honke) .cx-stack div{display:flex;justify-content:center;gap:2px}
 body:not(.honke) .cx-stack i{width:34px;height:32px;background:url(img/can_sekihan.webp) center/100% 100% no-repeat}
