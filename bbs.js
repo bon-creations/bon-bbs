@@ -1150,7 +1150,7 @@ function laterList(){return lsGet('bbsLater',[])}
 function isLater(id){return laterList().indexOf(+id)>=0}
 function toggleLater(id){var f=laterList(),k=f.indexOf(+id);if(k>=0)f.splice(k,1);else f.unshift(+id);lsSet('bbsLater',f);return k<0}
 function laterPage(){CURT=0;document.title=(STYLEH?'あとで読むスレ':'おやつにとっておくスレ')+' - かんづめちゃんねる';var f=laterList().map(function(id){return TH.filter(function(t){return t.id==id})[0]}).filter(Boolean);
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">🕑 あとで読むスレ <span class="meta">('+f.length+')</span></div>';
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">🕑 '+KN('あとで読むスレ','おやつにとっておくスレ')+' <span class="meta">('+f.length+')</span></div>';
  if(!f.length)h+='<p class="meta" style="padding:10px">まだ ないよ。スレの上の「🕑 あとで読む」を おすと、ここに ならぶよ。さいごまで読むと、じぶんで きえるよ。</p>';
  f.forEach(function(t){h+=thMini(t,' <a href="#" class="laterbtn laterx" data-t="'+t.id+'">はずす</a>')});root.innerHTML=h+'</div>';window.scrollTo(0,0)}
 var DICT=[
@@ -1230,7 +1230,7 @@ function resumeHtml(note){note=note||'';var p=posAll(),a=Object.keys(p).filter(f
 function clrPos(id){var p=posAll();if(!id){p={}}else{delete p[id]}lsSet('bbsPos',p);if(typeof route==='function')route();else location.reload()}
 window.clrPos=clrPos;
 function favPage(){document.title=(STYLEH?'お気に入りスレ':'とっておきスレ')+' - かんづめちゃんねる';var f=favList().map(function(id){return TH.filter(function(t){return t.id==id})[0]}).filter(Boolean);
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">⭐ お気に入りスレ <span class="meta">('+f.length+')</span></div>';
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">⭐ '+KN('お気に入りスレ','とっておきスレ')+' <span class="meta">('+f.length+')</span></div>';
  if(!f.length)h+='<p class="meta" style="padding:10px">まだ ないよ。スレの上の「☆ お気に入り」を おすと、ここに ならぶよ。</p>';
  f.forEach(function(t){h+=thMini(t,' <a href="#" class="favbtn favx" data-t="'+t.id+'">はずす</a>')});root.innerHTML=h+'</div>';window.scrollTo(0,0)}
 function recPage0(name){var cnt={};TH.forEach(function(t){t.p.forEach(function(p){if(p[1]==='#del'||isNN(p[0]))return;cnt[p[0]]=(cnt[p[0]]||0)+1})});
@@ -1382,7 +1382,7 @@ function stampBook(n,tot){var all=Math.floor(tot/10),got=Math.min(all,Math.floor
  return h+'</div><p class="meta" style="margin:6px 0 0">10スレ 読むごとに、缶詰が 1こ たまるよ。'+(got<all?'つぎの 缶詰まで、あと '+(got*10+10-n)+' スレ。':'ぜんぶ そろったね。')+'</p></div>'}
 function readPage(){CURT=0;document.title=(STYLEH?'読んだ記録':'ごちそうさま帳')+' - かんづめちゃんねる';var ids=readIds(),tot=TH.length,n=ids.length,pc=tot?Math.round(n/tot*100):0,nx=null;
  for(var i=0;i<RTIER.length;i++){if(RTIER[i][0]>n){nx=RTIER[i];break}}
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📗 読んだ記録 <span class="meta">('+n+' / '+tot+')</span></div><div class="rdbox"><div class="rdt">いまの しょうごう：<b>'+readTier(n,tot)+'</b></div><div class="rbar"><i style="width:'+pc+'%"></i></div><p class="meta" style="margin:4px 0">'+pc+'％ 読んだよ。'+(n>=tot?'ぜんぶ 読んだね。ボン！':(nx?'つぎの「'+nx[1]+'」まで、あと '+(nx[0]-n)+' スレ。':'もう ほとんど ぜんぶ！'))+'</p><p class="meta" style="margin:4px 0">さいごの ひとことまで 読むと「✔」が つくよ。スレの 上の「☐ 読んだことにする」でも つけられるよ。</p></div>'+stampBook(n,tot);
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📗 '+KN('読んだ記録','ごちそうさま帳')+' <span class="meta">('+n+' / '+tot+')</span></div><div class="rdbox"><div class="rdt">いまの しょうごう：<b>'+readTier(n,tot)+'</b></div><div class="rbar"><i style="width:'+pc+'%"></i></div><p class="meta" style="margin:4px 0">'+pc+'％ 読んだよ。'+(n>=tot?'ぜんぶ 読んだね。ボン！':(nx?'つぎの「'+nx[1]+'」まで、あと '+(nx[0]-n)+' スレ。':'もう ほとんど ぜんぶ！'))+'</p><p class="meta" style="margin:4px 0">さいごの ひとことまで 読むと「✔」が つくよ。スレの 上の「☐ 読んだことにする」でも つけられるよ。</p></div>'+stampBook(n,tot);
  if(!n)h+='<p class="meta" style="padding:10px">まだ ないよ。スレを さいごまで 読むと、ここに ならぶよ。</p>';
  ids.slice().reverse().forEach(function(id){var t=TH.filter(function(x){return x.id==id})[0];if(t)h+=thMini(t,'')});
  if(n)h+='<p style="padding:10px"><a href="#" class="readclr">🗑 読んだ記録を ぜんぶ けす</a></p>';
@@ -1394,7 +1394,7 @@ function otsuHtml(tid,n){var k=tid+':'+n,on=!!otsuAll()[k];return '<div class="r
 function otsuPage0(){CURT=0;document.title=(STYLEH?'おつボンしたレス':'備蓄棚')+' - かんづめちゃんねる';var a=lsGet('bbsOtsu',[]),n=0,out='';
  a.forEach(function(k){var m=k.split(':'),t=TH.filter(function(x){return x.id==m[0]})[0],i=+m[1]-1;if(!t||!t.p[i]||t.p[i][1]==='#del')return;n++;var p=t.p[i],s2=p[1].length>80?p[1].slice(0,80)+'…':p[1];
   out+='<div class="hit" data-can="'+canOf(p[0])+'"><a href="#t'+t.id+'/p'+(i+1)+'"><b>'+esc(t.t)+'</b></a> <span class="meta">&gt;&gt;'+(i+1)+' ／ <span class="nm'+((p[0]===ADMIN_NAME||p[0]==='虹の記録係')?' adm':'')+'">'+esc(p[0])+'</span></span> <a href="#" class="otsu on otsux" data-k="'+k+'">💛 はずす</a><div class="hl">'+esc(s2)+'</div></div>'});
- root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">💛 おつボンしたレス <span class="meta">('+n+')</span></div>'+(out||'<p class="meta" style="padding:10px">まだ ないよ。すきな ひとことの下の「🤍 おつボン」を おすと、ここに あつまるよ。じぶんの たんまつに だけ のこるよ。</p>')+'</div>';window.scrollTo(0,0)}
+ root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">💛 '+KN('おつボンしたレス','備蓄棚')+' <span class="meta">('+n+')</span></div>'+(out||'<p class="meta" style="padding:10px">まだ ないよ。すきな ひとことの下の「🤍 おつボン」を おすと、ここに あつまるよ。じぶんの たんまつに だけ のこるよ。</p>')+'</div>';window.scrollTo(0,0)}
 function tsrchHtml(){return '<div class="tsrch"><input id="tq" type="search" placeholder="🔍 このスレの中をさがす" autocomplete="off"><a href="#" class="tqp">▲</a><a href="#" class="tqn">▼</a><span id="tqi" class="meta"></span></div>'}
 var TQ=[],TQI=-1;
 function tqMark(el,qq){var n=0,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),ns=[],x;while((x=w.nextNode()))ns.push(x);
@@ -1530,7 +1530,7 @@ function cansPage(){
 
 /* ===== 今日の名レス・ボン当てクイズ・スレガチャ ===== */
 function okPost(p){return p&&p[1]!=='#del'&&p[1].indexOf('>>')<0&&p[1].length>=15&&p[1].length<=90&&p[1].indexOf('http')<0}
-function todayHtml(){setTimeout(fillToday,0);return '<div class="box today"><div class="bh">🌟 今日の名レス</div><div id="today" class="rdbox meta">よみこみちゅう……</div></div>'}
+function todayHtml(){setTimeout(fillToday,0);return '<div class="box today"><div class="bh">🌟 '+KN('今日の名レス','今日のひと缶')+'</div><div id="today" class="rdbox meta">よみこみちゅう……</div></div>'}
 function fillToday(){var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate(),n=0;
  (function pick(){var t=TH[(seed*7919+n*131)%TH.length];loadChunk(t.c,function(ok){var el=document.getElementById('today');if(!el)return;if(!ok){el.textContent='いまは よみこめないよ。';return}
   var a=[];t.p.forEach(function(p,i){if(okPost(p))a.push(i)});if(!a.length){if(++n<20)pick();return}
@@ -1546,7 +1546,7 @@ function quizNext(){var t=TH[Math.floor(Math.random()*TH.length)];loadChunk(t.c,
   c.sort(function(){return Math.random()-.5});QZ.a={name:p[0],tid:t.id,title:t.t};
   el.innerHTML='<div style="margin-bottom:8px">「'+esc(p[1])+'」</div><div>'+c.map(function(x){return '<button type="button" class="qbtn qzb" data-n="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div><div id="qzr" aria-live="polite"></div><p class="meta" id="qzs">せいかい '+QZ.ok+' / '+QZ.n+'</p>'})}
 function gachaPage(){CURT=0;document.title=(STYLEH?'スレガチャ':'どれが出るかな缶')+' - かんづめちゃんねる';
- root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">🥫 '+(STYLEH?'スレガチャ':'どれが出るかな缶')+'</div><div class="rdbox gacha"><div id="gcan">🥫</div><button type="button" class="qbtn gcb">缶詰を あける</button><div id="gres" aria-live="polite"></div></div></div>';window.scrollTo(0,0)}
+ root.innerHTML='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">🥫 '+(STYLEH?'スレガチャ':'どれが出るかな缶')+'</div><div class="rdbox gacha"><div id="gcan">🥫</div><button type="button" class="qbtn gcb">'+(STYLEH?'ガチャを回す':'缶詰を あける')+'</button><div id="gres" aria-live="polite"></div></div></div>';window.scrollTo(0,0)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.qzb');
  if(b&&QZ.a){var hit=b.getAttribute('data-n')===QZ.a.name,A=QZ.a;QZ.a=null;QZ.n++;if(hit)QZ.ok++;document.getElementById('qzs').textContent='せいかい '+QZ.ok+' / '+QZ.n;
   document.getElementById('qzr').innerHTML='<p><b>'+(hit?'せいかい！ ボン！':'ざんねん。')+'</b> 書いたのは '+esc(A.name)+'。<br><a href="#t'+A.tid+'">'+esc(A.title)+'</a></p><button type="button" class="qbtn qznext">つぎの もんだい</button>';return}
