@@ -1203,8 +1203,8 @@ var CXWORDS=[
  ['レア缶','ときどき現れる、金色の缶のこと。','金色のレア缶を見つけたよ。']
 ];
 function dictPage0(w){
- CURT=0;document.title='用語集・かんづめちゃんねる語じてん - かんづめちゃんねる';
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📚 用語集・かんづめちゃんねる語じてん <span class="meta">（掲示板 '+DICT.length+'語／缶詰風 '+CXWORDS.length+'語）</span></div><div class="dict">';
+ CURT=0;document.title='缶詰用語集 - かんづめちゃんねる';
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📚 缶詰用語集 <span class="meta">（掲示板 '+DICT.length+'語／缶詰風 '+CXWORDS.length+'語）</span></div><div class="dict">';
  h+='<div class="cx-term-heading">🥫 缶詰風のことば・しるし</div><div class="cx-terms">';
  CXWORDS.forEach(function(d){h+='<div class="dent"><div class="dw">'+esc(d[0])+'</div><div class="dm">'+esc(d[1])+'</div><div class="de">れい：'+esc(d[2])+'</div></div>'});
  h+='</div><div class="cx-term-heading">📚 掲示板のことば</div>';
@@ -1511,7 +1511,7 @@ function guide(){
  h+='<p class="meta" style="text-align:center;margin:14px 0 4px">おしまい。ボン！</p></div></div>';
  root.innerHTML=h;window.scrollTo(0,0)}
 function cansPage(){
- CURT=0;document.title='缶の種類 - かんづめちゃんねる';
+ CURT=0;document.title='缶図鑑 - かんづめちゃんねる';
  var C=[
   ['sekihan','赤飯缶','7ボン','おこ・にこ・ひょえ・もぐ・ねむ・てれ・にじ。7ボンのレスに使われるよ。'],
   ['niku','肉缶','ボンダイルの住人','ボンダイルから来たボンたちのレスに使われるよ。'],
@@ -1521,7 +1521,7 @@ function cansPage(){
   ['gyudon','牛丼缶','缶詰コレクター','館長でもある缶詰コレクターのレスに使われるよ。'],
   ['kin','金缶','管理ボンのお知らせ','缶詰コレクターが立てた「お知らせ・新機能」のスレだけに使われる特別な缶だよ。']
  ];
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box can-guide"><div class="bh">🥫 缶の種類</div><p class="can-intro">缶詰風では、書きこんだボンや名無しの種類によって、缶の絵が変わるよ。スレ一覧には立て主の缶、スレの中にはレスを書いたボンの缶が並ぶんだ。</p><div class="can-grid">';
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box can-guide"><div class="bh">🥫 缶図鑑</div><p class="can-intro">缶詰風では、書きこんだボンや名無しの種類によって、缶の絵が変わるよ。スレ一覧には立て主の缶、スレの中にはレスを書いたボンの缶が並ぶんだ。</p><div class="can-grid">';
  C.forEach(function(c){h+='<article class="can-card"><img src="img/can_'+c[0]+'.webp" alt="'+c[1]+'" loading="lazy"><div><h3>'+c[1]+'</h3><div class="can-who">'+c[2]+'</div><p>'+c[3]+'</p></div></article>'});
  h+='</div><p class="can-foot">※金缶は、管理ボンのお知らせスレだけの特別仕様。それ以外は、立て主や書きこんだボンの種類に合わせて表示されるよ。</p></div>';
  root.innerHTML=h;window.scrollTo(0,0)
