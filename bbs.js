@@ -1187,10 +1187,32 @@ var DICT=[
 ['ほわほわ','やさしくて、あたたかい話題に書く言葉。','この話、ほわほわする'],
 ['ぱたぱた','忙しい、あわてている、というときに書く。','返事おくれた。ぱたぱた']];
 function dictCount(w){var n=0,ex=[];for(var i=0;i<TH.length;i++){var t=TH[i],hit=false;for(var j=0;j<t.p.length;j++){var x=t.p[j][1];if(x&&x!=='#del'&&x.indexOf(w)>=0&&t.p[j][0]!=='缶詰コレクター'){hit=true;if(ex.length<2)ex.push([t.id,j+1,t.p[j][0]])}}if(hit)n++}return [n,ex]}
-function dictPage0(w){CURT=0;document.title='かんづめちゃんねる語じてん - かんづめちゃんねる';var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📚 かんづめちゃんねる語じてん <span class="meta">('+DICT.length+'語)</span></div><div class="dict">';
+var CXWORDS=[
+ ['入荷','新しく追加されたスレのこと。','新しいスレが入荷したよ。'],
+ ['お裾分け','スレのリンクを、ほかのボンに共有すること。','このスレ、お裾分けするね。'],
+ ['食べる','スレを読むこと。読んだレスには「空き缶」の印がつくよ。','このスレを食べてみるね。'],
+ ['備蓄','気に入ったレスを、あとで見返せるように保存すること。','このレスを備蓄しておくね。'],
+ ['とっておき','お気に入りにしたスレのこと。','このスレは、とっておきに入れたよ。'],
+ ['おやつにとっておく','あとで読むスレとして保存すること。','このスレは、おやつにとっておこう。'],
+ ['ごちそうさま帳','読み終えたスレの記録を見るところ。','ごちそうさま帳を見てみよう。'],
+ ['開けたて','前に読んだときより、レスが増えているスレにつく印。','このスレ、開けたてだよ。'],
+ ['空き缶','すでに読んだレスにつく印。','ここまでは空き缶になっているよ。'],
+ ['熟成中','90日以上、新しい書きこみがないスレにつく印。','このスレは熟成中だね。'],
+ ['大容量','レスが40件以上あるスレにつく印。','大容量のスレを読もう。'],
+ ['缶の底','スレのいちばん最後につく印。','缶の底まで読んだよ。'],
+ ['レア缶','ときどき現れる、金色の缶のこと。','金色のレア缶を見つけたよ。']
+];
+function dictPage0(w){
+ CURT=0;document.title='用語集・かんづめちゃんねる語じてん - かんづめちゃんねる';
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📚 用語集・かんづめちゃんねる語じてん <span class="meta">（掲示板 '+DICT.length+'語／缶詰風 '+CXWORDS.length+'語）</span></div><div class="dict">';
+ h+='<div class="cx-term-heading">🥫 缶詰風のことば・しるし</div><div class="cx-terms">';
+ CXWORDS.forEach(function(d){h+='<div class="dent"><div class="dw">'+esc(d[0])+'</div><div class="dm">'+esc(d[1])+'</div><div class="de">れい：'+esc(d[2])+'</div></div>'});
+ h+='</div><div class="cx-term-heading">📚 掲示板のことば</div>';
  DICT.forEach(function(d){if(w&&d[0]!==w)return;var c=dictCount(d[0]);h+='<div class="dent" id="d-'+esc(d[0])+'"><div class="dw">'+esc(d[0])+'</div><div class="dm">'+esc(d[1])+'</div><div class="de">れい：'+esc(d[2])+'</div>';
   if(c[0]){h+='<div class="dj"><a href="#q/'+encodeURIComponent(d[0])+'">この言葉が出てくるスレ（'+c[0]+'本）</a>';c[1].forEach(function(e){h+=' <a href="#t'+e[0]+'/p'+e[1]+'">&gt;&gt;'+e[1]+'（スレ'+e[0]+'）</a>'})}else h+='<div class="dj"><span class="meta">まだ どのスレにも 出てこないよ</span>';h+='</div></div>'});
- if(w)h+='<p style="padding:8px"><a href="#dict">↩ ぜんぶの ことばを 見る</a></p>';root.innerHTML=h+'</div></div>';window.scrollTo(0,0)}
+ if(w)h+='<p style="padding:8px"><a href="#dict">↩ ぜんぶの ことばを 見る</a></p>';
+ root.innerHTML=h+'</div></div>';window.scrollTo(0,0)
+}
 function posAll(){return lsGet('bbsPos',{})}
 function savePos(tid,n){try{var _t=TH.filter(function(x){return x.id==tid})[0];if(_t&&n>=_t.p.length){markRead(tid);if(isLater(tid))toggleLater(tid)}}catch(e){}var p=posAll(),o=p[tid];if(o&&o[0]>=n)return;p[tid]=[n,Date.now()];var ks=Object.keys(p);if(ks.length>60){ks.sort(function(a,b){return p[a][1]-p[b][1]});delete p[ks[0]]}lsSet('bbsPos',p)}
 var MAXID=0;TH.forEach(function(t){if(t.id>MAXID)MAXID=t.id});
@@ -1282,7 +1304,7 @@ function list(cat,q){
  h+='</div></details>';
  var _nn=TH.filter(isNew).length,_top=!cat&&!q;
  if(STYLEH){if(_top)h+=resumeHtml()+hotHtml()+todayHtml();if(_nn&&_top)h+='<p class="newnote">🆕 前に来たときより、あたらしい スレが '+_nn+'本 あるよ（NEWの めじるし）</p>'}
- h+=fold('tools',KN('🧰 べんりメニュー','🧰 便利缶（べんりメニュー）'),STYLEH?'<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#gacha">🥫 スレガチャ</a><a href="#quiz">❓ ボン当てクイズ</a><a href="#u">👥 ボン別に読む</a><a href="#rec">🎯 ボンのおすすめスレ</a><a href="#fav">⭐ お気に入り ('+favList().length+')</a><a href="#later">🕑 あとで読む ('+laterList().length+')</a><a href="#read">📗 読んだ記録・スタンプ帳 ('+readCount()+'/'+TH.length+')</a><a href="#otsu">💛 おつボンしたレス ('+otsuCount()+')</a><a href="#meigen">🏆 名レス集</a><a href="#dict">📚 かんづめちゃんねる語じてん</a><a href="#guide">📖 ちびボンでもわかる</a><a href="#set">⚙ せってい</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'缶詰風にする':'むかし風にする')+'</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></div>':'<div class="tools cx-keep cx-menu"><div class="tg">お楽しみ缶（あそぶ）</div><a href="#gacha">🥫 どれが出るかな缶（ガチャ）</a><a href="#quiz">❓ 中身当てクイズ（ボン当て）</a><a href="#meigen">🏆 評価が高い缶（名レス集）</a><details><summary>👥 だれの缶？（ボンから選ぶ）</summary><a href="#u">👥 ボン別に食べる（読む）</a><a href="#rec">🎯 ボンのおすすめスレ</a></details><div class="tg">備蓄缶（とっておく）</div><details><summary>⭐ わたしの缶づめ（保存・記録）</summary><a href="#fav">⭐ とっておき（お気に入り） ('+favList().length+')</a><a href="#later">🕑 おやつ（あとで読む） ('+laterList().length+')</a><a href="#otsu">💛 備蓄（おつボンしたレス） ('+otsuCount()+')</a><a href="#read">📗 ごちそうさま帳（読んだ記録） ('+readCount()+'/'+TH.length+')</a></details><div class="tg">道具缶（説明・せってい）</div><details><summary>📖 ちびボンでも食べれる（使い方）</summary><a href="#guide">📖 使い方ガイド</a><a href="#dict">📚 かんづめちゃんねる語じてん</a></details><details><summary>⚙ 缶切り（せってい）</summary><a href="#set">⚙ せってい</a><a href="#" class="stylebtn">🎨 むかし風にする</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></details></div>',false);
+ h+=fold('tools',KN('🧰 べんりメニュー','🧰 便利缶（べんりメニュー）'),STYLEH?'<div class="tools"><a href="#" class="rnd">🎲 ランダムでスレを開く</a><a href="#gacha">🥫 スレガチャ</a><a href="#quiz">❓ ボン当てクイズ</a><a href="#u">👥 ボン別に読む</a><a href="#rec">🎯 ボンのおすすめスレ</a><a href="#fav">⭐ お気に入り ('+favList().length+')</a><a href="#later">🕑 あとで読む ('+laterList().length+')</a><a href="#read">📗 読んだ記録・スタンプ帳 ('+readCount()+'/'+TH.length+')</a><a href="#otsu">💛 おつボンしたレス ('+otsuCount()+')</a><a href="#meigen">🏆 名レス集</a><a href="#set">⚙ せってい</a><a href="#" class="stylebtn">🎨 '+(STYLEH?'缶詰風にする':'むかし風にする')+'</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></div>':'<div class="tools cx-keep cx-menu"><div class="tg">お楽しみ缶（あそぶ）</div><a href="#gacha">🥫 どれが出るかな缶（ガチャ）</a><a href="#quiz">❓ 中身当てクイズ（ボン当て）</a><a href="#meigen">🏆 評価が高い缶（名レス集）</a><details><summary>👥 だれの缶？（ボンから選ぶ）</summary><a href="#u">👥 ボン別に食べる（読む）</a><a href="#rec">🎯 ボンのおすすめスレ</a></details><div class="tg">備蓄缶（とっておく）</div><details><summary>⭐ わたしの缶づめ（保存・記録）</summary><a href="#fav">⭐ とっておき（お気に入り） ('+favList().length+')</a><a href="#later">🕑 おやつ（あとで読む） ('+laterList().length+')</a><a href="#otsu">💛 備蓄（おつボンしたレス） ('+otsuCount()+')</a><a href="#read">📗 ごちそうさま帳（読んだ記録） ('+readCount()+'/'+TH.length+')</a></details><div class="tg">道具缶（説明・せってい）</div><details><summary>⚙ 缶切り（せってい）</summary><a href="#set">⚙ せってい</a><a href="#" class="stylebtn">🎨 むかし風にする</a><a href="#" class="fsbtn">🔠 文字：'+FSN[FS]+'</a></details></div>',false);
  if(!STYLEH&&_top){h+=resumeHtml(_nn?'<p class="newnote cx-keep">🆕 前に来たときより、新しい缶が '+_nn+'本 入荷してるよ（NEWの めじるし）</p>':'');h+=hotHtml()}
  h+='<p class="unrdrow"><button type="button" class="chip unrdbtn'+(lsGet('bbsUnrd',0)==1?' on':'')+'">'+(lsGet('bbsUnrd',0)==1?'📕 未読だけ表示中（おして もどす）':'📗 未読のスレだけ 見る')+'</button></p>';h+='<div class="srch"><input id="q" type="search" aria-label="スレ・書きこみ・ハンドルネームを検索" placeholder="'+(STYLEH?'🔍 スレ・書きこみ・ハンドルネームを検索':'🔍 棚をさがす')+'" value="'+esc(q).replace(/"/g,'&quot;')+'" autocomplete="off"></div>';
  var _bi=document.getElementById('boardico');if(0){_bi.src='img/board/'+BIMG[cat]+'.webp';_bi.alt=cat;_bi.hidden=false;_bi.parentNode.className='hasb'}
@@ -1339,7 +1361,7 @@ function renderSide(){var sd=document.getElementById('side');if(!sd)return;var c
  var cur=(location.hash.match(/^#c\/(.+)$/)||[])[1];cur=cur?decodeURIComponent(cur):'';
  var h='<div class="sdh" data-sec="b">板一覧 <i></i></div><div class="sdb" data-sec="b"><a href="#" class="sdi'+(!cur&&!/^#t/.test(location.hash)?' on':'')+'">全スレ <span>'+TH.length+'</span></a>';
  order.forEach(function(c){h+='<a class="sdi'+(c===cur?' on':'')+'" href="#c/'+encodeURIComponent(c)+'">'+esc(c)+' <span>'+cnt[c]+'</span></a>'});
- h+='</div><div class="sdh" data-sec="m">メニュー <i></i></div><div class="sdb" data-sec="m"><a class="sdi" href="#guide">ちびボンでもわかる</a><a class="sdi" href="#u">ボン別に読む</a><a class="sdi" href="#rec">ボンのおすすめスレ</a><a class="sdi" href="#fav">お気に入りスレ</a><a class="sdi" href="#later">あとで読むスレ</a><a class="sdi" href="#read">読んだ記録</a><a class="sdi" href="#otsu">おつボンしたレス</a><a class="sdi" href="#dict">かんづめちゃんねる語じてん</a><a class="sdi rnd" href="#">ランダム</a></div>';
+ h+='</div><div class="sdh" data-sec="m">メニュー <i></i></div><div class="sdb" data-sec="m"><a class="sdi" href="#u">ボン別に読む</a><a class="sdi" href="#rec">ボンのおすすめスレ</a><a class="sdi" href="#fav">お気に入りスレ</a><a class="sdi" href="#later">あとで読むスレ</a><a class="sdi" href="#read">読んだ記録</a><a class="sdi" href="#otsu">おつボンしたレス</a><a class="sdi rnd" href="#">ランダム</a></div>';
  sd.innerHTML=h;['b','m'].forEach(function(k){var c=false;try{c=localStorage.getItem('bbsSd'+k)==='1'}catch(e){}sd.querySelectorAll('[data-sec="'+k+'"]').forEach(function(e){e.classList.toggle('shut',c)})})}
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.sdh');if(!h)return;var k=h.getAttribute('data-sec'),c=!h.classList.contains('shut');document.querySelectorAll('#side [data-sec="'+k+'"]').forEach(function(x){x.classList.toggle('shut',c)});try{localStorage.setItem('bbsSd'+k,c?'1':'0')}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.stylebtn');if(!b)return;e.preventDefault();STYLEH=!STYLEH;try{localStorage.setItem('bbsStyle',STYLEH?'honke':'bon')}catch(x){}applyStyle();route()});
@@ -1473,9 +1495,7 @@ function guide(){
  ['あとで また 読みたい とき','スレの 上の「☆ お気に入り」を おすと、スレが ★に なって、「⭐ お気に入り」に ならぶよ。<br>とちゅうまで 読んだスレは、トップの「📖 続きから 読む」から ひらけるよ。<br>あたらしい スレには「NEW」の めじるしが つくよ。<br>「📤 シェア」で、スレの アドレスを ともだちに おくれるよ。<br>「🔠 文字」で、字の おおきさも かえられるよ。<br>すきな ボンを えらぶ「🎯 ボンのおすすめスレ」も あるよ。'],
  ['スレの なかを さがす・読んだしるし・おつボン','スレを ひらくと、タイトルの 下に「🔍 このスレの中をさがす」が あるよ。ことばを 入れると、あった ところに きいろい しるしが つくよ。▼▲で つぎへ いけるよ。<br>さいごまで 読んだスレには「✔」が つくよ。「📗 読んだ記録」で、いくつ 読んだか みられるよ。<br>すきな ひとことには「🤍 おつボン」を おしてね。「💛 おつボンしたレス」に あつまるよ。<br>ぜんぶ、じぶんの たんまつに だけ のこるよ。'],
  ['ホームがめんに おく','ホームがめんに ついかすると、アプリみたいに ひらけるよ。<br>アプリの ときは「◀ もどる」「すすむ ▶」の ボタンが でるよ。'],
- ['かんづめの ことば（缶詰風）','<span class="cx-keep">入荷 … あたらしく 来た ものだよ。<br>お裾分け … スレを ともだちに おくることだよ。<br>食べる … 読む ことだよ。食べた レスは「空き缶」に なるよ。<br>備蓄 … おいしかった レスを とっておくよ。「備蓄棚」に ならぶよ。<br>とっておき … お気に入りだよ。<br>おやつにとっておく … あとで 読む ことだよ。<br>ごちそうさま帳 … 読んだ 記録だよ。</span>'],
-['缶の しるしと しかけ','<span class="cx-keep">缶の 色で、どんな 住人かが わかるよ。<br>開けたて … まえに 来たあとで ふえた レスだよ。<br>熟成中 … しばらく 書きこみが ない スレだよ。<br>大容量 … レスが たくさん ある スレだよ。<br>さいごまで 読むと、缶が つみあがるよ。</span>'],
-['ボンの ことば','おどろいたときは「ボン！？」、ふしぎなときは「ボン？」、しょんぼりは「しょボン」、ごはんは「ボーン！」。<br>スレを たてたら「おつボン」と いってもらえるよ。<br>かおもじ (・ω・) を つかっても いいよ。'],
+ ['ボンの ことば','おどろいたときは「ボン！？」、ふしぎなときは「ボン？」、しょんぼりは「しょボン」、ごはんは「ボーン！」。<br>スレを たてたら「おつボン」と いってもらえるよ。<br>かおもじ (・ω・) を つかっても いいよ。'],
  ['板（カテゴリ）って なに？','スレは「板」ごとに わかれてるよ。トップで えらぶと、その板の スレだけ 見られるよ。<br><b>ほっぺ</b>：ほっぺの はなし。<br><b>ごはん</b>：おにぎりや おやつの はなし。<br><b>暮らし</b>：まいにちの こと、ふつうの おしゃべり。<br><b>おうち・おへや</b>：おうちの なかの こと。<br><b>おしごと</b>：おみせや おしごとの はなし。<br><b>季節・行事</b>：クリスマス、お正月など、その ときの できごと。<br><b>おでかけ・町あるき</b>：町や 旅の おはなし。<br><b>町のうわさ</b>：町の ニュースや うわさ。<br><b>あそび・クイズ</b>：しりとり、なぞなぞ、みんなで あそぶ こと。<br><b>うた・おんがく</b>：うたや おんがくの はなし。<br><b>顔文字・ことば</b>：ことばや 顔文字、ハンドルネームの はなし。<br><b>なりきり</b>：ほかの だれかの まねを して あそぶ。<br><b>缶詰</b>：缶の話は、こちらへどうぞ。<br><b>備蓄・もしも</b>：もしもの時のそなえを話しましょう。<br><b>生きもの・ペット</b>：生きものの話を聞かせてください。<br><b>ゆめ・ねむり</b>：見たゆめの話を聞かせてください。<br><b>おしゃれ・着るもの</b>：着るものの話をしましょう。<br><b>幼稚園・学校</b>：幼稚園や学校の話を聞かせてください。<br><b>旅・乗りもの</b>：旅や乗りものの話をしましょう。<br><b>どうぐ・工作</b>：作ったものを教えてください。<br><b>本・まんが・映画</b>：読んだものや見たものを教えてください。<br><b>園芸・花</b>：植えたものの話をしましょう。<br><b>こわい話・ふしぎ</b>：ふしぎな話を聞かせてください。<br><b>今日のできごと</b>：今日あったことを書いてください。<br><b>ゲーム攻略</b>：遊びかたのコツを教えてください。<br><b>恋・どきどき</b>：どきどきした話をここでどうぞ。<br><b>迷子・落とし物</b>：落とし物の知らせはこちらへ。<br><b>雑学</b>：知っていることを教えてください。<br><b>お料理レシピ</b>：作りかたを教えあいましょう。<br><b>おそうじ・片づけ</b>：片づけの話をしましょう。<br><b>おこづかい・お買いもの</b>：お買いものの話をしましょう。<br><b>健康・からだケア</b>：からだをいたわる話をしましょう。<br><b>じまん・見せて</b>：見せたいものを教えてください。<br><b>ありがとう・伝言</b>：伝えたいことをここにどうぞ。<br><b>お祝い・記念日</b>：お祝いしたいことを教えてください。<br><b>深夜の板</b>：夜ふかしの時間のおしゃべりはこちら。<br>🍑 <b>ボンのからだ</b>：ほっぺや ぷるぷるなど、ボンの からだの こと。<br>💗 <b>愛でる</b>：かわいい ところを みんなで めでる スレ。<br>❓ <b>質問ある？</b>：ボンに ききたい ことを あつめる スレ。<br>🗣 <b>語るスレ</b>：じっくり おもいでや おもいを かたる スレ。<br>🆘 <b>こまりごと・相談</b>：こまった ときの そうだん。<br>📖 <b>解説</b>：ものしりの ボンが、ていねいに おしえてくれる スレ。<br>📚 <b>小説・絵本</b>：博物館の おはなしや 絵本の かんそう。<br>🏜 <b>ボンダイル</b>：ボンダイルから きた ボンたちの はなし。<br>🧸 <b>ちびボンのへや</b>：ちび・のびのび・きらきらボン期の ボンだけが、おとなの ボンなしで 書きこめる 板。おとなの ボンは 見るだけだよ。<br>🍶 <b>おとなの遊戯</b>：おとなボン期いじょうの ボンだけが 書きこめる 板。景品や ちいさな 賭けごとの はなしは、ここだけ。子どもボンは 見るだけだよ。<br>📘 <b>ボンペディア</b>：ボン界の 百科事典の はなし。<br>🥫 <b>管理ボン</b>：缶詰コレクター（管理ボン）からの スレ。<br>🔔 <b>お知らせ・新機能</b>：あたらしい きのうや おしらせ。'],
  ['おやくそく','1. やさしい ことばで 書くよ。<br>2. なまえは、ハンドルネームでも、ほんとうの なまえでも いいよ。<br>3. なまえは、管理ボンの 缶詰コレクターに とうろく してもらうよ（とうろくせい）。<br>4. こどもの ボンは、おとなの ボンが そばに いる ときだけ 書くよ。<br>5. けんか ごし、かげぐち、ひどい わるぐちは しないよ。<br>6. つらい ことばを 見つけたら、管理ボンに しらせてね。<br>7. ボンどうしは、なまえに「さん」や「ちゃん」を つけて よぶことが おおいよ。ボンごとに ちがうから、スレを 読んで たしかめてね。<br>8. スレの タイトルには、【質問】【語る】のような ジャンルを つけるよ。<br>9. こわい はなし、ひどい はなしは しないよ。ボン界は やさしい せかい。<br>10. ボン玉（おかね）を かけごとに つかう はなしは しないよ。<br>11. おわりに かおもじを そえても いいよ。<br>12. スレを たてた ボンには「おつボン」。'],
  ['こまったら','わからないことが あったら、「お知らせ・新機能」の スレを のぞいてみてね。<br>管理ボンの 缶詰コレクターも、いつも みんなの こえを 読んでいるよ。<br>ここは、ボン界は やさしい世界。ゆっくり たのしんでね。']
@@ -1490,6 +1510,23 @@ function guide(){
  h+='<div class="gimg"><img src="img/ehon/end.webp" alt="手をふるボンたち" loading="lazy"></div>';
  h+='<p class="meta" style="text-align:center;margin:14px 0 4px">おしまい。ボン！</p></div></div>';
  root.innerHTML=h;window.scrollTo(0,0)}
+function cansPage(){
+ CURT=0;document.title='缶の種類 - かんづめちゃんねる';
+ var C=[
+  ['sekihan','赤飯缶','7ボン','おこ・にこ・ひょえ・もぐ・ねむ・てれ・にじ。7ボンのレスに使われるよ。'],
+  ['niku','肉缶','ボンダイルの住人','ボンダイルから来たボンたちのレスに使われるよ。'],
+  ['mikan','みかん缶','先生・園児','幼稚園の先生や園児などのレスに使われるよ。'],
+  ['saba','鯖缶','町の住人','町で暮らす住人たちのレスに使われるよ。'],
+  ['gunyo','軍用缶','板ごとの名無し','名前を隠して書きこむ名無しのレスに使われるよ。'],
+  ['gyudon','牛丼缶','缶詰コレクター','館長でもある缶詰コレクターのレスに使われるよ。'],
+  ['kin','金缶','管理ボンのお知らせ','缶詰コレクターが立てた「お知らせ・新機能」のスレだけに使われる特別な缶だよ。']
+ ];
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box can-guide"><div class="bh">🥫 缶の種類</div><p class="can-intro">缶詰風では、書きこんだボンや名無しの種類によって、缶の絵が変わるよ。スレ一覧には立て主の缶、スレの中にはレスを書いたボンの缶が並ぶんだ。</p><div class="can-grid">';
+ C.forEach(function(c){h+='<article class="can-card"><img src="img/can_'+c[0]+'.webp" alt="'+c[1]+'" loading="lazy"><div><h3>'+c[1]+'</h3><div class="can-who">'+c[2]+'</div><p>'+c[3]+'</p></div></article>'});
+ h+='</div><p class="can-foot">※金缶は、管理ボンのお知らせスレだけの特別仕様。それ以外は、立て主や書きこんだボンの種類に合わせて表示されるよ。</p></div>';
+ root.innerHTML=h;window.scrollTo(0,0)
+}
+
 
 /* ===== 今日の名レス・ボン当てクイズ・スレガチャ ===== */
 function okPost(p){return p&&p[1]!=='#del'&&p[1].indexOf('>>')<0&&p[1].length>=15&&p[1].length<=90&&p[1].indexOf('http')<0}
@@ -1518,7 +1555,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  if(b){var u=TH.filter(function(t){return !isRead(t.id)});if(!u.length)u=TH;var t=u[Math.floor(Math.random()*u.length)],can=document.getElementById('gcan');
   can.className='';void can.offsetWidth;can.className='shake';b.disabled=true;document.getElementById('gres').innerHTML='';
   setTimeout(function(){var r=document.getElementById('gres');if(!r)return;r.innerHTML='<p><b>ぱかっ！</b></p>'+thMini(t,'');b.disabled=false;b.textContent='もう 1こ あける'},700)}});
-function route(){var _b0=document.getElementById('boardico');if(_b0){_b0.hidden=true;_b0.parentNode.className=''}var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|l50|p\d+|r\d+-\d*))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(m=h.match(/^#u(?:\/(.+))?$/))users(m[1]?decodeURIComponent(m[1]):'');else if(h==='#meigen'){CURT=0;meigenPage()}else if(h==='#guide')guide();else if(h==='#quiz')quizPage();else if(h==='#gacha')gachaPage();else if(h==='#set')setPage();else if(h==='#fav'){CURT=0;favPage()}else if(h==='#later')laterPage();else if(h==='#read')readPage();else if(h==='#otsu')otsuPage();else if(m=h.match(/^#dict(?:\/(.+))?$/)){dictPage(m[1]?decodeURIComponent(m[1]):'')}else if(m=h.match(/^#rec(?:\/(.+))?$/)){CURT=0;recPage(m[1]?decodeURIComponent(m[1]):'')}else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
+function route(){var _b0=document.getElementById('boardico');if(_b0){_b0.hidden=true;_b0.parentNode.className=''}var h=location.hash,m=h.match(/^#t(\d+)(?:\/(l10|l50|p\d+|r\d+-\d*))?$/);if(m)show(m[1],m[2]);else if(m=h.match(/^#c\/(.+)$/))list(decodeURIComponent(m[1]),'');else if(m=h.match(/^#q\/(.+)$/))list('',decodeURIComponent(m[1]));else if(m=h.match(/^#u(?:\/(.+))?$/))users(m[1]?decodeURIComponent(m[1]):'');else if(h==='#meigen'){CURT=0;meigenPage()}else if(h==='#guide')guide();else if(h==='#cans')cansPage();else if(h==='#quiz')quizPage();else if(h==='#gacha')gachaPage();else if(h==='#set')setPage();else if(h==='#fav'){CURT=0;favPage()}else if(h==='#later')laterPage();else if(h==='#read')readPage();else if(h==='#otsu')otsuPage();else if(m=h.match(/^#dict(?:\/(.+))?$/)){dictPage(m[1]?decodeURIComponent(m[1]):'')}else if(m=h.match(/^#rec(?:\/(.+))?$/)){CURT=0;recPage(m[1]?decodeURIComponent(m[1]):'')}else if(/^#(r\d+|top|bottom)$/.test(h)){}else list()}
 document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.anc,a.rpl');if(!a){pop.style.display='none';return}
  var h='';nums(a.getAttribute('data-r')).slice(0,12).forEach(function(n){var el=document.getElementById('r'+n);if(el)h+='<div class="pi">'+el.innerHTML+'</div>'});if(!h)return;
  pop.innerHTML=h;var r=a.getBoundingClientRect();pop.style.display='block';pop.style.left=Math.max(4,Math.min(r.left,window.innerWidth-pop.offsetWidth-4))+'px';pop.style.top=(window.scrollY+r.bottom+4)+'px'});
