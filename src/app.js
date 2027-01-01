@@ -129,7 +129,7 @@ var CXWORDS=[
 ];
 function dictPage0(w){
  CURT=0;document.title='缶詰用語集 - かんづめちゃんねる';
- var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📚 缶詰用語集 <span class="meta">（掲示板 '+DICT.length+'語／缶詰風 '+CXWORDS.length+'語）</span></div><div class="dict">';
+ var h='<div class="nav"><a href="#">■ スレ一覧へ戻る</a></div><div class="box"><div class="bh">📚 缶詰用語集 <span class="meta">（掲示板 '+DICT.length+'語／缶詰風 '+CXWORDS.length+'語）</span></div><div class="dict cx-keep">';
  h+='<div class="cx-term-heading">🥫 缶詰風のことば・しるし</div><div class="cx-terms">';
  CXWORDS.forEach(function(d){h+='<div class="dent"><div class="dw">'+esc(d[0])+'</div><div class="dm">'+esc(d[1])+'</div><div class="de">れい：'+esc(d[2])+'</div></div>'});
  h+='</div><div class="cx-term-heading">📚 掲示板のことば</div>';
