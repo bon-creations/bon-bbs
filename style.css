@@ -449,3 +449,27 @@ body:not(.honke) .res[class*="can-"]>.rp .rpl{display:inline-block;padding:3px 1
 body:not(.honke) .res[class*="can-"]>.rp .rpl:hover{background:rgba(255,255,255,.8)}
 body.dark:not(.honke) .res[class*="can-"]>.rp .rpl{color:#3A2A1E}
 @media(max-width:560px){body:not(.honke) .res[class*="can-"]{padding-left:14px;padding-right:14px;margin-left:2px;margin-right:2px}body:not(.honke) .res[class*="can-"]>.meta{display:flex;margin:4px 0 0 27px;font-size:.72em}body:not(.honke) .res[class*="can-"]>.bd{padding-left:.6em;margin-top:7px;line-height:1.75}body:not(.honke) .res[class*="can-"]>.rp{margin-left:.6em}}
+
+/* 名無し名鑑のすぐ下に置く、案内へのショートカット */
+header .quicknav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:9px auto 7px;padding:0 4px;max-width:650px}
+header .quicknav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 13px;border:1.5px solid #B99A70;border-radius:999px;background:#FFF8EA;color:#7A2434;text-decoration:none;font-size:.88em;font-weight:700;box-shadow:0 2px 0 #D6B98F}
+header .quicknav a:active{transform:translateY(1px);box-shadow:0 1px 0 #D6B98F}
+body.dark header .quicknav a{background:#2A241E;border-color:#B5586B;color:#F0A3B0;box-shadow:0 2px 0 #5A3940}
+body.honke header .quicknav a{border:0;border-radius:0;background:none;box-shadow:none;color:#0000EE;text-decoration:underline;padding:0 5px;font-weight:normal}
+.can-intro{margin:0;padding:12px 14px;color:#655344}
+.can-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;padding:10px}
+.can-card{display:flex;align-items:center;gap:12px;min-height:112px;padding:11px;border:1px solid #D8C7A3;border-radius:15px;background:#FFFDF6}
+.can-card img{display:block;flex:0 0 66px;width:66px;height:92px;object-fit:contain}
+.can-card h3{margin:0 0 3px;color:#7A2434;font-size:1.02em}
+.can-who{margin-bottom:3px;font-weight:700;color:#785638;font-size:.9em}
+.can-card p{margin:0;font-size:.88em;line-height:1.55}
+.can-foot{margin:0 12px 12px;padding:10px 12px;border-top:1px dashed #CDBA98;color:#75634D;font-size:.86em}
+.cx-term-heading{margin:10px 2px 4px;padding:6px 9px;border-left:5px solid #C79A52;background:#F5EAD5;color:#7A2434;font-weight:700}
+body.dark .can-card{background:#2A241E;border-color:#66513B}
+body.dark .can-card h3{color:#F0A3B0}
+body.dark .can-who{color:#E0BE91}
+body.dark .can-intro,body.dark .can-foot{color:#D0BFA8}
+body.dark .cx-term-heading{background:#3A3024;color:#F0A3B0}
+body.honke .can-card{border-radius:0;background:#fff}
+body.dark.honke .can-card{background:#2A241E}
+@media(max-width:430px){header .quicknav{gap:6px}header .quicknav a{min-height:34px;padding:5px 10px;font-size:.82em}.can-card{gap:9px;padding:9px}.can-card img{flex-basis:58px;width:58px;height:82px}}
